@@ -1,0 +1,24 @@
+name,description,query,id,parentId,isFolder,isProtected
+Drafts,,,0,,true,true
+Які зупинки є пересадочними,,"MATCH (s:InterchangeStop)
+RETURN s.id AS stop, s.stopName AS stopName
+ORDER BY stop;",1,0,false,false
+Які маршрути обслуговують зупинку «Вокзал»,,"MATCH (r)-[:servesStop]->(s:Stop {stopName: 'Вокзал'})
+RETURN r.id AS route, r.routeType AS routeType
+ORDER BY route;",2,0,false,false
+Які рейси мають стан затримки?,,"MATCH (t:Trip)-[:hasState]->(st:DelayedState)
+OPTIONAL MATCH (t)-[:hasMeasurement]->(d:Delay)
+RETURN t.id AS trip, st.id AS state, d.delayMinutes AS delayMinutes
+ORDER BY trip;",3,0,false,false
+Яка ділянка і який рейс зазнали впливу затору?,,"MATCH (seg)-[:hasEvent]->(c:Congestion {id: 'Congestion_Horodotska'})
+OPTIONAL MATCH (c)-[:affectsTrip]->(t:Trip)
+RETURN seg.id AS segment, c.eventTime AS eventTime, t.id AS affectedTrip
+ORDER BY segment;",4,0,false,false
+Які зупинки доступні для маломобільних пасажирів?,,"MATCH (a:AccessibleStop)
+OPTIONAL MATCH (f:Stop {wheelchairAccessible: true})
+RETURN collect(DISTINCT a.id) AS byInference,
+       collect(DISTINCT f.id) AS byFlag;",5,0,false,false
+Які маршрути мають інтервал руху не більше 10 хвилин?,,"MATCH (f:Frequency)-[:frequencyOfRoute]->(r)
+WHERE f.headwayMinutes <= 10
+RETURN r.id AS route, f.headwayMinutes AS headwayMinutes
+ORDER BY headwayMinutes;",6,0,false,false

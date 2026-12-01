@@ -1,0 +1,504 @@
+{
+  "date": "2026-11-09",
+  "source": "queries/*.cypher",
+  "manual_verification_source": "Lab7/data/individuals.csv",
+  "query_count": 15,
+  "queries": [
+    {
+      "id": "q01_interchange_stops",
+      "file": "q01_interchange_stops.cypher",
+      "cq": "CQ1",
+      "question": "Які зупинки є пересадочними?",
+      "purpose": "Мітка InterchangeStop = матеріалізований висновок HermiT.",
+      "query": "MATCH (s:InterchangeStop)\nRETURN s.id AS stop, s.stopName AS stopName\nORDER BY stop;",
+      "elapsed_ms": 51.21,
+      "count": 2,
+      "rows": [
+        {
+          "stop": "Stop_Rynok",
+          "stopName": "Площа Ринок"
+        },
+        {
+          "stop": "Stop_Vokzal",
+          "stopName": "Вокзал"
+        }
+      ]
+    },
+    {
+      "id": "q02_routes_at_vokzal",
+      "file": "q02_routes_at_vokzal.cypher",
+      "cq": "CQ2",
+      "question": "Які маршрути обслуговують зупинку «Вокзал»?",
+      "purpose": "Шлях servesStop + фільтр за stopName.",
+      "query": "MATCH (r)-[:servesStop]->(s:Stop {stopName: 'Вокзал'})\nRETURN r.id AS route, r.routeType AS routeType\nORDER BY route;",
+      "elapsed_ms": 22.33,
+      "count": 3,
+      "rows": [
+        {
+          "route": "Route_25",
+          "routeType": 3
+        },
+        {
+          "route": "Route_31",
+          "routeType": 0
+        },
+        {
+          "route": "Route_9",
+          "routeType": 3
+        }
+      ]
+    },
+    {
+      "id": "q03_delayed_trips",
+      "file": "q03_delayed_trips.cypher",
+      "cq": "CQ3",
+      "question": "Які рейси мають стан затримки?",
+      "purpose": "Шлях hasState + OPTIONAL MATCH.",
+      "query": "MATCH (t:Trip)-[:hasState]->(st:DelayedState)\nOPTIONAL MATCH (t)-[:hasMeasurement]->(d:Delay)\nRETURN t.id AS trip, st.id AS state, d.delayMinutes AS delayMinutes\nORDER BY trip;",
+      "elapsed_ms": 47.14,
+      "count": 1,
+      "rows": [
+        {
+          "trip": "Trip_9_0800",
+          "state": "State_Delayed_9",
+          "delayMinutes": 12
+        }
+      ]
+    },
+    {
+      "id": "q04_congestion_impact",
+      "file": "q04_congestion_impact.cypher",
+      "cq": "CQ4",
+      "question": "Яка ділянка і який рейс зазнали впливу затору?",
+      "purpose": "Ланцюг hasEvent/affectsTrip.",
+      "query": "MATCH (seg)-[:hasEvent]->(c:Congestion {id: 'Congestion_Horodotska'})\nOPTIONAL MATCH (c)-[:affectsTrip]->(t:Trip)\nRETURN seg.id AS segment, c.eventTime AS eventTime, t.id AS affectedTrip\nORDER BY segment;",
+      "elapsed_ms": 38.63,
+      "count": 1,
+      "rows": [
+        {
+          "segment": "Seg_Vokzal_Rynok",
+          "eventTime": "2026-10-27T08:10:00",
+          "affectedTrip": "Trip_9_0800"
+        }
+      ]
+    },
+    {
+      "id": "q05_accessible_stops",
+      "file": "q05_accessible_stops.cypher",
+      "cq": "CQ5",
+      "question": "Які зупинки доступні для маломобільних пасажирів?",
+      "purpose": "Мітка vs флаг wheelchairAccessible; collect.",
+      "query": "MATCH (a:AccessibleStop)\nOPTIONAL MATCH (f:Stop {wheelchairAccessible: true})\nRETURN collect(DISTINCT a.id) AS byInference,\n       collect(DISTINCT f.id) AS byFlag;",
+      "elapsed_ms": 24.06,
+      "count": 1,
+      "rows": [
+        {
+          "byInference": [
+            "Stop_Politekhnika",
+            "Stop_Vokzal"
+          ],
+          "byFlag": [
+            "Stop_Politekhnika",
+            "Stop_Vokzal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q06_frequent_routes",
+      "file": "q06_frequent_routes.cypher",
+      "cq": "CQ6",
+      "question": "Які маршрути мають інтервал руху ≤ 10 хв?",
+      "purpose": "WHERE з числовим порівнянням.",
+      "query": "MATCH (f:Frequency)-[:frequencyOfRoute]->(r)\nWHERE f.headwayMinutes <= 10\nRETURN r.id AS route, f.headwayMinutes AS headwayMinutes\nORDER BY headwayMinutes;",
+      "elapsed_ms": 25.94,
+      "count": 1,
+      "rows": [
+        {
+          "route": "Route_9",
+          "headwayMinutes": 10
+        }
+      ]
+    },
+    {
+      "id": "q07_bus_trips",
+      "file": "q07_bus_trips.cypher",
+      "cq": "CQ7",
+      "question": "Які рейси виконуються автобусами?",
+      "purpose": "Мітка підкласу BusRoute.",
+      "query": "MATCH (t:Trip)-[:tripOfRoute]->(r:BusRoute)\nRETURN t.id AS trip, r.id AS route\nORDER BY trip;",
+      "elapsed_ms": 21.75,
+      "count": 3,
+      "rows": [
+        {
+          "trip": "Trip_25_0815",
+          "route": "Route_25"
+        },
+        {
+          "trip": "Trip_9_0800",
+          "route": "Route_9"
+        },
+        {
+          "trip": "Trip_9_0830",
+          "route": "Route_9"
+        }
+      ]
+    },
+    {
+      "id": "q08_forecast_decision",
+      "file": "q08_forecast_decision.cypher",
+      "cq": "CQ8",
+      "question": "Яке рішення і рекомендація випливають з прогнозу?",
+      "purpose": "Ланцюг прогноз->рішення->рекомендація->маршрут.",
+      "query": "MATCH (fc:Forecast)<-[:basedOnForecast]-(d:DecisionSupport)-[:hasRecommendation]->(rec:Recommendation)\nOPTIONAL MATCH (rec)-[:recommends]->(r)\nRETURN fc.id AS forecast, fc.confidence AS confidence,\n       d.id AS decision, rec.id AS recommendation, r.id AS recommendedRoute;",
+      "elapsed_ms": 36.48,
+      "count": 1,
+      "rows": [
+        {
+          "forecast": "Forecast_9_Peak",
+          "confidence": 0.87,
+          "decision": "Decision_D1",
+          "recommendation": "Recommendation_R1",
+          "recommendedRoute": "Route_31"
+        }
+      ]
+    },
+    {
+      "id": "q09_delay_over_10",
+      "file": "q09_delay_over_10.cypher",
+      "cq": "CQ9",
+      "question": "Які рейси мають затримку понад 10 хвилин?",
+      "purpose": "WHERE delayMinutes > 10.",
+      "query": "MATCH (d:Delay)-[:measurementOf]->(t:Trip)\nWHERE d.delayMinutes > 10\nRETURN t.id AS trip, d.delayMinutes AS delayMinutes\nORDER BY delayMinutes DESC;",
+      "elapsed_ms": 33.71,
+      "count": 1,
+      "rows": [
+        {
+          "trip": "Trip_9_0800",
+          "delayMinutes": 12
+        }
+      ]
+    },
+    {
+      "id": "q10_datasets_for_network",
+      "file": "q10_datasets_for_network.cypher",
+      "cq": "CQ10",
+      "question": "Які джерела даних описують транспортну мережу?",
+      "purpose": "Типізований шлях datasetDescribes.",
+      "query": "MATCH (ds)-[:datasetDescribes]->(n)\nRETURN ds.id AS dataset, labels(ds) AS datasetLabels, n.id AS network\nORDER BY dataset;",
+      "elapsed_ms": 26.4,
+      "count": 3,
+      "rows": [
+        {
+          "dataset": "GTFS_Lviv",
+          "datasetLabels": [
+            "Entity",
+            "GTFSDataset"
+          ],
+          "network": "Network_Lviv"
+        },
+        {
+          "dataset": "NeTEx_Lviv",
+          "datasetLabels": [
+            "Entity",
+            "NeTExDataset"
+          ],
+          "network": "Network_Lviv"
+        },
+        {
+          "dataset": "SIRI_Lviv",
+          "datasetLabels": [
+            "Entity",
+            "SIRIFeed"
+          ],
+          "network": "Network_Lviv"
+        }
+      ]
+    },
+    {
+      "id": "q11_impact_congestion",
+      "file": "q11_impact_congestion.cypher",
+      "cq": "CQ11 (аналіз впливу 1)",
+      "question": "Хто зазнає впливу затору на Гороцькій (до глибини 4)?",
+      "purpose": "Шлях змінної довжини *1..4 вплив події.",
+      "query": "MATCH path = (c:Congestion)-[:affectsTrip|affectsSegment|handledBy|hasMeasurement|hasState|measuredBy*1..4]->(x:Entity)\nWHERE x.id <> c.id\nRETURN c.id AS event,\n       length(path) AS depth,\n       collect(DISTINCT x.id) AS impactedNodes\nORDER BY depth;",
+      "elapsed_ms": 47.89,
+      "count": 3,
+      "rows": [
+        {
+          "event": "Congestion_Horodotska",
+          "depth": 1,
+          "impactedNodes": [
+            "Seg_Vokzal_Rynok",
+            "Trip_9_0800",
+            "Dispatcher_01"
+          ]
+        },
+        {
+          "event": "Congestion_Horodotska",
+          "depth": 2,
+          "impactedNodes": [
+            "State_Delayed_9",
+            "Delay_9_0800",
+            "Load_9_0800",
+            "TravelTime_9_0800"
+          ]
+        },
+        {
+          "event": "Congestion_Horodotska",
+          "depth": 3,
+          "impactedNodes": [
+            "GPS_2501",
+            "Counter_2501"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q12_impact_dependencies",
+      "file": "q12_impact_dependencies.cypher",
+      "cq": "CQ12 (аналіз впливу 2)",
+      "question": "Які непрямі залежності понять мають глибину ≥ 3?",
+      "purpose": "Змішані HAS_PART/IS_A/DEPENDS_ON шляхи глибиною 3..6.",
+      "query": "MATCH path = (a:Concept)-[:HAS_PART|IS_A|DEPENDS_ON*3..6]->(b:Concept)\nWHERE all(i IN range(0, size(nodes(path))-2)\n          WHERE nodes(path)[i] <> nodes(path)[i+1])\nRETURN [n IN nodes(path) | n.name] AS chain, length(path) AS depth\nORDER BY depth DESC, chain\nLIMIT 10;",
+      "elapsed_ms": 125.6,
+      "count": 10,
+      "rows": [
+        {
+          "chain": [
+            "NeTEx",
+            "Transmodel (EN 12896)",
+            "Транспортна мережа",
+            "Маршрут",
+            "Рейс",
+            "Зупинка",
+            "Шлях у станції"
+          ],
+          "depth": 6
+        },
+        {
+          "chain": [
+            "SIRI",
+            "Transmodel (EN 12896)",
+            "Транспортна мережа",
+            "Маршрут",
+            "Рейс",
+            "Зупинка",
+            "Шлях у станції"
+          ],
+          "depth": 6
+        },
+        {
+          "chain": [
+            "Інтелектуальна транспортна система",
+            "Аналітика та знання",
+            "Оптимізація маршруту",
+            "GTFS-дані",
+            "Агентство-перевізник",
+            "Маршрут",
+            "Ділянка мережі"
+          ],
+          "depth": 6
+        },
+        {
+          "chain": [
+            "Інтелектуальна транспортна система",
+            "Аналітика та знання",
+            "Оптимізація маршруту",
+            "GTFS-дані",
+            "Агентство-перевізник",
+            "Маршрут",
+            "Рейс"
+          ],
+          "depth": 6
+        },
+        {
+          "chain": [
+            "Інтелектуальна транспортна система",
+            "Аналітика та знання",
+            "Оптимізація маршруту",
+            "GTFS-дані",
+            "Блок рейсів",
+            "Рейс",
+            "Запис stop_times"
+          ],
+          "depth": 6
+        },
+        {
+          "chain": [
+            "Інтелектуальна транспортна система",
+            "Аналітика та знання",
+            "Оптимізація маршруту",
+            "GTFS-дані",
+            "Блок рейсів",
+            "Рейс",
+            "Зупинка"
+          ],
+          "depth": 6
+        },
+        {
+          "chain": [
+            "Інтелектуальна транспортна система",
+            "Аналітика та знання",
+            "Оптимізація маршруту",
+            "GTFS-дані",
+            "Блок рейсів",
+            "Рейс",
+            "Час у дорозі"
+          ],
+          "depth": 6
+        },
+        {
+          "chain": [
+            "Інтелектуальна транспортна система",
+            "Аналітика та знання",
+            "Оптимізація маршруту",
+            "GTFS-дані",
+            "Запис frequencies",
+            "Рейс",
+            "Запис stop_times"
+          ],
+          "depth": 6
+        },
+        {
+          "chain": [
+            "Інтелектуальна транспортна система",
+            "Аналітика та знання",
+            "Оптимізація маршруту",
+            "GTFS-дані",
+            "Запис frequencies",
+            "Рейс",
+            "Зупинка"
+          ],
+          "depth": 6
+        },
+        {
+          "chain": [
+            "Інтелектуальна транспортна система",
+            "Аналітика та знання",
+            "Оптимізація маршруту",
+            "GTFS-дані",
+            "Запис frequencies",
+            "Рейс",
+            "Час у дорозі"
+          ],
+          "depth": 6
+        }
+      ]
+    },
+    {
+      "id": "q13_shortest_path",
+      "file": "q13_shortest_path.cypher",
+      "cq": "CQ13",
+      "question": "Найкоротший ланцюг від Рекомендації_R1 до Route_31?",
+      "purpose": "shortestPath у змішаному графі.",
+      "query": "MATCH (rec:Recommendation {id: 'Recommendation_R1'}), (r {id: 'Route_31'})\nMATCH p = shortestPath((rec)-[*..6]-(r))\nRETURN [n IN nodes(p) | coalesce(n.name, n.id)] AS chain,\n       [x IN relationships(p) | type(x)] AS rels,\n       length(p) AS hops;",
+      "elapsed_ms": 45.11,
+      "count": 1,
+      "rows": [
+        {
+          "chain": [
+            "Recommendation_R1",
+            "Route_31"
+          ],
+          "rels": [
+            "recommends"
+          ],
+          "hops": 1
+        }
+      ]
+    },
+    {
+      "id": "q14_trips_per_route",
+      "file": "q14_trips_per_route.cypher",
+      "cq": "CQ14",
+      "question": "Скільки рейсів має кожен маршрут?",
+      "purpose": "Агрегація з WITH, ORDER BY, LIMIT.",
+      "query": "MATCH (t:Trip)-[:tripOfRoute]->(r)\nWITH r.id AS route, count(t) AS trips, collect(t.id) AS tripList\nRETURN route, trips, tripList\nORDER BY trips DESC, route ASC\nLIMIT 5;",
+      "elapsed_ms": 32.26,
+      "count": 3,
+      "rows": [
+        {
+          "route": "Route_9",
+          "trips": 2,
+          "tripList": [
+            "Trip_9_0800",
+            "Trip_9_0830"
+          ]
+        },
+        {
+          "route": "Route_25",
+          "trips": 1,
+          "tripList": [
+            "Trip_25_0815"
+          ]
+        },
+        {
+          "route": "Route_31",
+          "trips": 1,
+          "tripList": [
+            "Trip_31_0700"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q15_stop_path",
+      "file": "q15_stop_path.cypher",
+      "cq": "CQ15",
+      "question": "Яка послідовність зупинок рейсу Trip_9_0800?",
+      "purpose": "Шлях Trip–StopTime–Stop з упорядкуванням за stopSequence; парний SPARQL-тест.",
+      "query": "MATCH (t:Trip {id: 'Trip_9_0800'})-[:hasStopTime]->(st:StopTime)-[:atStop]->(stop)\nRETURN st.stopSequence AS seq, stop.stopName AS stopName\nORDER BY seq;",
+      "elapsed_ms": 6.17,
+      "count": 3,
+      "rows": [
+        {
+          "seq": 1,
+          "stopName": "Вокзал"
+        },
+        {
+          "seq": 2,
+          "stopName": "Площа Ринок"
+        },
+        {
+          "seq": 3,
+          "stopName": "Політехніка"
+        }
+      ]
+    }
+  ],
+  "manual_verification": {
+    "q2_routes_vokzal": {
+      "expected": [
+        "Route_25",
+        "Route_31",
+        "Route_9"
+      ],
+      "got": [
+        "Route_25",
+        "Route_31",
+        "Route_9"
+      ],
+      "status": "PASS"
+    },
+    "q6_frequent": {
+      "expected": [
+        "Route_9"
+      ],
+      "got": [
+        "Route_9"
+      ],
+      "status": "PASS"
+    },
+    "q9_delay_over_10": {
+      "expected": [
+        "Trip_9_0800"
+      ],
+      "got": [
+        "Trip_9_0800"
+      ],
+      "status": "PASS"
+    }
+  },
+  "manual_pass": 3
+}

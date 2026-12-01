@@ -1,0 +1,122 @@
+{
+  "date": "2026-11-09",
+  "pairs": [
+    {
+      "id": "P1",
+      "cq": "CQ1",
+      "question": "Які зупинки є пересадочними?",
+      "sparql": "PREFIX mm: <https://knowledge.uni.lviv.ua/mobility#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nSELECT DISTINCT ?stop WHERE { ?stop a mm:InterchangeStop . } ORDER BY ?stop",
+      "cypher": "MATCH (s:InterchangeStop) RETURN s.id AS stop ORDER BY stop",
+      "sparql_ms_median": 7.27,
+      "sparql_rows": 2,
+      "cypher_ms_median": 5.12,
+      "cypher_rows": 2,
+      "sparql_result": [
+        "Stop_Rynok",
+        "Stop_Vokzal"
+      ],
+      "cypher_result": [
+        "Stop_Rynok",
+        "Stop_Vokzal"
+      ],
+      "match": true,
+      "sparql_ms_first": 13.44,
+      "cypher_char_len": 59,
+      "sparql_char_len": 176
+    },
+    {
+      "id": "P2",
+      "cq": "CQ2",
+      "question": "Які маршрути обслуговують зупинку «Вокзал»?",
+      "sparql": "PREFIX mm: <https://knowledge.uni.lviv.ua/mobility#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nSELECT DISTINCT ?route WHERE { ?route mm:servesStop mm:Stop_Vokzal . } ORDER BY ?route",
+      "cypher": "MATCH (r)-[:servesStop]->(:Stop {stopName: 'Вокзал'}) RETURN r.id AS route ORDER BY route",
+      "sparql_ms_median": 7.25,
+      "sparql_rows": 3,
+      "cypher_ms_median": 4.77,
+      "cypher_rows": 3,
+      "sparql_result": [
+        "Route_25",
+        "Route_31",
+        "Route_9"
+      ],
+      "cypher_result": [
+        "Route_25",
+        "Route_31",
+        "Route_9"
+      ],
+      "match": true,
+      "sparql_ms_first": 6.78,
+      "cypher_char_len": 89,
+      "sparql_char_len": 187
+    },
+    {
+      "id": "P3",
+      "cq": "CQ3",
+      "question": "Які рейси мають стан затримки?",
+      "sparql": "PREFIX mm: <https://knowledge.uni.lviv.ua/mobility#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nSELECT DISTINCT ?trip WHERE { ?trip mm:hasState ?state . ?state a mm:DelayedState . } ORDER BY ?trip",
+      "cypher": "MATCH (t:Trip)-[:hasState]->(:DelayedState) RETURN t.id AS trip ORDER BY trip",
+      "sparql_ms_median": 8.0,
+      "sparql_rows": 1,
+      "cypher_ms_median": 3.7,
+      "cypher_rows": 1,
+      "sparql_result": [
+        "Trip_9_0800"
+      ],
+      "cypher_result": [
+        "Trip_9_0800"
+      ],
+      "match": true,
+      "sparql_ms_first": 7.93,
+      "cypher_char_len": 77,
+      "sparql_char_len": 201
+    },
+    {
+      "id": "P4",
+      "cq": "CQ9",
+      "question": "Які рейси мають затримку понад 10 хвилин?",
+      "sparql": "PREFIX mm: <https://knowledge.uni.lviv.ua/mobility#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nSELECT DISTINCT ?trip WHERE { ?d a mm:Delay ; mm:measurementOf ?trip ; mm:delayMinutes ?dm . FILTER(?dm > 10) } ORDER BY ?trip",
+      "cypher": "MATCH (d:Delay)-[:measurementOf]->(t:Trip) WHERE d.delayMinutes > 10 RETURN t.id AS trip ORDER BY trip",
+      "sparql_ms_median": 7.71,
+      "sparql_rows": 1,
+      "cypher_ms_median": 4.44,
+      "cypher_rows": 1,
+      "sparql_result": [
+        "Trip_9_0800"
+      ],
+      "cypher_result": [
+        "Trip_9_0800"
+      ],
+      "match": true,
+      "sparql_ms_first": 8.92,
+      "cypher_char_len": 102,
+      "sparql_char_len": 227
+    },
+    {
+      "id": "P5",
+      "cq": "CQ15",
+      "question": "Яка послідовність зупинок рейсу Trip_9_0800?",
+      "sparql": "PREFIX mm: <https://knowledge.uni.lviv.ua/mobility#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nSELECT ?seq ?stop WHERE { mm:Trip_9_0800 mm:hasStopTime ?st . ?st mm:stopSequence ?seq ; mm:atStop ?stop . } ORDER BY ?seq",
+      "cypher": "MATCH (t:Trip {id: 'Trip_9_0800'})-[:hasStopTime]->(st:StopTime)-[:atStop]->(stop) RETURN st.stopSequence AS seq, stop.stopName AS stopName ORDER BY seq",
+      "sparql_ms_median": 8.43,
+      "sparql_rows": 3,
+      "cypher_ms_median": 4.68,
+      "cypher_rows": 3,
+      "sparql_result": [
+        "Вокзал",
+        "Площа Ринок",
+        "Політехніка"
+      ],
+      "cypher_result": [
+        "Вокзал",
+        "Площа Ринок",
+        "Політехніка"
+      ],
+      "match": true,
+      "sparql_ms_first": 8.23,
+      "cypher_char_len": 152,
+      "sparql_char_len": 223
+    }
+  ],
+  "sparql_triples": 1193,
+  "all_match": true
+}

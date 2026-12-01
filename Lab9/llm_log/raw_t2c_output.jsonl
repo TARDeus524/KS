@@ -1,0 +1,12 @@
+{"qid":"T1","cypher":"MATCH (s:InterchangeStop) RETURN s.id AS answer ORDER BY answer LIMIT 25"}
+{"qid":"T2","cypher":"MATCH (r)-[:servesStop]->(:Stop {stopName: 'Вокзал'}) RETURN r.id AS answer ORDER BY answer LIMIT 25"}
+{"qid":"T3","cypher":"MATCH (t:Trip)-[:hasState]->(:DelayedState) RETURN t.id AS answer ORDER BY answer LIMIT 25"}
+{"qid":"T4","cypher":"MATCH (d:Delay)-[:measurementOf]->(t:Trip) WHERE d.delayMinutes > 10 RETURN t.id AS answer ORDER BY answer LIMIT 25"}
+{"qid":"T5","cypher":"MATCH (s:Stop) WHERE s.wheelchairAccessible = 'true' RETURN s.id AS answer ORDER BY answer LIMIT 25"}
+{"qid":"T6","cypher":"MATCH (f:Frequency)-[:frequencyOfRoute]->(r) WHERE f.headwayMinutes <= 10 RETURN r.id AS answer ORDER BY answer LIMIT 25"}
+{"qid":"T7","cypher":"MATCH (t:Trip)-[:tripOfRoute]->(r:TransportRoute) RETURN t.id AS answer ORDER BY answer LIMIT 25"}
+{"qid":"T8","cypher":"MATCH (d:DecisionSupport)-[:basedOnForecast]->(f:Forecast) MATCH (d)-[:hasRecommendation]->(rec:Recommendation) RETURN rec.id AS answer ORDER BY answer LIMIT 25"}
+{"qid":"T9","cypher":"MATCH (c:Congestion {id: 'Congestion_Horodotska'})-[:affectsTrip]->(t:Trip) RETURN t.id AS answer ORDER BY answer LIMIT 25"}
+{"qid":"T10","cypher":"MATCH (sensor:GPSTracker)-[:measures]->(:Delay) RETURN sensor.id AS answer ORDER BY answer LIMIT 25"}
+{"qid":"T11","cypher":"MATCH (a:TransportAgency {agencyName: 'ЛьвівЕлектротранс'})<-[:operatesTrip]-(t:Trip) RETURN t.id AS answer ORDER BY answer LIMIT 25"}
+{"qid":"T12","cypher":"MATCH (:Passenger)-[:passengerRecommendation]->(rec:Recommendation)-[:recommends]->(r) RETURN r.id AS answer ORDER BY answer LIMIT 25"}

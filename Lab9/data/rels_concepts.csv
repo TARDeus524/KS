@@ -1,0 +1,107 @@
+startId,relType,endId,source,confidence,evidence,status,validFrom
+C01_GPSTracker,IS_A,C16,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C02,HAS_PART,C12,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C02,HAS_PART,C14,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C02,HAS_PART,C20,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,Headway (time between trips) for headway-based service or a compressed representation of fixed-schedule service.,verified,2026-10-27
+C02,HAS_PART,C24_Stop,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,Stops where vehicles pick up or drop off riders.,verified,2026-10-27
+C02,HAS_PART,C27,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,Transit routes. A route is a group of trips that are displayed to riders as a single service.,verified,2026-10-27
+C02,HAS_PART,C33,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,Rules for making connections at transfer points between routes.,verified,2026-10-27
+C02,HAS_PART,C39_Trip,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,Trips for each route.,verified,2026-10-27
+C02,HAS_PART,C42_Schedule,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,Service dates specified using a weekly schedule with start and end dates.,verified,2026-10-27
+C02,HAS_PART,C46_Fare,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C02,HAS_PART,C53_RouteShape,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Rules for mapping vehicle travel paths, sometimes referred to as route alignments.",verified,2026-10-27
+C02,HAS_PART,C55,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,Pathways linking together locations within stations.,verified,2026-10-27
+C02,IS_A,C16,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,A complete set of files defined by this specification reference.,verified,2026-10-27
+C03,DEPENDS_ON,C05,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,is a concrete XML scheme implementing the central components of the Transmodel model as a modular W3C schema.,verified,2026-10-27
+C03,IS_A,C45,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,is a concrete XML scheme implementing the central components of the Transmodel model as a modular W3C schema.,verified,2026-10-27
+C04,DEPENDS_ON,C05,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,Transmodel has been fundamental to the development of a number of concrete national data models and European Standards,verified,2026-10-27
+C04,IS_A,C45,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,now a CEN technical specification,verified,2026-10-27
+C05,HAS_PART,C09,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,real-time passenger information,verified,2026-10-27
+C05,HAS_PART,C36,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,journey planning,verified,2026-10-27
+C05,HAS_PART,C42_Schedule,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"schedules, journey planning",verified,2026-10-27
+C05,HAS_PART,C48_TransportNetwork,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,covering multiple subdomains including transport network infrastructure and topology,verified,2026-10-27
+C05,HAS_PART,C52,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C05,IS_A,C45,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,is a European Standard for modelling and exchanging public transport information.,verified,2026-10-27
+C06,DEPENDS_ON,C01_GPSTracker,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,processing data collected from transit vehicles with telematics and GPS tracking units,verified,2026-10-27
+C06,HAS_PART,C09,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C06,HAS_PART,C13,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C06,HAS_PART,C31_Passenger,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C06,HAS_PART,C44,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,traffic management,verified,2026-10-27
+C06,HAS_PART,C48_TransportNetwork,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C06,HAS_PART,C50_Vehicle,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C06,IS_A,C49_TransportSystem,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,is an advanced application that aims to provide services relating to different modes of transport and traffic management,verified,2026-10-27
+C07,HAS_PART,C49_TransportSystem,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C09,HAS_PART,C54_TravelTime,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C10_Bus,HAS_EXAMPLE,C11,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C10_Bus,IS_A,C50_Vehicle,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,3 - Bus. Used for short- and long-distance bus routes.,verified,2026-10-27
+C12,HAS_PART,C27,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,Agency for the specified route.,verified,2026-10-27
+C13,HAS_PART,C30,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C13,HAS_PART,C37,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C13,HAS_PART,C38,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C14,HAS_PART,C39_Trip,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,A block consists of a single trip or many sequential trips made using the same vehicle,verified,2026-10-27
+C15,GENERATES,C32_PassengerFlow,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C15,IS_A,C16,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C17_Dispatcher,DEPENDS_ON,C01_GPSTracker,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C17_Dispatcher,RESPONDS_TO,C35,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C19_LoadFactor,CAUSES,C23_Delay,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C20,DEPENDS_ON,C39_Trip,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,Identifies a trip to which the specified headway of service applies.,verified,2026-10-27
+C20,HAS_PART,C08_Frequency,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,Headway (time between trips) for headway-based service or a compressed representation of fixed-schedule service.,verified,2026-10-27
+C21,LOCATED_AT,C24_Stop,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,Times that a vehicle arrives at and departs from stops for each trip.,verified,2026-10-27
+C22,CAUSES,C23_Delay,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C23_Delay,INCREASES,C54_TravelTime,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C24_Stop,HAS_EXAMPLE,C25,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C24_Stop,HAS_PART,C55,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,Pathways linking together locations within stations.,verified,2026-10-27
+C24_Stop,LOCATED_AT,C18_NetworkSegment,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C27,HAS_EXAMPLE,C28,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C27,HAS_PART,C18_NetworkSegment,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C27,HAS_PART,C39_Trip,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,A route is a group of trips that are displayed to riders as a single service.,verified,2026-10-27
+C27,SERVES,C24_Stop,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,Multiple routes may use the same stop_id,verified,2026-10-27
+C28,SERVES,C25,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C29,IS_A,C50_Vehicle,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"1 - Subway, Metro. Any underground rail system within a metropolitan area.",verified,2026-10-27
+C30,DEPENDS_ON,C01_GPSTracker,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C30,DEPENDS_ON,C02,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C30,DEPENDS_ON,C48_TransportNetwork,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C31_Passenger,GENERATES,C32_PassengerFlow,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C31_Passenger,GENERATES,C36,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C32_PassengerFlow,CAUSES,C19_LoadFactor,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C33,DEPENDS_ON,C27,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,Rules for making connections at transfer points between routes.,verified,2026-10-27
+C34,HAS_PART,C24_Stop,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C35,CAUSES,C23_Delay,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C35,HAS_EXAMPLE,C22,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C36,HAS_PART,C39_Trip,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C37,DEPENDS_ON,C01_GPSTracker,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C37,DEPENDS_ON,C15,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C37,DEPENDS_ON,C32_PassengerFlow,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C37,DEPENDS_ON,C54_TravelTime,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C38,DEPENDS_ON,C30,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C38,DEPENDS_ON,C37,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C38,RECOMMENDS,C40_Recommendation,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C39_Trip,HAS_PART,C21,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,Times that a vehicle arrives at and departs from stops for each trip.,verified,2026-10-27
+C39_Trip,HAS_PART,C24_Stop,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,A trip is a sequence of two or more stops that occur during a specific time period.,verified,2026-10-27
+C39_Trip,HAS_PART,C54_TravelTime,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,allow an estimation of the longest amount of time a rider can expect the on-demand trip to take,verified,2026-10-27
+C39_Trip,SCHEDULED_BY,C26_ServiceCalendar,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,Identifies a set of dates when service is available for one or more routes.,verified,2026-10-27
+C39_Trip,SCHEDULED_BY,C42_Schedule,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C40_Recommendation,HAS_EXAMPLE,C41,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C40_Recommendation,RECOMMENDS,C17_Dispatcher,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C40_Recommendation,RECOMMENDS,C31_Passenger,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C42_Schedule,DEPENDS_ON,C32_PassengerFlow,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C42_Schedule,HAS_EXAMPLE,C43,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C42_Schedule,HAS_PART,C08_Frequency,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C44,HAS_PART,C19_LoadFactor,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C44,HAS_PART,C23_Delay,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C44,HAS_PART,C54_TravelTime,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C46_Fare,HAS_PART,C27,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,Fare information for a transit agency's routes.,verified,2026-10-27
+C47_Tram,IS_A,C50_Vehicle,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"0 - Tram, Streetcar, Light rail. Any light rail or street level system within a metropolitan area.",verified,2026-10-27
+C48_TransportNetwork,HAS_PART,C18_NetworkSegment,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C48_TransportNetwork,HAS_PART,C24_Stop,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C48_TransportNetwork,HAS_PART,C27,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C48_TransportNetwork,HAS_PART,C34,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C49_TransportSystem,HAS_PART,C13,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C49_TransportSystem,HAS_PART,C31_Passenger,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C49_TransportSystem,HAS_PART,C44,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C49_TransportSystem,HAS_PART,C48_TransportNetwork,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C49_TransportSystem,HAS_PART,C50_Vehicle,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C49_TransportSystem,HAS_PART,C52,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C51_Trolleybus,IS_A,C50_Vehicle,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,11 - Trolleybus. Electric buses that draw power from overhead wires using poles.,verified,2026-10-27
+C52,HAS_PART,C17_Dispatcher,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,"Узгоджено з таксономією ЛР4, семантичною мережею ЛР5 та експертною картою v2",verified,2026-10-27
+C53_RouteShape,DEPENDS_ON,C39_Trip,"ЛР6: Експертна карта v2 (55 понять, 106 зв'язків)",0.95,Identifies a geospatial shape describing the vehicle travel path for a trip.,verified,2026-10-27

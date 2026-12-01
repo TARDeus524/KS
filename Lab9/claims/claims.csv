@@ -1,0 +1,18 @@
+id,claim,type,source,verification_level,status,evidence
+C01,Граф містить 169 вузлів.,fact,results/import_log.json,V2,verified,counts_after_first.nodes
+C02,Граф містить 285 зв'язків.,fact,results/import_log.json,V2,verified,counts_after_first.rels
+C03,Створено 3 унікальні обмеження та 3 користувацькі індекси.,fact,results/import_log.json,V2,verified,SHOW CONSTRAINTS та SHOW INDEXES
+C04,Повторний LOAD CSV/MERGE не змінив числа вузлів і зв'язків.,fact,results/import_log.json,V2,verified,idempotent=True
+C05,Повторне створення наявного Concept.id порушило унікальне обмеження.,fact,results/import_log.json,V2,verified,{neo4j_code: Neo.ClientError.Schema.ConstraintValidationFailed} {message: Node(0) already exists with label `Concept` and property `id` = 'C01_GPSTracker'} {gql_status: 50N42} {gql_status_description: error: general processing exception - unexpected error. Unexpected error has occurred. See debug log for details.}
+C06,У Neo4j виконано 15 запитів Cypher.,fact,results/cypher_results.json,V2,verified,кількість рядків queries/*.cypher
+C07,Незалежна ручна звірка пройшла 3/3 рази.,fact,results/cypher_results.json,V2,verified,"{""q2_routes_vokzal"": {""expected"": [""Route_25"", ""Route_31"", ""Route_9""], ""got"": [""Route_25"", ""Route_31"", ""Route_9""], ""status"": ""PASS""}, ""q6_frequent"": {""expected"": [""Route_9""], ""got"": [""Route_9""], ""status"": ""PASS""}, ""q9_delay_over_10"": {""expected"": [""Trip_9_0800""], ""got"": [""Trip_9_0800""], ""status"": ""PASS""}}"
+C08,PageRank-топ-1: Шлях у станції (0.8959).,fact,results/gds_report.json,V4,verified,pagerank_top10[0]
+C09,Louvain утворив 12 спільнот.,fact,results/gds_report.json,V4,verified,community_count
+C10,PageRank записано у 55 вузлів :Concept.,fact,results/gds_report.json,V4,verified,writeback_check
+C11,Результати SPARQL і Cypher збіглися у 5/5 парах.,fact,results/sparql_vs_cypher.json,V4,verified,normalized result-set comparison
+C12,Сирі text-to-Cypher чернетки правильні 9/12.,fact,results/t2c_eval.json,V4,verified,raw_share=0.75
+C13,Після виправлень правильні 12/12 відповіді.,fact,results/t2c_eval.json,V4,verified,final_share=1.0
+C14,Роль reader заблокувала пробну операцію CREATE.,fact,results/t2c_eval.json,V4,verified,"{neo4j_code: Neo.ClientError.Security.Forbidden} {message: Creating new node label on database 'neo4j' is not allowed for user 't2c_reader' with roles [PUBLIC, reader]. See GRANT CREATE NEW NODE LABEL ON DATABASE `neo4j`...} {gql_status: 42NFF} {gql_status_description: error: syntax error or access rule violation - permission/access denied. Access denied, see the security logs for details.}"
+C15,Сира чернетка T5 коректно відповідала питанню.,hypothesis,llm_log/raw_t2c_output.jsonl,V4,rejected,"рядок 'true' порівняно з boolean; actual=[]; expected=['Stop_Politekhnika', 'Stop_Vokzal']"
+C16,Сира чернетка T7 коректно відповідала питанню.,hypothesis,llm_log/raw_t2c_output.jsonl,V4,rejected,"TransportRoute повернув також трамвайний рейс; actual=['Trip_25_0815', 'Trip_31_0700', 'Trip_9_0800', 'Trip_9_0830']; expected=['Trip_25_0815', 'Trip_9_0800', 'Trip_9_0830']"
+C17,Сира чернетка T11 коректно відповідала питанню.,hypothesis,llm_log/raw_t2c_output.jsonl,V4,rejected,обернений напрямок operatesTrip; actual=[]; expected=['Trip_31_0700']

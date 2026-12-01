@@ -1,0 +1,146 @@
+{
+  "date": "2026-11-09",
+  "queries": {
+    "q06_before": {
+      "ops": [
+        {
+          "operator": "ProduceResults@neo4j",
+          "rows": 1,
+          "detail": ""
+        },
+        {
+          "operator": "Projection@neo4j",
+          "rows": 1,
+          "detail": ""
+        },
+        {
+          "operator": "Sort@neo4j",
+          "rows": 1,
+          "detail": ""
+        },
+        {
+          "operator": "Projection@neo4j",
+          "rows": 1,
+          "detail": ""
+        },
+        {
+          "operator": "Filter@neo4j",
+          "rows": 1,
+          "detail": ""
+        },
+        {
+          "operator": "DirectedRelationshipTypeScan@neo4j",
+          "rows": 2,
+          "detail": ""
+        }
+      ],
+      "elapsed_ms": 40.43,
+      "db_hits": 2
+    },
+    "q02_before": {
+      "ops": [
+        {
+          "operator": "ProduceResults@neo4j",
+          "rows": 3,
+          "detail": ""
+        },
+        {
+          "operator": "Sort@neo4j",
+          "rows": 3,
+          "detail": ""
+        },
+        {
+          "operator": "Projection@neo4j",
+          "rows": 3,
+          "detail": ""
+        },
+        {
+          "operator": "Expand(All)@neo4j",
+          "rows": 3,
+          "detail": ""
+        },
+        {
+          "operator": "Filter@neo4j",
+          "rows": 1,
+          "detail": ""
+        },
+        {
+          "operator": "NodeByLabelScan@neo4j",
+          "rows": 4,
+          "detail": ""
+        }
+      ],
+      "elapsed_ms": 29.81,
+      "db_hits": 7
+    },
+    "q06_after": {
+      "ops": [
+        {
+          "operator": "ProduceResults@neo4j",
+          "rows": 1,
+          "detail": ""
+        },
+        {
+          "operator": "Projection@neo4j",
+          "rows": 1,
+          "detail": ""
+        },
+        {
+          "operator": "Expand(All)@neo4j",
+          "rows": 1,
+          "detail": ""
+        },
+        {
+          "operator": "Filter@neo4j",
+          "rows": 1,
+          "detail": ""
+        },
+        {
+          "operator": "NodeIndexSeekByRange@neo4j",
+          "rows": 1,
+          "detail": ""
+        }
+      ],
+      "elapsed_ms": 33.28,
+      "db_hits": 2
+    },
+    "q02_after": {
+      "ops": [
+        {
+          "operator": "ProduceResults@neo4j",
+          "rows": 3,
+          "detail": ""
+        },
+        {
+          "operator": "Sort@neo4j",
+          "rows": 3,
+          "detail": ""
+        },
+        {
+          "operator": "Projection@neo4j",
+          "rows": 3,
+          "detail": ""
+        },
+        {
+          "operator": "Expand(All)@neo4j",
+          "rows": 3,
+          "detail": ""
+        },
+        {
+          "operator": "Filter@neo4j",
+          "rows": 1,
+          "detail": ""
+        },
+        {
+          "operator": "NodeIndexSeek@neo4j",
+          "rows": 1,
+          "detail": ""
+        }
+      ],
+      "elapsed_ms": 31.14,
+      "db_hits": 4
+    }
+  },
+  "q06_after_query": "MATCH (f:Entity)-[:frequencyOfRoute]->(r) USING INDEX f:Entity(headwayMinutes) WHERE f:Frequency AND f.headwayMinutes <= 10 RETURN r.id AS route, f.headwayMinutes AS headwayMinutes ORDER BY headwayMinutes",
+  "q02_after_query": "MATCH (r)-[:servesStop]->(s:Entity) USING INDEX s:Entity(stopName) WHERE s:Stop AND s.stopName = 'Вокзал' RETURN r.id AS route ORDER BY route"
+}

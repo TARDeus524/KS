@@ -1,0 +1,274 @@
+{
+  "date": "2026-11-09",
+  "questions": 12,
+  "raw_correct": 9,
+  "raw_share": 0.75,
+  "final_correct": 12,
+  "final_share": 1.0,
+  "write_readonly_proof": {
+    "blocked": true,
+    "neo4j_code": "GqlError",
+    "message": "{neo4j_code: Neo.ClientError.Security.Forbidden} {message: Creating new node label on database 'neo4j' is not allowed for user 't2c_reader' with roles [PUBLIC, reader]. See GRANT CREATE NEW NODE LABEL ON DATABASE `neo4j`...} {gql_status: 42NFF} {gql_status_description: error: syntax error or access rule violation - permission/access denied. Access denied, see the security logs for details.}"
+  },
+  "checks": {
+    "read_only_role": true,
+    "schema_in_prompt": true,
+    "limit_present": true
+  },
+  "rows": [
+    {
+      "qid": "T1",
+      "question": "Які зупинки є пересадочними?",
+      "expected": [
+        "Stop_Rynok",
+        "Stop_Vokzal"
+      ],
+      "raw_cypher": "MATCH (s:InterchangeStop) RETURN s.id AS answer ORDER BY answer LIMIT 25",
+      "raw_executed": true,
+      "raw_result": [
+        "Stop_Rynok",
+        "Stop_Vokzal"
+      ],
+      "raw_correct": true,
+      "raw_elapsed_ms": 25.3,
+      "human_correction": null,
+      "final_result": [
+        "Stop_Rynok",
+        "Stop_Vokzal"
+      ],
+      "final_correct": true,
+      "final_elapsed_ms": 25.3
+    },
+    {
+      "qid": "T10",
+      "question": "Які датчики вимірюють затримку рейса №9?",
+      "expected": [
+        "GPS_2501"
+      ],
+      "raw_cypher": "MATCH (sensor:GPSTracker)-[:measures]->(:Delay) RETURN sensor.id AS answer ORDER BY answer LIMIT 25",
+      "raw_executed": true,
+      "raw_result": [
+        "GPS_2501"
+      ],
+      "raw_correct": true,
+      "raw_elapsed_ms": 23.76,
+      "human_correction": null,
+      "final_result": [
+        "GPS_2501"
+      ],
+      "final_correct": true,
+      "final_elapsed_ms": 23.76
+    },
+    {
+      "qid": "T11",
+      "question": "Які рейси виконує ЛьвівЕлектротранс?",
+      "expected": [
+        "Trip_31_0700"
+      ],
+      "raw_cypher": "MATCH (a:TransportAgency {agencyName: 'ЛьвівЕлектротранс'})<-[:operatesTrip]-(t:Trip) RETURN t.id AS answer ORDER BY answer LIMIT 25",
+      "raw_executed": true,
+      "raw_result": [],
+      "raw_correct": false,
+      "raw_elapsed_ms": 35.2,
+      "human_correction": "MATCH (a:TransportAgency {agencyName: 'ЛьвівЕлектротранс'})-[:operatesTrip]->(t:Trip) RETURN t.id AS answer ORDER BY answer LIMIT 25",
+      "final_result": [
+        "Trip_31_0700"
+      ],
+      "final_correct": true,
+      "final_elapsed_ms": 37.2
+    },
+    {
+      "qid": "T12",
+      "question": "Який маршрут рекомендовано пасажиру?",
+      "expected": [
+        "Route_31"
+      ],
+      "raw_cypher": "MATCH (:Passenger)-[:passengerRecommendation]->(rec:Recommendation)-[:recommends]->(r) RETURN r.id AS answer ORDER BY answer LIMIT 25",
+      "raw_executed": true,
+      "raw_result": [
+        "Route_31"
+      ],
+      "raw_correct": true,
+      "raw_elapsed_ms": 39.85,
+      "human_correction": null,
+      "final_result": [
+        "Route_31"
+      ],
+      "final_correct": true,
+      "final_elapsed_ms": 39.85
+    },
+    {
+      "qid": "T2",
+      "question": "Які маршрути обслуговують зупинку «Вокзал»?",
+      "expected": [
+        "Route_25",
+        "Route_31",
+        "Route_9"
+      ],
+      "raw_cypher": "MATCH (r)-[:servesStop]->(:Stop {stopName: 'Вокзал'}) RETURN r.id AS answer ORDER BY answer LIMIT 25",
+      "raw_executed": true,
+      "raw_result": [
+        "Route_25",
+        "Route_31",
+        "Route_9"
+      ],
+      "raw_correct": true,
+      "raw_elapsed_ms": 36.82,
+      "human_correction": null,
+      "final_result": [
+        "Route_25",
+        "Route_31",
+        "Route_9"
+      ],
+      "final_correct": true,
+      "final_elapsed_ms": 36.82
+    },
+    {
+      "qid": "T3",
+      "question": "Які рейси мають стан затримки?",
+      "expected": [
+        "Trip_9_0800"
+      ],
+      "raw_cypher": "MATCH (t:Trip)-[:hasState]->(:DelayedState) RETURN t.id AS answer ORDER BY answer LIMIT 25",
+      "raw_executed": true,
+      "raw_result": [
+        "Trip_9_0800"
+      ],
+      "raw_correct": true,
+      "raw_elapsed_ms": 21.65,
+      "human_correction": null,
+      "final_result": [
+        "Trip_9_0800"
+      ],
+      "final_correct": true,
+      "final_elapsed_ms": 21.65
+    },
+    {
+      "qid": "T4",
+      "question": "Які рейси мають затримку понад 10 хвилин?",
+      "expected": [
+        "Trip_9_0800"
+      ],
+      "raw_cypher": "MATCH (d:Delay)-[:measurementOf]->(t:Trip) WHERE d.delayMinutes > 10 RETURN t.id AS answer ORDER BY answer LIMIT 25",
+      "raw_executed": true,
+      "raw_result": [
+        "Trip_9_0800"
+      ],
+      "raw_correct": true,
+      "raw_elapsed_ms": 24.11,
+      "human_correction": null,
+      "final_result": [
+        "Trip_9_0800"
+      ],
+      "final_correct": true,
+      "final_elapsed_ms": 24.11
+    },
+    {
+      "qid": "T5",
+      "question": "Які зупинки доступні для маломобільних пасажирів?",
+      "expected": [
+        "Stop_Politekhnika",
+        "Stop_Vokzal"
+      ],
+      "raw_cypher": "MATCH (s:Stop) WHERE s.wheelchairAccessible = 'true' RETURN s.id AS answer ORDER BY answer LIMIT 25",
+      "raw_executed": true,
+      "raw_result": [],
+      "raw_correct": false,
+      "raw_elapsed_ms": 26.78,
+      "human_correction": "MATCH (s:AccessibleStop) RETURN s.id AS answer ORDER BY answer LIMIT 25",
+      "final_result": [
+        "Stop_Politekhnika",
+        "Stop_Vokzal"
+      ],
+      "final_correct": true,
+      "final_elapsed_ms": 27.05
+    },
+    {
+      "qid": "T6",
+      "question": "Які маршрути мають інтервал руху не більше 10 хвилин?",
+      "expected": [
+        "Route_9"
+      ],
+      "raw_cypher": "MATCH (f:Frequency)-[:frequencyOfRoute]->(r) WHERE f.headwayMinutes <= 10 RETURN r.id AS answer ORDER BY answer LIMIT 25",
+      "raw_executed": true,
+      "raw_result": [
+        "Route_9"
+      ],
+      "raw_correct": true,
+      "raw_elapsed_ms": 34.45,
+      "human_correction": null,
+      "final_result": [
+        "Route_9"
+      ],
+      "final_correct": true,
+      "final_elapsed_ms": 34.45
+    },
+    {
+      "qid": "T7",
+      "question": "Які рейси виконуються автобусами?",
+      "expected": [
+        "Trip_25_0815",
+        "Trip_9_0800",
+        "Trip_9_0830"
+      ],
+      "raw_cypher": "MATCH (t:Trip)-[:tripOfRoute]->(r:TransportRoute) RETURN t.id AS answer ORDER BY answer LIMIT 25",
+      "raw_executed": true,
+      "raw_result": [
+        "Trip_25_0815",
+        "Trip_31_0700",
+        "Trip_9_0800",
+        "Trip_9_0830"
+      ],
+      "raw_correct": false,
+      "raw_elapsed_ms": 28.47,
+      "human_correction": "MATCH (t:Trip)-[:tripOfRoute]->(r:BusRoute) RETURN t.id AS answer ORDER BY answer LIMIT 25",
+      "final_result": [
+        "Trip_25_0815",
+        "Trip_9_0800",
+        "Trip_9_0830"
+      ],
+      "final_correct": true,
+      "final_elapsed_ms": 25.17
+    },
+    {
+      "qid": "T8",
+      "question": "Яка рекомендація випливає з прогнозу для рейсу №9 о 08:00?",
+      "expected": [
+        "Recommendation_R1"
+      ],
+      "raw_cypher": "MATCH (d:DecisionSupport)-[:basedOnForecast]->(f:Forecast) MATCH (d)-[:hasRecommendation]->(rec:Recommendation) RETURN rec.id AS answer ORDER BY answer LIMIT 25",
+      "raw_executed": true,
+      "raw_result": [
+        "Recommendation_R1"
+      ],
+      "raw_correct": true,
+      "raw_elapsed_ms": 35.37,
+      "human_correction": null,
+      "final_result": [
+        "Recommendation_R1"
+      ],
+      "final_correct": true,
+      "final_elapsed_ms": 35.37
+    },
+    {
+      "qid": "T9",
+      "question": "Які рейси постраждали від затору на Гороцькій?",
+      "expected": [
+        "Trip_9_0800"
+      ],
+      "raw_cypher": "MATCH (c:Congestion {id: 'Congestion_Horodotska'})-[:affectsTrip]->(t:Trip) RETURN t.id AS answer ORDER BY answer LIMIT 25",
+      "raw_executed": true,
+      "raw_result": [
+        "Trip_9_0800"
+      ],
+      "raw_correct": true,
+      "raw_elapsed_ms": 38.2,
+      "human_correction": null,
+      "final_result": [
+        "Trip_9_0800"
+      ],
+      "final_correct": true,
+      "final_elapsed_ms": 38.2
+    }
+  ]
+}

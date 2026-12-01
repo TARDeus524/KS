@@ -1,0 +1,110 @@
+name,description,query,id,parentId,isFolder,isProtected
+Lab9,,,99,0,true,false
+Q01 — Які зупинки є пересадочними?,Мітка InterchangeStop = матеріалізований висновок HermiT.,"// Q01 — CQ1: Які зупинки є пересадочними?
+// Конструкція: мітка вузла = матеріалізований висновок HermiT (ЛР7-ЛР8).
+// Очікується: Stop_Rynok, Stop_Vokzal.
+MATCH (s:InterchangeStop)
+RETURN s.id AS stop, s.stopName AS stopName
+ORDER BY stop;",100,99,false,false
+Q02 — Які маршрути обслуговують зупинку «Вокзал»?,Шлях servesStop + фільтр за stopName.,"// Q02 — CQ2: Які маршрути обслуговують зупинку «Вокзал»?
+// Конструкція: шлях довжини 1 + фільтр за властивістю.
+// Очікується: Route_9, Route_25, Route_31.
+MATCH (r)-[:servesStop]->(s:Stop {stopName: 'Вокзал'})
+RETURN r.id AS route, r.routeType AS routeType
+ORDER BY route;",101,99,false,false
+Q03 — Які рейси мають стан затримки?,Шлях hasState + OPTIONAL MATCH.,"// Q03 — CQ3: Які рейси мають стан затримки?
+// Конструкція: шлях t-Trip-[:hasState]->stan, OPTIONAL MATCH для деталей.
+// Очікується: Trip_9_0800 (delayMinutes 12).
+MATCH (t:Trip)-[:hasState]->(st:DelayedState)
+OPTIONAL MATCH (t)-[:hasMeasurement]->(d:Delay)
+RETURN t.id AS trip, st.id AS state, d.delayMinutes AS delayMinutes
+ORDER BY trip;",102,99,false,false
+Q04 — Яка ділянка і який рейс зазнали впливу затору?,Ланцюг hasEvent/affectsTrip.,"// Q04 — CQ4: Яка ділянка і який рейс зазнали впливу затору?
+// Конструкція: ланцюг подія -> ділянка/рейс, OPTIONAL для оберненого зв'язку.
+// Очікується: Seg_Vokzal_Rynok + Trip_9_0800.
+MATCH (seg)-[:hasEvent]->(c:Congestion {id: 'Congestion_Horodotska'})
+OPTIONAL MATCH (c)-[:affectsTrip]->(t:Trip)
+RETURN seg.id AS segment, c.eventTime AS eventTime, t.id AS affectedTrip
+ORDER BY segment;",103,99,false,false
+Q05 — Які зупинки доступні для маломобільних пасажирів?,Мітка vs флаг wheelchairAccessible; collect.,"// Q05 — CQ5: Які зупинки доступні для маломобільних пасажирів?
+// Конструкція: порівняння двох шляхів відповіді — за міткою AccessibleStop
+// (висновок HermiT) та за флагом wheelchairAccessible = true.
+// Очікується: Stop_Politekhnika, Stop_Vokzal.
+MATCH (a:AccessibleStop)
+OPTIONAL MATCH (f:Stop {wheelchairAccessible: true})
+RETURN collect(DISTINCT a.id) AS byInference,
+       collect(DISTINCT f.id) AS byFlag;",104,99,false,false
+Q06 — Які маршрути мають інтервал руху ≤ 10 хв?,WHERE з числовим порівнянням.,"// Q06 — CQ6: Які маршрути мають інтервал руху не більше 10 хвилин?
+// Конструкція: фільтр-вираз WHERE з числовою властивістю.
+// Очікується: Route_9 (headwayMinutes 10).
+MATCH (f:Frequency)-[:frequencyOfRoute]->(r)
+WHERE f.headwayMinutes <= 10
+RETURN r.id AS route, f.headwayMinutes AS headwayMinutes
+ORDER BY headwayMinutes;",105,99,false,false
+Q07 — Які рейси виконуються автобусами?,Мітка підкласу BusRoute.,"// Q07 — CQ7: Які рейси виконуються автобусами?
+// Конструкція: мітка підкласу BusRoute замість запиту до ієрархії класів.
+// Очікується: Trip_9_0800, Trip_9_0830, Trip_25_0815.
+MATCH (t:Trip)-[:tripOfRoute]->(r:BusRoute)
+RETURN t.id AS trip, r.id AS route
+ORDER BY trip;",106,99,false,false
+Q08 — Яке рішення і рекомендація випливають з прогнозу?,Ланцюг прогноз->рішення->рекомендація->маршрут.,"// Q08 — CQ8: Яке рішення і рекомендація випливають з прогнозу?
+// Конструкція: ланцюг 4 вузлів + OPTIONAL для рекомендованого маршруту.
+// Очікується: Forecast_9_Peak -> Decision_D1 -> Recommendation_R1 -> Route_31.
+MATCH (fc:Forecast)<-[:basedOnForecast]-(d:DecisionSupport)-[:hasRecommendation]->(rec:Recommendation)
+OPTIONAL MATCH (rec)-[:recommends]->(r)
+RETURN fc.id AS forecast, fc.confidence AS confidence,
+       d.id AS decision, rec.id AS recommendation, r.id AS recommendedRoute;",107,99,false,false
+Q09 — Які рейси мають затримку понад 10 хвилин?,WHERE delayMinutes > 10.,"// Q09 — CQ9: Які рейси мають затримку понад 10 хвилин?
+// Конструкція: фільтр WHERE d.delayMinutes > 10.
+// Очікується: Trip_9_0800 (12 хв).
+MATCH (d:Delay)-[:measurementOf]->(t:Trip)
+WHERE d.delayMinutes > 10
+RETURN t.id AS trip, d.delayMinutes AS delayMinutes
+ORDER BY delayMinutes DESC;",108,99,false,false
+Q10 — Які джерела даних описують транспортну мережу?,Типізований шлях datasetDescribes.,"// Q10 — CQ10: Які джерела даних описують транспортну мережу?
+// Конструкція: типізований шлях Dataset -[:datasetDescribes]-> Network.
+// Очікується: GTFS_Lviv, SIRI_Lviv, NeTEx_Lviv.
+MATCH (ds)-[:datasetDescribes]->(n)
+RETURN ds.id AS dataset, labels(ds) AS datasetLabels, n.id AS network
+ORDER BY dataset;",109,99,false,false
+Q11 — Хто зазнає впливу затору на Гороцькій (до глибини 4)?,Шлях змінної довжини *1..4 вплив події.,"// Q11 — аналіз впливу 1: наслідки затору (шлях змінної довжини до глибини 4).
+// Подія -> ділянка/рейс -> вимірювання/стан -> датчик; змінна довжина *1..4.
+// Очікувана зона впливу: Seg_Vokzal_Rynok, Trip_9_0800, Dispatcher_01,
+// State_Delayed_9, Delay_9_0800, Load_9_0800, TravelTime_9_0800, GPS_2501, Counter_2501.
+MATCH path = (c:Congestion)-[:affectsTrip|affectsSegment|handledBy|hasMeasurement|hasState|measuredBy*1..4]->(x:Entity)
+WHERE x.id <> c.id
+RETURN c.id AS event,
+       length(path) AS depth,
+       collect(DISTINCT x.id) AS impactedNodes
+ORDER BY depth;",110,99,false,false
+Q12 — Які непрямі залежності понять мають глибину ≥ 3?,Змішані HAS_PART/IS_A/DEPENDS_ON шляхи глибиною 3..6.,"// Q12 — аналіз впливу 2: непрямі залежності понять глибиною >= 3.
+// Змішані типи таксономії карти v2: HAS_PART (ціле-частина), IS_A (різновид),
+// DEPENDS_ON (залежністьKnowledge). Показує, на які поняття спирається рішення.
+// Конструкція: шлях змінної довжини *3..6 + WHERE length >= 3 (без повторів вузлів).
+MATCH path = (a:Concept)-[:HAS_PART|IS_A|DEPENDS_ON*3..6]->(b:Concept)
+WHERE all(i IN range(0, size(nodes(path))-2)
+          WHERE nodes(path)[i] <> nodes(path)[i+1])
+RETURN [n IN nodes(path) | n.name] AS chain, length(path) AS depth
+ORDER BY depth DESC, chain
+LIMIT 10;",111,99,false,false
+Q13 — Найкоротший ланцюг від Рекомендації_R1 до Route_31?,shortestPath у змішаному графі.,"// Q13 — якірний shortestPath: від Рекомендації_R1 до Route_31 (має бути прямий
+// зв'язок recommends). Показує найкоротший керівний ланцюг у змішаному графі.
+// Конструкція: shortestPath зі змінною довжиною до 6 стрибків (undirected).
+MATCH (rec:Recommendation {id: 'Recommendation_R1'}), (r {id: 'Route_31'})
+MATCH p = shortestPath((rec)-[*..6]-(r))
+RETURN [n IN nodes(p) | coalesce(n.name, n.id)] AS chain,
+       [x IN relationships(p) | type(x)] AS rels,
+       length(p) AS hops;",112,99,false,false
+Q14 — Скільки рейсів має кожен маршрут?,"Агрегація з WITH, ORDER BY, LIMIT.","// Q14 — агрегація з WITH: рейси за маршрутами (передача агрегатів далі по конвеєру).
+// Конструкція: WITH + count/collect + WHERE + ORDER BY + LIMIT.
+MATCH (t:Trip)-[:tripOfRoute]->(r)
+WITH r.id AS route, count(t) AS trips, collect(t.id) AS tripList
+RETURN route, trips, tripList
+ORDER BY trips DESC, route ASC
+LIMIT 5;",113,99,false,false
+Q15 — Яка послідовність зупинок рейсу Trip_9_0800?,Шлях Trip–StopTime–Stop з упорядкуванням за stopSequence; парний SPARQL-тест.,"// Q15 — контрольний для порівняння з SPARQL (ЛР8, q08_route_stop_path):
+// послідовність зупинок рейсу Trip_9_0800 за stopSequence.
+// Конструкція: шлях 2 стрибків + ORDER BY + колекція.
+MATCH (t:Trip {id: 'Trip_9_0800'})-[:hasStopTime]->(st:StopTime)-[:atStop]->(stop)
+RETURN st.stopSequence AS seq, stop.stopName AS stopName
+ORDER BY seq;",114,99,false,false

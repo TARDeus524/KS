@@ -1,0 +1,43 @@
+// ЛР9 — схема графової моделі (LPG): три типи міток вузлів,
+// 12 типів зв'язків поняттєвої карти, таксономія, FORMALIZED_AS,
+// 39 типів об'єктних властивостей ABox.
+digraph G {
+  rankdir=LR;
+  graph [fontname="DejaVu Sans", fontsize=11, ranksep=1.0, bgcolor="#FFFFFF"];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled",
+         penwidth=1.3, margin="0.22,0.10"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#555555", arrowsize=0.7];
+
+  Concept  [label="(:Concept)\nname = «Транспортна мережа»\nкількість: 55", fillcolor="#FFE9C7", color="#C87A00"];
+  Class    [label="(:Class)\nid, iri, def_label, parent\nкількість: 62", fillcolor="#D7E9FF", color="#1F61B0"];
+  Entity   [label="(:Entity :Stop :BusRoute :TramRoute :Trip :StopTime :Frequency\n:Delay :Congestion :Forecast :Recommendation …)\nid, iri, labels\nstopName, latitude, delayMinutes …\nкількість: 52", fillcolor="#DFF5E2", color="#1E7A38"];
+  Provenance [shape=note, label="Властивості походження зв'язків:\nsource, confidence, validFrom,\n+ evidence, status (карта v2)",
+              fillcolor="#F2E5FF", color="#6A3AA0"];
+
+  subgraph cluster_rel_concepts {
+     label="типи зв'язків (53 усього)";
+    fontname="DejaVu Sans";
+    style="dashed"; color="#888888";
+    MapRels  [shape=plain,
+              label="Поняття ↔ поняття (ЛР6, 106):\nHAS_PART 54 · DEPENDS_ON 17 · IS_A 11\nHAS_EXAMPLE 6 · CAUSES 4 · GENERATES 3 · SERVES 2\nRECOMMENDS 3 · LOCATED_AT 2 · SCHEDULED_BY 2\nINCREASES 1 · RESPONDS_TO 1"];
+    OntoRels [shape=plain,
+              label="Клас ↔ клас (ЛР7, 57):\nSUBCLASS_OF 57"];
+    FormalRels [shape=plain,
+              label="Поняття ↔ клас (ЛР9, 17):\nFORMALIZED_AS 17"];
+    OpsRels  [shape=plain,
+              label="Сутність ↔ сутність (ЛР7 GTFS, 105;\n39 типів об'єктних властивостей):\nservesStop 7 · servedByRoute 7 · hasTrip 4 · tripOfRoute 4\nstartsAt 4 · endsAt 4 · atStop 4 · stopTimeOfTrip 4\nhasState 4 · stateOfTrip 4 · usesVehicle 4 · assignedToTrip 4\noperatedBy 4 · operatesTrip 4 · measures 4 · measurementOf 3\nmeasuredBy 3 · hasMeasurement 3 · datasetDescribes 3\n… (решта — по 1-2)"];
+  }
+
+  Concept -> MapRels [dir=none, style=dashed];
+  OntoRels -> Class [dir=none, style=dashed];
+  FormalRels -> Class [dir=none, style=dashed];
+  Entity -> OpsRels [dir=none, style=dashed];
+
+  Concept -> FormalRels [label=" належить до типу", style=dashed, color="#5E5E00"];
+  FormalRels -> Class [label=" зв'язок", style=dashed, color="#5E5E00"];
+
+  Provenance -> MapRels [style=dotted, color="#6A3AA0", label="properties: source, confidence, validFrom (map)"];
+  Provenance -> OntoRels [style=dotted, color="#6A3AA0", label="properties: source, confidence, validFrom (onto)"];
+  Provenance -> FormalRels [style=dotted, color="#6A3AA0", label="properties: source, confidence, validFrom (form)"];
+  Provenance -> OpsRels [style=dotted, color="#6A3AA0", label="properties: source, confidence, validFrom (ops)"];
+}

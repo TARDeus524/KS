@@ -1,0 +1,56 @@
+id,name,kind
+C01_GPSTracker,GPS-трекер,Concept
+C02,GTFS-дані,Concept
+C03,NeTEx,Concept
+C04,SIRI,Concept
+C05,Transmodel (EN 12896),Concept
+C06,Інтелектуальна транспортна система,Concept
+C07,Інтелектуальне управління міською мобільністю,Concept
+C08_Frequency,Інтервал руху,Concept
+C09,Інформація для пасажирів,Concept
+C10_Bus,Автобус,Concept
+C11,Автобус №25,Concept
+C12,Агентство-перевізник,Concept
+C13,Аналітика та знання,Concept
+C14,Блок рейсів,Concept
+C15,Валідатор пасажирів,Concept
+C16,Джерело транспортних даних,Concept
+C17_Dispatcher,Диспетчер,Concept
+C18_NetworkSegment,Ділянка мережі,Concept
+C19_LoadFactor,Завантаженість,Concept
+C20,Запис frequencies,Concept
+C21,Запис stop_times,Concept
+C22,Затор на вул. Городоцькій,Concept
+C23_Delay,Затримка,Concept
+C24_Stop,Зупинка,Concept
+C25,Зупинка «Вокзал»,Concept
+C26_ServiceCalendar,Календар обслуговування,Concept
+C27,Маршрут,Concept
+C28,Маршрут №9,Concept
+C29,Метро,Concept
+C30,Оптимізація маршруту,Concept
+C31_Passenger,Пасажир,Concept
+C32_PassengerFlow,Пасажиропотік,Concept
+C33,Пересадка (GTFS),Concept
+C34,Пересадочний вузол,Concept
+C35,Подія на мережі,Concept
+C36,Поїздка,Concept
+C37,Прогнозування,Concept
+C38,Підтримка прийняття рішень,Concept
+C39_Trip,Рейс,Concept
+C40_Recommendation,Рекомендація,Concept
+C41,Рекомендація пересісти на трамвай,Concept
+C42_Schedule,Розклад,Concept
+C43,Розклад маршруту №9,Concept
+C44,Рух транспорту,Concept
+C45,Стандарт даних,Concept
+C46_Fare,Тариф,Concept
+C47_Tram,Трамвай,Concept
+C48_TransportNetwork,Транспортна мережа,Concept
+C49_TransportSystem,Транспортна система,Concept
+C50_Vehicle,Транспортний засіб,Concept
+C51_Trolleybus,Тролейбус,Concept
+C52,Управління транспортом,Concept
+C53_RouteShape,Форма маршруту,Concept
+C54_TravelTime,Час у дорозі,Concept
+C55,Шлях у станції,Concept

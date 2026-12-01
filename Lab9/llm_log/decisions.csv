@@ -1,0 +1,13 @@
+qid,decision,reason,corrected_cypher,verification
+T1,accepted,результат збігається з очікуваним,,executed_read_only
+T2,accepted,результат збігається з очікуваним,,executed_read_only
+T3,accepted,результат збігається з очікуваним,,executed_read_only
+T4,accepted,результат збігається з очікуваним,,executed_read_only
+T5,corrected,boolean-прапорець порівнювався з рядком; замінено на вивід матеріалізованого класу AccessibleStop,MATCH (s:AccessibleStop) RETURN s.id AS answer ORDER BY answer LIMIT 25,executed_read_only
+T6,accepted,результат збігається з очікуваним,,executed_read_only
+T7,corrected,загальна мітка TransportRoute включила трамвай; обмежено міткою BusRoute,MATCH (t:Trip)-[:tripOfRoute]->(r:BusRoute) RETURN t.id AS answer ORDER BY answer LIMIT 25,executed_read_only
+T8,accepted,результат збігається з очікуваним,,executed_read_only
+T9,accepted,результат збігається з очікуваним,,executed_read_only
+T10,accepted,результат збігається з очікуваним,,executed_read_only
+T11,corrected,напрямок operatesTrip був обернений; використано Agency -> Trip,MATCH (a:TransportAgency {agencyName: 'ЛьвівЕлектротранс'})-[:operatesTrip]->(t:Trip) RETURN t.id AS answer ORDER BY answer LIMIT 25,executed_read_only
+T12,accepted,результат збігається з очікуваним,,executed_read_only

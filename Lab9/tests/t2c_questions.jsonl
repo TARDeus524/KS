@@ -1,0 +1,12 @@
+{"qid": "T1", "question": "Які зупинки є пересадочними?", "expected": ["Stop_Rynok", "Stop_Vokzal"], "source_cq": "CQ1"}
+{"qid": "T2", "question": "Які маршрути обслуговують зупинку «Вокзал»?", "expected": ["Route_9", "Route_25", "Route_31"], "source_cq": "CQ2"}
+{"qid": "T3", "question": "Які рейси мають стан затримки?", "expected": ["Trip_9_0800"], "source_cq": "CQ3"}
+{"qid": "T4", "question": "Які рейси мають затримку понад 10 хвилин?", "expected": ["Trip_9_0800"], "source_cq": "CQ9"}
+{"qid": "T5", "question": "Які зупинки доступні для маломобільних пасажирів?", "expected": ["Stop_Politekhnika", "Stop_Vokzal"], "source_cq": "CQ5"}
+{"qid": "T6", "question": "Які маршрути мають інтервал руху не більше 10 хвилин?", "expected": ["Route_9"], "source_cq": "CQ6"}
+{"qid": "T7", "question": "Які рейси виконуються автобусами?", "expected": ["Trip_9_0800", "Trip_9_0830", "Trip_25_0815"], "source_cq": "CQ7"}
+{"qid": "T8", "question": "Яка рекомендація випливає з прогнозу для рейсу №9 о 08:00?", "expected": ["Recommendation_R1"], "source_cq": "CQ8"}
+{"qid": "T9", "question": "Які рейси постраждали від затору на Гороцькій?", "expected": ["Trip_9_0800"], "source_cq": "CQ4"}
+{"qid": "T10", "question": "Які датчики вимірюють затримку рейса №9?", "expected": ["GPS_2501"], "source_cq": "CQ12"}
+{"qid": "T11", "question": "Які рейси виконує ЛьвівЕлектротранс?", "expected": ["Trip_31_0700"], "source_cq": "CQ13"}
+{"qid": "T12", "question": "Який маршрут рекомендовано пасажиру?", "expected": ["Route_31"], "source_cq": "CQ8"}
