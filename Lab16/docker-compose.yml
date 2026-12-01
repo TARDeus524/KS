@@ -1,0 +1,35 @@
+services:
+  hub:
+    build: .
+    image: ks-lab16-hub:1.0
+    container_name: ks-lab16-hub
+    ports:
+      - "8016:8000"
+    environment:
+      TOKENIZERS_PARALLELISM: "false"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    volumes:
+      - ./data:/app/data:ro
+      - ./results:/app/results:ro
+      - ./llm_log:/app/llm_log
+      - ../Lab10/data:/Lab10/data:ro
+      - ../Lab13/data:/Lab13/data:ro
+      - ../Lab14/quality/enriched:/Lab14/quality/enriched:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 20s
+      timeout: 5s
+      start_period: 40s
+      retries: 5
+    restart: unless-stopped
+
+  cli:
+    image: ks-lab16-hub:1.0
+    depends_on:
+      hub:
+        condition: service_healthy
+    environment:
+      HUB_URL: "http://hub:8000"
+    command: ["python", "scripts/cli_client.py"]
+    profiles: ["demo"]
+    restart: "no"

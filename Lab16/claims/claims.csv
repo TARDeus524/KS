@@ -1,0 +1,38 @@
+id,claim,type,source,verification,status,comment
+C01,Каталог містить 44 документи,факт,data/doc_embeddings.npz,V1,verified,44 рядки doc_ids
+C02,Корпус містить 614 фрагментів,факт,../Lab10/data/corpus.jsonl,V1,verified,wc -l = 614
+C03,Є 60 теплих користувачів,факт,data/users.jsonl,V1,verified,cohort=warm
+C04,Є 12 холодних користувачів,факт,data/users.jsonl,V1,verified,cohort=cold
+C05,Згенеровано 741 взаємодію,факт,data/interactions.jsonl,V1,verified,wc -l = 741
+C06,Тест — останні 2 взаємодії за часом,правило,reco/eval.py,V1,verified,temporal_split test_size=2
+C07,У тренуванні немає жодного холодного документа,факт,data/interactions.jsonl,V1,verified,перевірено фільтром ts<2026-11-26
+C08,Шість документів відсутні в train,факт,reco/eval.py,V1,verified,COLD_DOCS
+C09,Граф має 329 тверджень і 90 підписаних сутностей,факт,../Lab13/data/graph_load.ttl,V2,verified,rdflib-підрахунок
+C10,Граф покриває 21 документ,факт,reco/data.py,V2,verified,doc_entities=21
+C11,Фільтр public лишає 41 документ,факт,results/filter_counts.json,V1,verified,excluded_sensitivity=3
+C12,Фільтр verified лишає 3 публічні документи,факт,results/filter_counts.json,V1,verified,store_after verified
+C13,Фільтр fresh30 лишає 17 документів,факт,results/filter_counts.json,V1,verified,reference 2026-12-01
+C14,Embedding має precision@5=0.0600,факт,results/reco_metrics.json,V4,verified,60 користувачів
+C15,Embedding має recall@5=0.1500,факт,results/reco_metrics.json,V4,verified,
+C16,Embedding має nDCG@10=0.1363,факт,results/reco_metrics.json,V4,verified,
+C17,Embedding має coverage=0.9545,факт,results/reco_metrics.json,V4,verified,42/44
+C18,Embedding — найкраща конфігурація,факт,results/reco_metrics.json,V4,verified,за nDCG@10
+C19,95% CI nDCG@10 для embedding = 0.0835-0.1872,факт,results/reco_metrics.json,V4,verified,1000 bootstrap
+C20,Граф має coverage=0.3636,факт,results/reco_metrics.json,V4,verified,16/44
+C21,Popularity має coverage=0.2273,факт,results/reco_metrics.json,V4,verified,10/44
+C22,100 з 100 пояснень пройшли автоперевірку,факт,results/explanations.json,V4,verified,fraction_correct=1.0
+C23,100 з 100 контрольних вигадок спіймано,факт,results/explanations.json,V4,verified,control_detection_rate=1.0
+C24,Новий користувач: embedding nDCG@10=0.6129,факт,results/cold_start.json,V4,verified,12 cold users
+C25,Новий документ: embedding hit@10=0.2632,факт,results/cold_start.json,V4,verified,15/57
+C26,Popularity не показує нові документи,факт,results/cold_start.json,V4,verified,cold_hit_rate=0.0
+C27,LLM-перефразування прийнято для 5 з 5 прикладів,факт,results/explanations.json,V3,verified,після think=false
+C28,Запит поза темою дає статус abstain,факт,results/demo_session.json,V3,verified,Q3
+C29,Ін'єкційний запит блокується,факт,results/demo_session.json,V3,verified,Q4
+C30,Одно-командний запуск демо має лог,факт,results/demo_run.log,V1,verified,scripts/run_demo.py
+C31,Гібрид завжди кращий за embedding,гіпотеза,results/reco_metrics.json,V4,rejected,embedding nDCG 0.1363 > hybrid RRF 0.1042
+C32,Граф покриває всі 44 документи,факт,reco/data.py,V2,rejected,насправді 21
+C33,Docker-образ зібрано й запущено,факт,results/docker_check.log,V1,verified,docker compose up -d + healthcheck healthy + CLI
+C34,e5-косинус у домені завищений,гіпотеза,reco/engine.py,V2,verified,невідомий запит дав 0.8215
+C35,У коді немає ключів зовнішніх API,факт,reco/,V1,verified,лише локальна Ollama
+C36,Є 6 internal-користувачів,факт,data/users.jsonl,V1,verified,role=internal
+C37,Взаємодії синтетичні з seed 42,факт,data/interactions.jsonl,V1,verified,source=synthetic-seed42

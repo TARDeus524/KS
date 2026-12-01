@@ -1,0 +1,93 @@
+{
+  "new_user": {
+    "user_id": "c001",
+    "query": "історія та маршрути львівського трамвая, швидкісний трамвай",
+    "ground_truth": [
+      "wiki_dabe268083",
+      "wiki_d59af2379f",
+      "wiki_230e7d2a6f"
+    ],
+    "top5": [
+      {
+        "doc_id": "wiki_dabe268083",
+        "title": "Львівський трамвай",
+        "score": 0.88641,
+        "method": "embedding",
+        "components": {
+          "popularity": 26.0583,
+          "embedding": 0.88641,
+          "graph": 0.0
+        },
+        "path": null
+      },
+      {
+        "doc_id": "wiki_6296f09533",
+        "title": "Львівський тролейбус",
+        "score": 0.858238,
+        "method": "embedding",
+        "components": {
+          "popularity": 23.354567,
+          "embedding": 0.858238,
+          "graph": 0.0
+        },
+        "path": null
+      },
+      {
+        "doc_id": "wiki_230e7d2a6f",
+        "title": "Швидкісний трамвай",
+        "score": 0.850577,
+        "method": "embedding",
+        "components": {
+          "popularity": 21.112933,
+          "embedding": 0.850577,
+          "graph": 0.0
+        },
+        "path": null
+      },
+      {
+        "doc_id": "wiki_972df889aa",
+        "title": "Трамвай",
+        "score": 0.846997,
+        "method": "embedding",
+        "components": {
+          "popularity": 0.0,
+          "embedding": 0.846997,
+          "graph": 0.0
+        },
+        "path": null
+      },
+      {
+        "doc_id": "wiki_68325cd593",
+        "title": "Головний залізничний вокзал (Львів)",
+        "score": 0.839881,
+        "method": "embedding",
+        "components": {
+          "popularity": 21.013133,
+          "embedding": 0.839881,
+          "graph": 0.0
+        },
+        "path": null
+      }
+    ],
+    "hit@5": 2
+  },
+  "new_document": {
+    "doc_id": "wiki_154dba6ee8",
+    "title": "Автобус",
+    "best_matching_user": "u057",
+    "similarity": 0.914,
+    "rank_of_new_doc": 8,
+    "top10": [
+      "wiki_230e7d2a6f",
+      "wiki_152b7d9ace",
+      "wiki_f01b0ff373",
+      "wiki_972df889aa",
+      "wiki_d59af2379f",
+      "wiki_6735afd6b7",
+      "wiki_55fe3d4a6b",
+      "wiki_154dba6ee8",
+      "wiki_ce6bc7b365",
+      "wiki_76c2580d98"
+    ]
+  }
+}

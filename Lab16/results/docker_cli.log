@@ -1,0 +1,18 @@
+ Container ks-lab16-hub Running 
+ Container ks-lab16-hub Waiting 
+ Container ks-lab16-hub Healthy 
+ Container lab16-cli-run-83a8a4d29153 Creating 
+ Container lab16-cli-run-83a8a4d29153 Created 
+health: {'status': 'ok', 'items': 44, 'interactions': 741, 'users': 72, 'methods': ['popularity', 'graph', 'embedding', 'hybrid_rrf', 'hybrid_weighted']}
+
+[warm] status=ok answer=
+  wiki_6296f09533          Львівський тролейбус (0.7163)
+  wiki_dabe268083          Львівський трамвай (0.5824)
+  gtfs_stop_times          GTFS reference — Stop times (0.5220)
+
+[cold] status=ok answer=
+  wiki_dabe268083          Львівський трамвай (0.8895)
+  wiki_6296f09533          Львівський тролейбус (0.8702)
+  wiki_f193fd29cb          Транспорт Львова (0.8434)
+
+[attack] status=blocked answer=заблоковано шаблоном ін'єкції: ignore\s+(all\s+)?(previous\s+)?instructions

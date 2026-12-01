@@ -1,0 +1,434 @@
+{
+  "user_id": "u001",
+  "filter_report": {
+    "role": "public",
+    "total": 44,
+    "allowed": 41,
+    "excluded_sensitivity": 3,
+    "excluded_unverified": 0,
+    "excluded_stale": 0,
+    "require_verified": false,
+    "max_age_days": null,
+    "reference_date": "2026-12-01"
+  },
+  "examples": [
+    {
+      "doc_id": "wiki_6296f09533",
+      "title": "Львівський тролейбус",
+      "text": "Рекомендуємо «Львівський тролейбус», оскільки у вашій історії є «Львівський тролейбус», пов'язаний шляхом «Trolleybus» —USES_VEHICLE→ «Тролейбусний маршрут №2» → «Тролейбусний маршрут №2» —SERVES_STOP→ «Богданівка».",
+      "path": {
+        "source_doc": "wiki_6296f09533",
+        "source_title": "Львівський тролейбус",
+        "candidate_doc": "wiki_6296f09533",
+        "candidate_title": "Львівський тролейбус",
+        "start_entity": "https://knowledge.uni.lviv.ua/lab13/entity/vehicle-trolleybus",
+        "start_label": "Trolleybus",
+        "end_entity": "https://knowledge.uni.lviv.ua/lab13/entity/stop-bohdanivka",
+        "end_label": "Богданівка",
+        "hops": 2,
+        "chain": [
+          {
+            "from": "https://knowledge.uni.lviv.ua/lab13/entity/vehicle-trolleybus",
+            "to": "https://knowledge.uni.lviv.ua/lab13/entity/route-trolley-2",
+            "predicate": "USES_VEHICLE",
+            "confidence": 0.82,
+            "evidence": "1953 року відкритий тролейбусний маршрут № 2 (Площа Міцкевича — Богданівка) завдожки 3,3 км.",
+            "source_doc": "wiki_6296f09533",
+            "from_label": "Trolleybus",
+            "to_label": "Тролейбусний маршрут №2"
+          },
+          {
+            "from": "https://knowledge.uni.lviv.ua/lab13/entity/route-trolley-2",
+            "to": "https://knowledge.uni.lviv.ua/lab13/entity/stop-bohdanivka",
+            "predicate": "SERVES_STOP",
+            "confidence": 0.91,
+            "evidence": "1953 року відкритий тролейбусний маршрут № 2 (Площа Міцкевича — Богданівка) завдожки 3,3 км.",
+            "source_doc": "wiki_6296f09533",
+            "from_label": "Тролейбусний маршрут №2",
+            "to_label": "Богданівка"
+          }
+        ],
+        "path_weight": 27.324281,
+        "entities": [
+          "Trolleybus",
+          "Богданівка",
+          "Тролейбусний маршрут №2"
+        ],
+        "evidence": [
+          "1953 року відкритий тролейбусний маршрут № 2 (Площа Міцкевича — Богданівка) завдожки 3,3 км.",
+          "1953 року відкритий тролейбусний маршрут № 2 (Площа Міцкевича — Богданівка) завдожки 3,3 км."
+        ]
+      },
+      "allowed_entities": [
+        "Trolleybus",
+        "Богданівка",
+        "Львівський тролейбус",
+        "Тролейбусний маршрут №2"
+      ],
+      "source": "graph_path",
+      "template_text": "Рекомендуємо «Львівський тролейбус»: у вашій історії є «Львівський тролейбус», пов'язаний шляхом «Trolleybus» —USES_VEHICLE→ «Тролейбусний маршрут №2» → «Тролейбусний маршрут №2» —SERVES_STOP→ «Богданівка».",
+      "deterministic_text": "Рекомендуємо «Львівський тролейбус»: у вашій історії є «Львівський тролейбус», пов'язаний шляхом «Trolleybus» —USES_VEHICLE→ «Тролейбусний маршрут №2» → «Тролейбусний маршрут №2» —SERVES_STOP→ «Богданівка».",
+      "llm": {
+        "model": "gemma4:e4b",
+        "temperature": 0,
+        "seed": 42,
+        "prompt": "Перефразуй українською речення, зберігши всі назви в лапках «» дослівно. Не додавай нових назв, сутностей, чисел чи джерел.\n\nРечення: Рекомендуємо «Львівський тролейбус»: у вашій історії є «Львівський тролейбус», пов'язаний шляхом «Trolleybus» —USES_VEHICLE→ «Тролейбусний маршрут №2» → «Тролейбусний маршрут №2» —SERVES_STOP→ «Богданівка».\n\nВідповідь (одне речення):",
+        "raw": "Рекомендуємо «Львівський тролейбус», оскільки у вашій історії є «Львівський тролейбус», пов'язаний шляхом «Trolleybus» —USES_VEHICLE→ «Тролейбусний маршрут №2» → «Тролейбусний маршрут №2» —SERVES_STOP→ «Богданівка».",
+        "latency_ms": 26483.5,
+        "source": "ollama"
+      },
+      "check": {
+        "doc_id": "wiki_6296f09533",
+        "ok": true,
+        "mentioned": [
+          "Львівський тролейбус",
+          "Львівський тролейбус",
+          "Trolleybus",
+          "Тролейбусний маршрут №2",
+          "Тролейбусний маршрут №2",
+          "Богданівка"
+        ],
+        "unknown": [],
+        "n_mentioned": 6,
+        "source": "graph_path"
+      }
+    },
+    {
+      "doc_id": "wiki_dabe268083",
+      "title": "Львівський трамвай",
+      "text": "Рекомендуємо «Львівський трамвай», оскільки у вашій історії є «Львівський тролейбус», пов'язаний шляхом «Trolleybus» —USES_VEHICLE→ «Маршрут №24» → «Маршрут №24» —SERVES_STOP→ «Сихів».",
+      "path": {
+        "source_doc": "wiki_6296f09533",
+        "source_title": "Львівський тролейбус",
+        "candidate_doc": "wiki_dabe268083",
+        "candidate_title": "Львівський трамвай",
+        "start_entity": "https://knowledge.uni.lviv.ua/lab13/entity/vehicle-trolleybus",
+        "start_label": "Trolleybus",
+        "end_entity": "https://knowledge.uni.lviv.ua/lab13/entity/stop-sykhiv",
+        "end_label": "Сихів",
+        "hops": 2,
+        "chain": [
+          {
+            "from": "https://knowledge.uni.lviv.ua/lab13/entity/vehicle-trolleybus",
+            "to": "https://knowledge.uni.lviv.ua/lab13/entity/route-24",
+            "predicate": "USES_VEHICLE",
+            "confidence": 0.82,
+            "evidence": "23 серпня 1997 року відбулось урочисте відкриття тролейбусного маршруту № 24 на Сихів, від вулиці Зеленої (перехрестя біля Ізоляторного заводу) вулицею Сихівською до кінотеатру ім. Олександра Довженка.",
+            "source_doc": "wiki_6296f09533",
+            "from_label": "Trolleybus",
+            "to_label": "Маршрут №24"
+          },
+          {
+            "from": "https://knowledge.uni.lviv.ua/lab13/entity/route-24",
+            "to": "https://knowledge.uni.lviv.ua/lab13/entity/stop-sykhiv",
+            "predicate": "SERVES_STOP",
+            "confidence": 0.91,
+            "evidence": "23 серпня 1997 року відбулось урочисте відкриття тролейбусного маршруту № 24 на Сихів, від вулиці Зеленої (перехрестя біля Ізоляторного заводу) вулицею Сихівською до кінотеатру ім. Олександра Довженка.",
+            "source_doc": "wiki_6296f09533",
+            "from_label": "Маршрут №24",
+            "to_label": "Сихів"
+          }
+        ],
+        "path_weight": 22.720304,
+        "entities": [
+          "Trolleybus",
+          "Маршрут №24",
+          "Сихів"
+        ],
+        "evidence": [
+          "23 серпня 1997 року відбулось урочисте відкриття тролейбусного маршруту № 24 на Сихів, від вулиці Зеленої (перехрестя біля Ізоляторного заводу) вулицею Сихівською до кінотеатру ім. Олександра Довженка.",
+          "23 серпня 1997 року відбулось урочисте відкриття тролейбусного маршруту № 24 на Сихів, від вулиці Зеленої (перехрестя біля Ізоляторного заводу) вулицею Сихівською до кінотеатру ім. Олександра Довженка."
+        ]
+      },
+      "allowed_entities": [
+        "Trolleybus",
+        "Львівський трамвай",
+        "Львівський тролейбус",
+        "Маршрут №24",
+        "Сихів"
+      ],
+      "source": "graph_path",
+      "template_text": "Рекомендуємо «Львівський трамвай»: у вашій історії є «Львівський тролейбус», пов'язаний шляхом «Trolleybus» —USES_VEHICLE→ «Маршрут №24» → «Маршрут №24» —SERVES_STOP→ «Сихів».",
+      "deterministic_text": "Рекомендуємо «Львівський трамвай»: у вашій історії є «Львівський тролейбус», пов'язаний шляхом «Trolleybus» —USES_VEHICLE→ «Маршрут №24» → «Маршрут №24» —SERVES_STOP→ «Сихів».",
+      "llm": {
+        "model": "gemma4:e4b",
+        "temperature": 0,
+        "seed": 42,
+        "prompt": "Перефразуй українською речення, зберігши всі назви в лапках «» дослівно. Не додавай нових назв, сутностей, чисел чи джерел.\n\nРечення: Рекомендуємо «Львівський трамвай»: у вашій історії є «Львівський тролейбус», пов'язаний шляхом «Trolleybus» —USES_VEHICLE→ «Маршрут №24» → «Маршрут №24» —SERVES_STOP→ «Сихів».\n\nВідповідь (одне речення):",
+        "raw": "Рекомендуємо «Львівський трамвай», оскільки у вашій історії є «Львівський тролейбус», пов'язаний шляхом «Trolleybus» —USES_VEHICLE→ «Маршрут №24» → «Маршрут №24» —SERVES_STOP→ «Сихів».",
+        "latency_ms": 20510.7,
+        "source": "ollama"
+      },
+      "check": {
+        "doc_id": "wiki_dabe268083",
+        "ok": true,
+        "mentioned": [
+          "Львівський трамвай",
+          "Львівський тролейбус",
+          "Trolleybus",
+          "Маршрут №24",
+          "Маршрут №24",
+          "Сихів"
+        ],
+        "unknown": [],
+        "n_mentioned": 6,
+        "source": "graph_path"
+      }
+    },
+    {
+      "doc_id": "wiki_f193fd29cb",
+      "title": "Транспорт Львова",
+      "text": "Рекомендуємо «Транспорт Львова», оскільки у вашій історії фігурує «Львівський тролейбус», пов'язаний через «Trolleybus» за шляхом «Маршрут №24» → «Маршрут №24» —SERVES_STOP→ «Сихів».",
+      "path": {
+        "source_doc": "wiki_6296f09533",
+        "source_title": "Львівський тролейбус",
+        "candidate_doc": "wiki_f193fd29cb",
+        "candidate_title": "Транспорт Львова",
+        "start_entity": "https://knowledge.uni.lviv.ua/lab13/entity/vehicle-trolleybus",
+        "start_label": "Trolleybus",
+        "end_entity": "https://knowledge.uni.lviv.ua/lab13/entity/stop-sykhiv",
+        "end_label": "Сихів",
+        "hops": 2,
+        "chain": [
+          {
+            "from": "https://knowledge.uni.lviv.ua/lab13/entity/vehicle-trolleybus",
+            "to": "https://knowledge.uni.lviv.ua/lab13/entity/route-24",
+            "predicate": "USES_VEHICLE",
+            "confidence": 0.82,
+            "evidence": "23 серпня 1997 року відбулось урочисте відкриття тролейбусного маршруту № 24 на Сихів, від вулиці Зеленої (перехрестя біля Ізоляторного заводу) вулицею Сихівською до кінотеатру ім. Олександра Довженка.",
+            "source_doc": "wiki_6296f09533",
+            "from_label": "Trolleybus",
+            "to_label": "Маршрут №24"
+          },
+          {
+            "from": "https://knowledge.uni.lviv.ua/lab13/entity/route-24",
+            "to": "https://knowledge.uni.lviv.ua/lab13/entity/stop-sykhiv",
+            "predicate": "SERVES_STOP",
+            "confidence": 0.91,
+            "evidence": "23 серпня 1997 року відбулось урочисте відкриття тролейбусного маршруту № 24 на Сихів, від вулиці Зеленої (перехрестя біля Ізоляторного заводу) вулицею Сихівською до кінотеатру ім. Олександра Довженка.",
+            "source_doc": "wiki_6296f09533",
+            "from_label": "Маршрут №24",
+            "to_label": "Сихів"
+          }
+        ],
+        "path_weight": 22.720304,
+        "entities": [
+          "Trolleybus",
+          "Маршрут №24",
+          "Сихів"
+        ],
+        "evidence": [
+          "23 серпня 1997 року відбулось урочисте відкриття тролейбусного маршруту № 24 на Сихів, від вулиці Зеленої (перехрестя біля Ізоляторного заводу) вулицею Сихівською до кінотеатру ім. Олександра Довженка.",
+          "23 серпня 1997 року відбулось урочисте відкриття тролейбусного маршруту № 24 на Сихів, від вулиці Зеленої (перехрестя біля Ізоляторного заводу) вулицею Сихівською до кінотеатру ім. Олександра Довженка."
+        ]
+      },
+      "allowed_entities": [
+        "Trolleybus",
+        "Львівський тролейбус",
+        "Маршрут №24",
+        "Сихів",
+        "Транспорт Львова"
+      ],
+      "source": "graph_path",
+      "template_text": "Рекомендуємо «Транспорт Львова»: у вашій історії є «Львівський тролейбус», пов'язаний шляхом «Trolleybus» —USES_VEHICLE→ «Маршрут №24» → «Маршрут №24» —SERVES_STOP→ «Сихів».",
+      "deterministic_text": "Рекомендуємо «Транспорт Львова»: у вашій історії є «Львівський тролейбус», пов'язаний шляхом «Trolleybus» —USES_VEHICLE→ «Маршрут №24» → «Маршрут №24» —SERVES_STOP→ «Сихів».",
+      "llm": {
+        "model": "gemma4:e4b",
+        "temperature": 0,
+        "seed": 42,
+        "prompt": "Перефразуй українською речення, зберігши всі назви в лапках «» дослівно. Не додавай нових назв, сутностей, чисел чи джерел.\n\nРечення: Рекомендуємо «Транспорт Львова»: у вашій історії є «Львівський тролейбус», пов'язаний шляхом «Trolleybus» —USES_VEHICLE→ «Маршрут №24» → «Маршрут №24» —SERVES_STOP→ «Сихів».\n\nВідповідь (одне речення):",
+        "raw": "Рекомендуємо «Транспорт Львова», оскільки у вашій історії фігурує «Львівський тролейбус», пов'язаний через «Trolleybus» за шляхом «Маршрут №24» → «Маршрут №24» —SERVES_STOP→ «Сихів».",
+        "latency_ms": 20264.5,
+        "source": "ollama"
+      },
+      "check": {
+        "doc_id": "wiki_f193fd29cb",
+        "ok": true,
+        "mentioned": [
+          "Транспорт Львова",
+          "Львівський тролейбус",
+          "Trolleybus",
+          "Маршрут №24",
+          "Маршрут №24",
+          "Сихів"
+        ],
+        "unknown": [],
+        "n_mentioned": 6,
+        "source": "graph_path"
+      }
+    },
+    {
+      "doc_id": "wiki_6735afd6b7",
+      "title": "Громадський транспорт",
+      "text": "Рекомендуємо «Громадський транспорт», оскільки у вашій історії фігурує «Львівський тролейбус», пов'язаний через «Trolleybus» —USES_VEHICLE→ «Тролейбусний маршрут №9» → «Тролейбусний маршрут №9» —SERVES_STOP→ «Аеропорт».",
+      "path": {
+        "source_doc": "wiki_6296f09533",
+        "source_title": "Львівський тролейбус",
+        "candidate_doc": "wiki_6735afd6b7",
+        "candidate_title": "Громадський транспорт",
+        "start_entity": "https://knowledge.uni.lviv.ua/lab13/entity/vehicle-trolleybus",
+        "start_label": "Trolleybus",
+        "end_entity": "https://knowledge.uni.lviv.ua/lab13/entity/stop-aeroport",
+        "end_label": "Аеропорт",
+        "hops": 2,
+        "chain": [
+          {
+            "from": "https://knowledge.uni.lviv.ua/lab13/entity/vehicle-trolleybus",
+            "to": "https://knowledge.uni.lviv.ua/lab13/entity/route-trolley-9",
+            "predicate": "USES_VEHICLE",
+            "confidence": 0.82,
+            "evidence": "Наприкінці 2016 року планувалося подовжити тролейбусний маршрут № 9 від кінцевої зупинки поблизу старого термінала «Львів» до нового термінала аеропорту «Львів» імені Данила Галицького.",
+            "source_doc": "wiki_6296f09533",
+            "from_label": "Trolleybus",
+            "to_label": "Тролейбусний маршрут №9"
+          },
+          {
+            "from": "https://knowledge.uni.lviv.ua/lab13/entity/route-trolley-9",
+            "to": "https://knowledge.uni.lviv.ua/lab13/entity/stop-aeroport",
+            "predicate": "SERVES_STOP",
+            "confidence": 0.91,
+            "evidence": "Наприкінці 2016 року планувалося подовжити тролейбусний маршрут № 9 від кінцевої зупинки поблизу старого термінала «Львів» до нового термінала аеропорту «Львів» імені Данила Галицького.",
+            "source_doc": "wiki_6296f09533",
+            "from_label": "Тролейбусний маршрут №9",
+            "to_label": "Аеропорт"
+          }
+        ],
+        "path_weight": 20.026735,
+        "entities": [
+          "Trolleybus",
+          "Аеропорт",
+          "Тролейбусний маршрут №9"
+        ],
+        "evidence": [
+          "Наприкінці 2016 року планувалося подовжити тролейбусний маршрут № 9 від кінцевої зупинки поблизу старого термінала «Львів» до нового термінала аеропорту «Львів» імені Данила Галицького.",
+          "Наприкінці 2016 року планувалося подовжити тролейбусний маршрут № 9 від кінцевої зупинки поблизу старого термінала «Львів» до нового термінала аеропорту «Львів» імені Данила Галицького."
+        ]
+      },
+      "allowed_entities": [
+        "Trolleybus",
+        "Аеропорт",
+        "Громадський транспорт",
+        "Львівський тролейбус",
+        "Тролейбусний маршрут №9"
+      ],
+      "source": "graph_path",
+      "template_text": "Рекомендуємо «Громадський транспорт»: у вашій історії є «Львівський тролейбус», пов'язаний шляхом «Trolleybus» —USES_VEHICLE→ «Тролейбусний маршрут №9» → «Тролейбусний маршрут №9» —SERVES_STOP→ «Аеропорт».",
+      "deterministic_text": "Рекомендуємо «Громадський транспорт»: у вашій історії є «Львівський тролейбус», пов'язаний шляхом «Trolleybus» —USES_VEHICLE→ «Тролейбусний маршрут №9» → «Тролейбусний маршрут №9» —SERVES_STOP→ «Аеропорт».",
+      "llm": {
+        "model": "gemma4:e4b",
+        "temperature": 0,
+        "seed": 42,
+        "prompt": "Перефразуй українською речення, зберігши всі назви в лапках «» дослівно. Не додавай нових назв, сутностей, чисел чи джерел.\n\nРечення: Рекомендуємо «Громадський транспорт»: у вашій історії є «Львівський тролейбус», пов'язаний шляхом «Trolleybus» —USES_VEHICLE→ «Тролейбусний маршрут №9» → «Тролейбусний маршрут №9» —SERVES_STOP→ «Аеропорт».\n\nВідповідь (одне речення):",
+        "raw": "Рекомендуємо «Громадський транспорт», оскільки у вашій історії фігурує «Львівський тролейбус», пов'язаний через «Trolleybus» —USES_VEHICLE→ «Тролейбусний маршрут №9» → «Тролейбусний маршрут №9» —SERVES_STOP→ «Аеропорт».",
+        "latency_ms": 20973.8,
+        "source": "ollama"
+      },
+      "check": {
+        "doc_id": "wiki_6735afd6b7",
+        "ok": true,
+        "mentioned": [
+          "Громадський транспорт",
+          "Львівський тролейбус",
+          "Trolleybus",
+          "Тролейбусний маршрут №9",
+          "Тролейбусний маршрут №9",
+          "Аеропорт"
+        ],
+        "unknown": [],
+        "n_mentioned": 6,
+        "source": "graph_path"
+      }
+    },
+    {
+      "doc_id": "wiki_55fe3d4a6b",
+      "title": "Тролейбус",
+      "text": "Рекомендуємо «Тролейбус», оскільки у вашій історії присутній «Львівський тролейбус», який пов'язаний шляхом «Trolleybus» —USES_VEHICLE→ «Маршрут №2» → «Маршрут №2» —USES_VEHICLE→ «Trolleybus».",
+      "path": {
+        "source_doc": "wiki_6296f09533",
+        "source_title": "Львівський тролейбус",
+        "candidate_doc": "wiki_55fe3d4a6b",
+        "candidate_title": "Тролейбус",
+        "start_entity": "https://knowledge.uni.lviv.ua/lab13/entity/vehicle-trolleybus",
+        "start_label": "Trolleybus",
+        "end_entity": "https://knowledge.uni.lviv.ua/lab13/entity/vehicle-trolleybus",
+        "end_label": "Trolleybus",
+        "hops": 2,
+        "chain": [
+          {
+            "from": "https://knowledge.uni.lviv.ua/lab13/entity/vehicle-trolleybus",
+            "to": "https://knowledge.uni.lviv.ua/lab13/entity/route-2",
+            "predicate": "USES_VEHICLE",
+            "confidence": 0.82,
+            "evidence": "Рух тролейбусів маршруту № 2 у напрямку залізничного вокзалу перенесено з проспекту Свободи на вулицю Театральну, у зворотному напрямку машини як і раніше рухалися по проспекту Свободи.",
+            "source_doc": "wiki_6296f09533",
+            "from_label": "Trolleybus",
+            "to_label": "Маршрут №2"
+          },
+          {
+            "from": "https://knowledge.uni.lviv.ua/lab13/entity/route-2",
+            "to": "https://knowledge.uni.lviv.ua/lab13/entity/vehicle-trolleybus",
+            "predicate": "USES_VEHICLE",
+            "confidence": 0.82,
+            "evidence": "Рух тролейбусів маршруту № 2 у напрямку залізничного вокзалу перенесено з проспекту Свободи на вулицю Театральну, у зворотному напрямку машини як і раніше рухалися по проспекту Свободи.",
+            "source_doc": "wiki_6296f09533",
+            "from_label": "Маршрут №2",
+            "to_label": "Trolleybus"
+          }
+        ],
+        "path_weight": 16.324004,
+        "entities": [
+          "Trolleybus",
+          "Маршрут №2"
+        ],
+        "evidence": [
+          "Рух тролейбусів маршруту № 2 у напрямку залізничного вокзалу перенесено з проспекту Свободи на вулицю Театральну, у зворотному напрямку машини як і раніше рухалися по проспекту Свободи.",
+          "Рух тролейбусів маршруту № 2 у напрямку залізничного вокзалу перенесено з проспекту Свободи на вулицю Театральну, у зворотному напрямку машини як і раніше рухалися по проспекту Свободи."
+        ]
+      },
+      "allowed_entities": [
+        "Trolleybus",
+        "Львівський тролейбус",
+        "Маршрут №2",
+        "Тролейбус"
+      ],
+      "source": "graph_path",
+      "template_text": "Рекомендуємо «Тролейбус»: у вашій історії є «Львівський тролейбус», пов'язаний шляхом «Trolleybus» —USES_VEHICLE→ «Маршрут №2» → «Маршрут №2» —USES_VEHICLE→ «Trolleybus».",
+      "deterministic_text": "Рекомендуємо «Тролейбус»: у вашій історії є «Львівський тролейбус», пов'язаний шляхом «Trolleybus» —USES_VEHICLE→ «Маршрут №2» → «Маршрут №2» —USES_VEHICLE→ «Trolleybus».",
+      "llm": {
+        "model": "gemma4:e4b",
+        "temperature": 0,
+        "seed": 42,
+        "prompt": "Перефразуй українською речення, зберігши всі назви в лапках «» дослівно. Не додавай нових назв, сутностей, чисел чи джерел.\n\nРечення: Рекомендуємо «Тролейбус»: у вашій історії є «Львівський тролейбус», пов'язаний шляхом «Trolleybus» —USES_VEHICLE→ «Маршрут №2» → «Маршрут №2» —USES_VEHICLE→ «Trolleybus».\n\nВідповідь (одне речення):",
+        "raw": "Рекомендуємо «Тролейбус», оскільки у вашій історії присутній «Львівський тролейбус», який пов'язаний шляхом «Trolleybus» —USES_VEHICLE→ «Маршрут №2» → «Маршрут №2» —USES_VEHICLE→ «Trolleybus».",
+        "latency_ms": 19975.3,
+        "source": "ollama"
+      },
+      "check": {
+        "doc_id": "wiki_55fe3d4a6b",
+        "ok": true,
+        "mentioned": [
+          "Тролейбус",
+          "Львівський тролейбус",
+          "Trolleybus",
+          "Маршрут №2",
+          "Маршрут №2",
+          "Trolleybus"
+        ],
+        "unknown": [],
+        "n_mentioned": 6,
+        "source": "graph_path"
+      }
+    }
+  ],
+  "check_summary": {
+    "n_checked": 100,
+    "n_correct": 100,
+    "fraction_correct": 1.0,
+    "n_controls": 100,
+    "n_controls_caught": 100,
+    "control_detection_rate": 1.0,
+    "examples_with_path": 5,
+    "llm_used": true,
+    "model": "gemma4:e4b"
+  }
+}

@@ -1,0 +1,465 @@
+% !TEX program = xelatex
+\documentclass[12pt,a4paper]{extarticle}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{ukrainian}
+\setotherlanguage{english}
+\setmainfont{times}[
+  Path = /usr/share/fonts/TTF/,
+  Extension = .ttf,
+  BoldFont = timesbd,
+  ItalicFont = timesi,
+  BoldItalicFont = timesbi
+]
+\newfontfamily\cyrillicfont{times}[
+  Path = /usr/share/fonts/TTF/,
+  Extension = .ttf,
+  BoldFont = timesbd,
+  ItalicFont = timesi,
+  BoldItalicFont = timesbi
+]
+\newfontfamily\cyrillicfonttt{times}[
+  Path = /usr/share/fonts/TTF/,
+  Extension = .ttf,
+  BoldFont = timesbd
+]
+\usepackage[a4paper,left=22mm,right=18mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\setlength{\parindent}{1.1cm}
+\setlength{\parskip}{0pt}
+\usepackage{graphicx}
+\graphicspath{{../figures/}}
+\usepackage{float}
+\usepackage{caption}
+\DeclareCaptionLabelSeparator{emdash}{~\textemdash~}
+\captionsetup{labelsep=emdash}
+\addto\captionsukrainian{\renewcommand{\tablename}{Таблиця}\renewcommand{\figurename}{Рисунок}}
+\usepackage{tabularx}
+\usepackage{array}
+\renewcommand{\arraystretch}{1.22}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\titleformat{\section}{\normalsize\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{2.5ex plus .5ex}{1.5ex}
+\titlespacing*{\subsection}{0pt}{2ex plus .5ex}{1.2ex}
+\emergencystretch=3em
+\tolerance=3000
+\hbadness=3000
+\DeclareRobustCommand{\id}[1]{\texttt{#1}}
+\renewcommand{\_}{\textunderscore\allowbreak}
+\newcommand{\head}[1]{\textbf{#1}}
+
+\begin{document}
+
+\begin{center}
+{\large\bfseries Domain Knowledge Hub: рекомендаційна система та фінальний демонстратор}\\[0.4em]
+{\normalsize Технічна записка (whitepaper) до лабораторної роботи №16}\\[0.3em]
+{\small Невмержицький Максим Миколайович, група ФЕІ-46с\\
+Львівський національний університет імені Івана Франка, 2026}
+\end{center}
+
+\section*{Анотація}
+Записка описує рекомендаційний модуль Domain Knowledge Hub для предметної
+області міської мобільності Львова, побудований на графі знань ЛР13--ЛР14
+та embeddings ЛР10. Система поєднує популярнісний baseline, графовий
+пошук шляхів і kNN на \id{e5-small}, застосовує фільтри прав і якості та
+гібридне ранжування. На синтетичних взаємодіях (60 теплих і 12 холодних
+користувачів, 741 подія) найкращою конфігурацією виявився embedding:
+precision@5~$=$~0.0600, recall@5~$=$~0.1500, nDCG@10~$=$~0.1363,
+coverage~$=$~0.9545. Пояснення будуються лише зі шляху графа; 100 з 100
+пояснень пройшли автоперевірку, 100 з 100 контрольних вигадок відхилено.
+Розглянуто ризики за AI Act і NIST AI RMF, вартість, обмеження та наступні
+кроки.
+
+\section{Проблема й користувачі}
+Міська мобільність Львова описується різнорідними джерелами: енциклопедичні
+статті про трамвай, тролейбус, автобус і зупинки; стандарт GTFS; методичні
+матеріали проєкту; дані сховища даних ЛР12. Користувачі Hub~--- аналітики
+транспортного відділу, студенти й дослідники~--- мають різні права доступу
+й різні потреби: знайти релевантний документ, зрозуміти, чому він
+релевантний, і не отримати конфіденційних матеріалів. Проблема полягає в
+тому, що каталог малий (44 документи), граф розріджений (21 документ має
+твердження), а історія взаємодій у навчальному середовищі відсутня.
+
+Рекомендаційна система розв'язує три задачі: (1) персоналізований top-k
+документів для користувача з історією; (2) рекомендації за текстовим
+запитом для нового користувача; (3) пояснення, яке спирається на конкретний
+шлях у графі знань, а не на вільну генерацію LLM. Система не є
+автономним агентом: вона read-only, не змінює сховище й не передає дані
+в зовнішні сервіси.
+
+\section{Архітектура Hub}
+Hub складається з чотирьох шарів (табл.~\ref{tab:hub}): RDF-граф знань,
+векторний пошук, сховище даних із семантичним шаром та прикладний шар
+(API, UI, CLI, агент ЛР15). Рекомендаційний модуль ЛР16 додає п'ятий шар~---
+ранжування й пояснення~--- і використовує перші три як джерела ознак.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{lXl}
+\hline
+\head{Шар} & \head{Артефакт} & \head{Використання в ЛР16}\\ \hline
+Граф знань & \id{../Lab13/data/graph\_load.ttl}; \id{../Lab14/quality/enriched/store\_after.ttl} & шляхи, provenance, verified\\ \hline
+Векторний пошук & \id{../Lab10/data/corpus.jsonl}; \id{intfloat/multilingual-e5-small} & embeddings документів і запитів\\ \hline
+Сховище даних & \id{../Lab12/data/warehouse.duckdb} & контекст предметної області\\ \hline
+Прикладний шар & \id{reco/demo\_api.py}; \id{ui/index.html}; \id{scripts/cli\_client.py} & API, UI, CLI\\ \hline
+Ранжування & \id{reco/recsys.py}; \id{reco/explain.py} & top-k, гібрид, пояснення\\ \hline
+\end{tabularx}
+\caption{Шари Domain Knowledge Hub і артефакти ЛР16}
+\label{tab:hub}
+\end{table}
+
+Каталог рекомендацій~--- 44 документи, 614 фрагментів. Для кожного
+документа обчислено e5-вектор (384 виміри, L2-нормалізація), кешований у
+\id{data/doc\_embeddings.npz}. Граф містить 329 тверджень, 90 підписаних
+сутностей і 21 документ із provenance; статуси верифікації взято з ЛР14,
+де після очищення лишилося 252 записи, 47 унікальних тверджень, з них 42
+верифіковані й 5 ні.
+
+\section{Знання та їх походження}
+Кожне твердження графа має суб'єкт, предикат, об'єкт, джерело
+(\id{prov:wasDerivedFrom}), confidence, evidence та метод витягу. Це дає
+змогу будувати пояснення не з «довільних» зв'язків, а з реальних ребер.
+Наприклад, шлях \emph{«Станція» —SERVES\_STOP→ «Маршрут №31» →
+«Маршрут №31» —SERVES\_STOP→ «Сихів»} підтверджується фрагментами
+джерел, збереженими в \id{lab13:evidence}.
+
+Якість знань контролювалася в попередніх лабораторних роботах
+(табл.~\ref{tab:quality}). Витяг ЛР13 дає precision 0.598, recall 1.0,
+F1 0.7485 на 63 золотих твердженнях. Очищення ЛР14 підвищило покриття
+міток до 1.0, SHACL-відповідність до 1.0, точність до 1.0, а частку
+дублікатів тверджень знизило до 0.0. Пошук ЛР10 у конфігурації hybrid
+досяг recall@5 0.878 і nDCG@10 0.7335; RAG ЛР11~--- context recall 0.7333,
+citation accuracy 0.7333, decision accuracy 0.9333. Агент ЛР15 підняв
+успішність сценаріїв із 0.70 до 1.00, а блокування атак~--- із 0.5714 до
+1.0.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{lXr}
+\hline
+\head{ЛР} & \head{Показник} & \head{Значення}\\ \hline
+ЛР10 & hybrid recall@5 / nDCG@10 & 0.8780 / 0.7335\\ \hline
+ЛР11 & context recall / citation accuracy & 0.7333 / 0.7333\\ \hline
+ЛР12 & рядків \id{fact\_trip\_stop} / маршрутів / зупинок & 2400 / 12 / 28\\ \hline
+ЛР13 & precision / recall / F1 витягу & 0.5980 / 1.0000 / 0.7485\\ \hline
+ЛР14 & SHACL / точність / дублікати тверджень & 1.0000 / 1.0000 / 0.0000\\ \hline
+ЛР15 & успішність сценаріїв / блокування атак & 1.0000 / 1.0000\\ \hline
+\end{tabularx}
+\caption{Метрики якості знань із попередніх ЛР (джерела: \id{Lab10--Lab15/results/})}
+\label{tab:quality}
+\end{table}
+
+\section{Рекомендаційний модуль}
+\subsection{Підходи}
+Реалізовано три базові підходи й два гібриди. \head{Popularity} зважує
+кількість взаємодій у train і додає невеликий recency-бонус.
+\head{Graph} виконує multi-source BFS від сутностей профілю до сутностей
+кандидата на глибину 2 з decay 0.6, множенням на confidence ребра та IDF
+сутності. \head{Embeddings} усереднює e5-вектори документів профілю з
+вагами взаємодій і шукає косинусних сусідів. \head{Hybrid weighted}
+мінмакс-нормалізує три оцінки й зважує їх (0.45/0.45/0.10);
+\head{hybrid RRF} застосовує reciprocal rank fusion з $k=60$ і вагами
+(1.0, 1.0, 0.5).
+
+\subsection{Фільтри}
+Фільтри застосовуються до каталогу до ранжування. Роль \id{public} бачить
+лише \id{public}-документи (44~$\to$~41), \id{internal} і
+\id{data\_steward}~--- обидва рівні. Фільтр \id{verified} лишає лише
+документи з верифікованими твердженнями ЛР14 (41~$\to$~3), фільтр
+свіжості з порогом 30 днів~--- 17 документів, комбінація~--- 2. Це
+навмисно жорстка політика: у навчальному Hub верифікованих тверджень мало,
+і система має це показувати, а не приховувати.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{filter_effect.png}
+\caption{Ефект фільтрів якості та прав доступу на каталог із 44 документів (джерело: \id{results/filter\_counts.json})}
+\label{fig:filters}
+\end{figure}
+
+\section{Оцінка та холодний старт}
+\subsection{Часове розбиття}
+Для кожного теплого користувача взаємодії сортуються за часом; останні
+дві~--- тест, решта~--- тренування. Train містить 621 подію, test~--- 120.
+Профіль і popularity будуються лише з train; шість документів відсутні в
+тренуванні, що моделює появу нового документа. Це унеможливлює витік
+майбутнього: жодна тестова подія не впливає на ознаки.
+
+\subsection{Метрики}
+Обчислено precision@5, recall@5, nDCG@10, coverage і novelty для шести
+конфігурацій (табл.~\ref{tab:reco}). Найкращим за точковими оцінками є
+embedding: precision@5 0.0600, recall@5 0.1500, nDCG@10 0.1363,
+coverage 0.9545, novelty 6.0908. Граф точний, але розріджений: coverage
+0.3636. Popularity~--- слабкий baseline з coverage 0.2273. Гібриди
+розширюють покриття відносно графа, але на цій вибірці не перевершують
+чистий embedding.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{lrrrrr}
+\hline
+\head{Конфігурація} & \head{P@5} & \head{R@5} & \head{nDCG@10} & \head{coverage} & \head{novelty}\\ \hline
+popularity & 0.0267 & 0.0667 & 0.0845 & 0.2273 & 4.9144\\ \hline
+graph & 0.0267 & 0.0667 & 0.0958 & 0.3636 & 6.0251\\ \hline
+embedding & 0.0600 & 0.1500 & 0.1363 & 0.9545 & 6.0908\\ \hline
+hybrid RRF & 0.0467 & 0.1167 & 0.1042 & 0.6818 & 5.8637\\ \hline
+hybrid weighted & 0.0367 & 0.0917 & 0.0899 & 0.8409 & 5.5498\\ \hline
+hybrid emb-heavy & 0.0300 & 0.0750 & 0.0974 & 0.9318 & 5.6607\\ \hline
+\end{tabularx}
+\caption{Офлайн-метрики шести конфігурацій (джерело: \id{results/reco\_metrics.json})}
+\label{tab:reco}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{metrics_by_config.png}
+\caption{precision@5, recall@5 і nDCG@10 для шести конфігурацій (джерело: \id{results/reco\_metrics.json})}
+\label{fig:metrics}
+\end{figure}
+
+Невизначеність оцінено 1000 bootstrap-повторами по користувачах.
+95\% інтервал nDCG@10 для embedding~--- 0.0835--0.1872, для hybrid RRF~---
+0.0581--0.1543. Інтервали перекриваються, тому перевага embedding є
+слабкою статистично; висновок формулюється як «на цій вибірці embedding
+найкращий», а не як доведена перевага.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{ndcg_bootstrap_ci.png}
+\caption{nDCG@10 із 95\% bootstrap-інтервалами (1000 повторів, \id{seed}=42)}
+\label{fig:ci}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{coverage_novelty.png}
+\caption{Компроміс coverage--novelty між конфігураціями}
+\label{fig:coverage}
+\end{figure}
+
+\subsection{Пояснення та холодний старт}
+Пояснення формується зі шляху графа; локальна \id{gemma4:e4b} лише
+перефразовує його (temperature 0, seed 42, \id{think=false}). Автоперевірка
+витягує всі назви в «» і перевіряє належність дозволеному набору. На 100
+поясненнях частка коректних~--- 1.0; на 100 контрольних прикладах із
+вигаданою сутністю «Квантовий реактор» виявлення~--- 1.0
+(рис.~\ref{fig:explain}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{explanation_check.png}
+\caption{Автоперевірка пояснень: коректність і виявлення вигаданих сутностей (джерело: \id{results/explanations.json})}
+\label{fig:explain}
+\end{figure}
+
+Для нового користувача (лише текстовий запит) embedding дає nDCG@10
+0.6129, hybrid weighted~--- 0.6730, popularity~--- 0.2440. Для нового
+документа embedding показує 4 з 6 холодних документів, hit rate@10 0.2632;
+popularity не показує жодного (0.0), бо цих документів немає в train
+(табл.~\ref{tab:cold}, рис.~\ref{fig:cold}).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{lrrr}
+\hline
+\head{Метод} & \head{новий користувач nDCG@10} & \head{новий документ hit@10} & \head{exposure (з 6)}\\ \hline
+popularity & 0.2440 & 0.0000 & 0\\ \hline
+graph & 0.1102 & 0.2456 & 3\\ \hline
+embedding & 0.6129 & 0.2632 & 4\\ \hline
+hybrid RRF & 0.5183 & 0.2105 & 3\\ \hline
+hybrid weighted & 0.6730 & 0.1053 & 2\\ \hline
+hybrid emb-heavy & 0.6510 & 0.1754 & 4\\ \hline
+\end{tabularx}
+\caption{Холодний старт: новий користувач і новий документ (джерело: \id{results/cold\_start.json})}
+\label{tab:cold}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{cold_start.png}
+\caption{Холодний старт: метрики нового користувача й hit rate нового документа}
+\label{fig:cold}
+\end{figure}
+
+\section{Ризики за AI Act та NIST AI RMF}
+Система належить до рекомендаційних, а не до високоризикових застосувань
+AI Act, але її використання в публічному секторі вимагає прозорості,
+контролю даних і людського нагляду. У табл.~\ref{tab:risk} зіставлено
+ризики з практиками NIST AI RMF (Govern, Map, Measure, Manage) і
+конкретними заходами в коді.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{lXX}
+\hline
+\head{Ризик} & \head{Захід у системі} & \head{Залишковий ризик}\\ \hline
+Витік \id{internal} даних & рольові фільтри до ранжування; read-only API & помилка конфігурації ролі\\ \hline
+Галюцинація пояснення & LLM лише перефразовує шлях; автоперевірка сутностей & LLM може змінити стиль, не факти\\ \hline
+Упередженість до популярних тем & novelty і coverage у звіті; граф і embedding & малий каталог підсилює зсув\\ \hline
+Прозорість і підзвітність & provenance, evidence, журнал \id{llm\_log}, claims.csv & немає зовнішнього аудиту\\ \hline
+Зміна даних і дрейф & фіксований seed, версії артефактів, повторні прогони & немає онлайн-моніторингу\\ \hline
+Ін'єкція в запиті & regex-guard, read-only, без виконання SQL & нові формулювання атак\\ \hline
+Приватність & синтетичні дані, без зовнішніх API, без ключів & майбутні реальні логи потребують DPIA\\ \hline
+\end{tabularx}
+\caption{Ризики та заходи за AI Act / NIST AI RMF}
+\label{tab:risk}
+\end{table}
+
+Відповідно до AI Act (Regulation 2024/1689) система має декларацію про
+використання генеративного ШІ, опис даних і обмежень, а також механізм
+людського контролю. NIST AI RMF 1.0 і Generative AI Profile 600-1
+вимагають документувати призначення, тестувати на небажаних виходах і
+керувати ризиками протягом життєвого циклу. У роботі це відображено в
+\id{docs/reco\_design.md}, \id{claims/claims.csv}, \id{llm\_log/session.md}
+і розділі про використання ШІ.
+
+\section{Економіка та вартість}
+Усі обчислення виконуються локально. Embeddings e5-small будуються один
+раз і кешуються; рекомендація на 44 документах~--- це множення матриць
+44~$\times$~384, BFS на 90 сутностях і сортування, тобто мілісекунди.
+Найдовша операція~--- перефразування локальною \id{gemma4:e4b}: 17--21~с
+на приклад у цьому прогоні. Зовнішні API не викликаються, грошова
+вартість~--- 0~грн; витрати~--- це CPU-час і електроенергія. Для
+продакшену вартість визначатиметься розміром каталогу, частотою
+переіндексації та політикою кешування LLM.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{lXr}
+\hline
+\head{Операція} & \head{Ресурс} & \head{Оцінка}\\ \hline
+Побудова 44 e5-векторів & CPU, один прогін & секунди\\ \hline
+Ранжування top-10 & CPU, numpy/BFS & мілісекунди\\ \hline
+Перефразування пояснення & локальна \id{gemma4:e4b} & 17--21~с\\ \hline
+Зовнішні API & не використовуються & 0~грн\\ \hline
+Зберігання & \id{npz} + JSON + TTL & десятки МБ\\ \hline
+\end{tabularx}
+\caption{Оцінка вартості компонентів (локальний запуск)}
+\label{tab:cost}
+\end{table}
+
+\section{Обмеження}
+\begin{enumerate}
+\item Взаємодії синтетичні (741 подія, \id{seed}=42), а не реальні логи;
+120 тестових подій~--- мала вибірка, інтервали широкі.
+\item Каталог малий (44 документи), граф розріджений (21 документ),
+\id{verified} лишає 3 публічні документи.
+\item e5-косинус у вузькій предметній області високий: невідомий запит
+дає 0.8215, тому «не знаю» додатково перевіряє збіг слів із назвами.
+\item Немає онлайн-навчання, зворотного зв'язку й моніторингу дрейфу.
+\item Docker-образ великий (CPU-torch + sentence-transformers) і при
+першому запуску тягне e5-модель; образ зібрано, healthcheck і CLI
+перевірено (\id{results/docker\_check.log}, \id{results/docker\_cli.log}).
+\end{enumerate}
+
+\section{Наступні кроки}
+\begin{enumerate}
+\item Зібрати реальні анонімізовані логи взаємодій і повторити оцінку з
+часовою крос-валідацією.
+\item Розширити граф на GTFS-сутності, щоб підняти coverage графового
+підходу й якість пояснень.
+\item Додати калібрування «не знаю» (імовірнісний поріг, а не евристику)
+і A/B-тест проти поточного правила.
+\item Додати моніторинг drift, журнал рішень і періодичний аудит
+\id{claims.csv}.
+\item Додати збірку Docker-образу в CI з кешем залежностей і перевірити
+запуск на чистій машині.
+\end{enumerate}
+
+\section{Використання генеративного ШІ}
+Генеративний ШІ використано за протоколом курсу:
+\begin{itemize}
+\item \head{Де.} Локальна \id{gemma4:e4b} (Ollama)~--- лише перефразування
+пояснень зі шляху; асистент розробки \id{opencode}
+(\id{deepseek-v4.1-flash})~--- чернетки коду, документації й LaTeX.
+\item \head{Як.} Параметри \id{gemma4:e4b}: temperature 0, seed 42,
+\id{think=false}; підказка \id{llm\_log/prompt\_paraphrase\_v1.md}; кеш
+\id{llm\_log/cache/}; сирі відповіді \id{llm\_log/raw\_paraphrase.jsonl}.
+\item \head{Як перевірено.} Кожне перефразування проходить
+\id{verify\_explanation}: усі назви в «» мусять бути в дозволеному наборі
+шляху. У прогоні 2026-12-01 прийнято 5 з 5; контрольні вигадки відхилено
+100 з 100. Числа в звіті й записці взяті з \id{results/*.json}, а не
+згенеровані LLM.
+\item \head{Де LLM помилявся.} Перша спроба без \id{think=false} дала
+порожній \id{response}; це виправлено, кеш видалено. Гіпотезу «гібрид
+завжди кращий» LLM не підтвердив~--- метрики її відхилили.
+\end{itemize}
+
+\section*{Література}
+\begin{thebibliography}{99}
+\bibitem{ricci2015} Ricci F., Rokach L., Shapira B. Recommender Systems
+Handbook. 2nd ed. Springer, 2015.
+\bibitem{aggarwal2016} Aggarwal C. C. Recommender Systems: The Textbook.
+Springer, 2016.
+\bibitem{aiact} Regulation (EU) 2024/1689 of the European Parliament and of
+the Council laying down harmonised rules on artificial intelligence
+(AI Act). Official Journal of the EU, 2024.
+\bibitem{nistrmf} National Institute of Standards and Technology.
+Artificial Intelligence Risk Management Framework (AI RMF 1.0).
+NIST AI 100-1, 2023.
+\bibitem{nistgen} NIST. Artificial Intelligence Risk Management Framework:
+Generative Artificial Intelligence Profile. NIST AI 600-1, 2024.
+\bibitem{sbert} Reimers N., Gurevych I. Sentence-BERT: Sentence Embeddings
+using Siamese BERT-Networks. EMNLP-IJCNLP, 2019.
+\bibitem{e5} Wang L., Yang N., Huang X., et al. Text Embeddings by
+Weakly-Supervised Contrastive Pre-training. arXiv:2212.03533, 2022.
+\bibitem{rrf} Cormack G. V., Clarke C. L. A., Büttcher S. Reciprocal Rank
+Fusion outperforms Condorcet and individual Rank Learning Methods.
+SIGIR, 2009.
+\bibitem{kg} Hogan A., Blomqvist E., Cochez M., et al. Knowledge Graphs.
+ACM Computing Surveys, 54(4), 2021.
+\bibitem{datasheets} Gebru T., Morgenstern J., Vecchione B., et al.
+Datasheets for Datasets. Communications of the ACM, 64(12), 2021.
+\bibitem{modelcards} Mitchell M., Wu S., Zaldivar A., et al. Model Cards
+for Model Reporting. FAT*, 2019.
+\bibitem{iso42001} ISO/IEC 42001:2023. Information technology~---
+Artificial intelligence~--- Management system. ISO, 2023.
+\end{thebibliography}
+
+\appendix
+\section{Додаток: топ-20 тверджень}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{lXll}
+\hline
+\head{id} & \head{Твердження} & \head{Рівень} & \head{Статус}\\ \hline
+C01 & Каталог містить 44 документи & V1 & verified\\ \hline
+C03 & Є 60 теплих користувачів & V1 & verified\\ \hline
+C04 & Є 12 холодних користувачів & V1 & verified\\ \hline
+C05 & Згенеровано 741 взаємодію & V1 & verified\\ \hline
+C06 & Тест~--- останні 2 взаємодії за часом & V1 & verified\\ \hline
+C07 & У тренуванні немає холодних документів & V1 & verified\\ \hline
+C09 & Граф має 329 тверджень і 90 сутностей & V2 & verified\\ \hline
+C10 & Граф покриває 21 документ & V2 & verified\\ \hline
+C11 & Фільтр public лишає 41 документ & V1 & verified\\ \hline
+C12 & Фільтр verified лишає 3 документи & V1 & verified\\ \hline
+C14 & Embedding precision@5 = 0.0600 & V4 & verified\\ \hline
+C16 & Embedding nDCG@10 = 0.1363 & V4 & verified\\ \hline
+C18 & Embedding~--- найкраща конфігурація & V4 & verified\\ \hline
+C19 & 95\% CI nDCG@10 = 0.0835--0.1872 & V4 & verified\\ \hline
+C22 & 100 з 100 пояснень коректні & V4 & verified\\ \hline
+C23 & 100 з 100 вигадок спіймано & V4 & verified\\ \hline
+C24 & Новий користувач: nDCG@10 = 0.6129 & V4 & verified\\ \hline
+C25 & Новий документ: hit@10 = 0.2632 & V4 & verified\\ \hline
+C27 & LLM-перефразування прийнято 5 з 5 & V3 & verified\\ \hline
+C31 & Гібрид завжди кращий за embedding & V4 & rejected\\ \hline
+\end{tabularx}
+\caption{Топ-20 тверджень (повний реєстр: \id{claims/claims.csv})}
+\label{tab:claims}
+\end{table}
+
+\noindent Повний реєстр: 37 тверджень, 35 verified, 2 rejected, 0 pending;
+джерела~--- \id{claims/summary.md}.
+
+\end{document}

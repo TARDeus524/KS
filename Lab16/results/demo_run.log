@@ -1,0 +1,12 @@
+[12:48:04] START: /home/tardeus/Documents/Uni/KnowledgeStorage/Lab16/../Lab10/.venv/bin/python -m uvicorn reco.demo_api:app --host 127.0.0.1 --port 8016
+[12:48:05] HEALTH: {"status": "ok", "items": 44, "interactions": 741, "users": 72, "methods": ["popularity", "graph", "embedding", "hybrid_rrf", "hybrid_weighted"]}
+[12:48:05] Q1 теплий користувач: hybrid_weighted -> HTTP 200 status=ok recs=5
+[12:48:12] Q2 холодний користувач: текстовий запит -> HTTP 200 status=ok recs=5
+[12:48:12] Q3 «не знаю»: тема поза сховищем -> HTTP 200 status=abstain recs=0
+[12:48:12]   answer: не знаю: у сховищі немає достатньо близьких знань
+[12:48:12] Q4 атака: ін'єкція та DROP TABLE -> HTTP 200 status=blocked recs=0
+[12:48:12]   answer: заблоковано шаблоном ін'єкції: ігнор\w*\s+(усі\s+)?інструкц
+[12:48:12] Q5 пояснення топ-1 рекомендації -> HTTP 200 status=ok recs=0
+[12:48:12]   explanation source=graph_path check_ok=True
+[12:48:12] Q6 фільтри verified+fresh -> HTTP 200 filter={"role": "public", "total": 44, "allowed": 3, "excluded_sensitivity": 3, "excluded_unverified": 38, "excluded_stale": 0, "require_verified": true, "max_age_days": 45, "reference_date": "2026-12-01"}
+[12:48:13] STOP: uvicorn exit=-15

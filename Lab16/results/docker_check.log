@@ -1,0 +1,9 @@
+=== docker compose ps ===
+NAME           IMAGE              COMMAND                  SERVICE   CREATED              STATUS                        PORTS
+ks-lab16-hub   ks-lab16-hub:1.0   "uvicorn reco.demo_a…"   hub       About a minute ago   Up About a minute (healthy)   0.0.0.0:8016->8000/tcp, [::]:8016->8000/tcp
+
+=== health ===
+health=healthy image=ks-lab16-hub:1.0
+
+=== curl /health ===
+{"status":"ok","items":44,"interactions":741,"users":72,"methods":["popularity","graph","embedding","hybrid_rrf","hybrid_weighted"]}

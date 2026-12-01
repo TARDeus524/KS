@@ -1,0 +1,7 @@
+numpy>=2.0
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+rdflib>=7.0
+sentence-transformers>=3.0
+faiss-cpu>=1.8

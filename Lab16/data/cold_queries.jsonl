@@ -1,0 +1,12 @@
+{"user_id": "c001", "query": "історія та маршрути львівського трамвая, швидкісний трамвай", "topic": "tram", "ground_truth": ["wiki_dabe268083", "wiki_d59af2379f", "wiki_230e7d2a6f"]}
+{"user_id": "c002", "query": "львівський тролейбус і електротранспорт, електробуси", "topic": "trolley", "ground_truth": ["wiki_6296f09533", "wiki_ce6bc7b365", "wiki_a0f70ebc64"]}
+{"user_id": "c003", "query": "автобуси, маршрутне таксі та мікроавтобуси у Львові", "topic": "bus", "ground_truth": ["wiki_152b7d9ace", "wiki_f01b0ff373", "wiki_aab7768cab"]}
+{"user_id": "c004", "query": "специфікація GTFS: маршрути, зупинки, розклад і тарифи", "topic": "gtfs", "ground_truth": ["gtfs_introduction", "gtfs_stops", "gtfs_stop_times"]}
+{"user_id": "c005", "query": "зупинки, зупинні пункти, вокзали та автовокзали", "topic": "stops", "ground_truth": ["wiki_68325cd593", "wiki_c491bbbc1b", "wiki_4ab8ede337"]}
+{"user_id": "c006", "query": "дорожній рух, світлофори, диспетчеризація та ГІС транспорту", "topic": "infrastructure", "ground_truth": ["wiki_f193fd29cb", "wiki_c9803cb3a2", "wiki_76c2580d98"]}
+{"user_id": "c007", "query": "транспортні засоби, каршеринг, прокат і канатна дорога", "topic": "vehicles", "ground_truth": ["wiki_f4d423c0d1", "wiki_959bd2c4e4", "wiki_c2d0de7960"]}
+{"user_id": "c008", "query": "загальні поняття пасажирського транспорту й транзиту", "topic": "transport_general", "ground_truth": ["wiki_6735afd6b7", "wiki_bac18fd6a5", "wiki_78aa7ee0e8"]}
+{"user_id": "c009", "query": "історія та маршрути львівського трамвая, швидкісний трамвай", "topic": "tram", "ground_truth": ["wiki_dabe268083", "wiki_d59af2379f", "wiki_230e7d2a6f"]}
+{"user_id": "c010", "query": "львівський тролейбус і електротранспорт, електробуси", "topic": "trolley", "ground_truth": ["wiki_6296f09533", "wiki_ce6bc7b365", "wiki_a0f70ebc64"]}
+{"user_id": "c011", "query": "автобуси, маршрутне таксі та мікроавтобуси у Львові", "topic": "bus", "ground_truth": ["wiki_152b7d9ace", "wiki_f01b0ff373", "wiki_aab7768cab"]}
+{"user_id": "c012", "query": "специфікація GTFS: маршрути, зупинки, розклад і тарифи", "topic": "gtfs", "ground_truth": ["gtfs_introduction", "gtfs_stops", "gtfs_stop_times"]}

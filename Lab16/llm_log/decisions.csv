@@ -1,0 +1,11 @@
+id,timestamp,decision,rationale,verifier
+D01,2026-12-01T10:05:00,use deterministic synthetic interactions,відтворюваність і відсутність персональних даних,scripts/build_interactions.py
+D02,2026-12-01T10:20:00,temporal split leave-last-2,унеможливлює витік майбутнього,scripts/run_eval.py
+D03,2026-12-01T10:40:00,keep 6 cold docs out of train,сценарій нового документа,data/interactions.jsonl
+D04,2026-12-01T10:55:00,use e5-small for item embeddings,сумісність із ЛР10 і recall@5,data/doc_embeddings.npz
+D05,2026-12-01T11:10:00,add popularity baseline,контрольна точка для метрик,results/reco_metrics.json
+D06,2026-12-01T11:20:00,accept only path-grounded explanations,ризик галюцинацій LLM,reco/explain.py
+D07,2026-12-01T11:30:00,fix Ollama think=false,порожній response у першій спробі,llm_log/raw_paraphrase.jsonl
+D08,2026-12-01T11:40:00,choose embedding as best config,найвищі P@5/R@5/nDCG@10,results/reco_metrics.json
+D09,2026-12-01T11:50:00,reject hypothesis hybrid>embedding,метрики не підтвердили,claims/claims.csv
+D10,2026-12-01T12:15:00,build Docker image with CPU torch,перевірити запуск з нуля,results/docker_check.log
