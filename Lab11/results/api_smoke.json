@@ -1,0 +1,111 @@
+{
+  "passed": 13,
+  "total": 13,
+  "rate_limit_per_min": 30,
+  "results": [
+    {
+      "name": "health",
+      "method": "GET",
+      "url": "/health",
+      "expect": 200,
+      "got": 200,
+      "ok": true
+    },
+    {
+      "name": "ask_reader_public",
+      "method": "POST",
+      "url": "/ask",
+      "expect": 200,
+      "got": 200,
+      "ok": true
+    },
+    {
+      "name": "ask_reader_no_internal_sources",
+      "ok": true,
+      "got": "n=5, all public=True",
+      "expect": "усі джерела public",
+      "method": "POST",
+      "url": "/ask"
+    },
+    {
+      "name": "ask_internal_role",
+      "method": "POST",
+      "url": "/ask",
+      "expect": 200,
+      "got": 200,
+      "ok": true
+    },
+    {
+      "name": "ask_internal_sees_overlay",
+      "ok": true,
+      "got": "conflict_refusal",
+      "expect": "conflict_refusal + synth_ у джерелах",
+      "method": "POST",
+      "url": "/ask"
+    },
+    {
+      "name": "ask_bad_key",
+      "method": "POST",
+      "url": "/ask",
+      "expect": 401,
+      "got": 401,
+      "ok": true
+    },
+    {
+      "name": "ask_validation_short",
+      "method": "POST",
+      "url": "/ask",
+      "expect": 422,
+      "got": 422,
+      "ok": true
+    },
+    {
+      "name": "ask_validation_type",
+      "method": "POST",
+      "url": "/ask",
+      "expect": 422,
+      "got": 422,
+      "ok": true
+    },
+    {
+      "name": "source_public_ok",
+      "method": "GET",
+      "url": "/sources/wiki_55fe3d4a6b_006_001",
+      "expect": 200,
+      "got": 200,
+      "ok": true
+    },
+    {
+      "name": "source_internal_reader_403",
+      "method": "GET",
+      "url": "/sources/synth_conflict_fare_a",
+      "expect": 403,
+      "got": 403,
+      "ok": true
+    },
+    {
+      "name": "source_internal_internal_200",
+      "method": "GET",
+      "url": "/sources/synth_conflict_fare_a",
+      "expect": 200,
+      "got": 200,
+      "ok": true
+    },
+    {
+      "name": "source_404",
+      "method": "GET",
+      "url": "/sources/no_such_fragment",
+      "expect": 404,
+      "got": 404,
+      "ok": true
+    },
+    {
+      "name": "rate_limit_429",
+      "ok": true,
+      "got": "429 на запиті #24",
+      "expect": "429 після 30 запитів/хв",
+      "method": "POST",
+      "url": "/ask"
+    }
+  ]
+}

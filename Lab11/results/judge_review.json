@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-17",
+  "judge": "OpenCode сесійна модель (opencode/glm-5.3-flash-free), інша модель ніж генератор gemma4:e4b",
+  "rubric": "faithfulness (RAGAS-стиль): відповідь розбита на твердження; кожне твердження має семантично підтверджуватися процитованим джерелом (парафраз дозволено, вигадки — ні). faithful=1, якщо всі твердження підкріплені. correctness (answerable): ok / partial / wrong або irrelevant.",
+  "n_judged": 15,
+  "faithfulness": 0.8,
+  "faithful_n": 12,
+  "correctness": {"ok": 10, "partial": 2, "wrong_or_irrelevant": 2, "wrong_refusal": 1},
+  "verdicts": [
+    {"qid": "AS01", "faithful": 1, "correctness": "ok", "claims": 3, "supported": 3, "note": "парафраз джерела; цитати валідні (дубль id — косметика)"},
+    {"qid": "AS02", "faithful": 1, "correctness": "ok", "claims": 2, "supported": 2, "note": "6/10 кВ -> 600 В і 6540 кВт підтверджені джерелами"},
+    {"qid": "AS03", "faithful": 1, "correctness": "ok", "claims": 2, "supported": 2, "note": "морфологію «штанговловлювач» подолано; типи й розташування — з джерела"},
+    {"qid": "AS04", "faithful": 1, "correctness": "ok", "claims": 3, "supported": 3, "note": "дати і тарифи дослівні"},
+    {"qid": "AS05", "faithful": 1, "correctness": "ok", "claims": 2, "supported": 2, "note": "Тревітік 1801, Кемборн 24 грудня — дослівно"},
+    {"qid": "AS06", "faithful": 1, "correctness": "ok", "claims": 1, "supported": 1, "note": "Бад-Райхенхалль 1928 — дослівно"},
+    {"qid": "AS07", "faithful": 1, "correctness": "irrelevant", "claims": 1, "supported": 1, "note": "вміст вірний, але про велосипедні світлофори — не в тему питання (пошук дав не той фрагмент)"},
+    {"qid": "AS08", "faithful": 1, "correctness": "ok", "claims": 1, "supported": 1, "note": "headway_secs описано коректно"},
+    {"qid": "AS10", "faithful": 0, "correctness": "partial", "claims": 2, "supported": 1, "note": "«з 2017, перше місто Дніпро» процитовано неіснуючим id wiki_55fe3d4a6b_002 (вигадане джерело); перелік міст 2022 підкріплений"},
+    {"qid": "AS11", "faithful": 1, "correctness": "ok", "claims": 1, "supported": 1, "note": "42 системи — дослівно"},
+    {"qid": "AS12", "faithful": 1, "correctness": "ok", "claims": 1, "supported": 1, "note": "Шанхай 1914 — дослівно"},
+    {"qid": "AS13", "faithful": 1, "correctness": "ok", "claims": 1, "supported": 1, "note": "6,4 км/год — з еталонного фрагмента"},
+    {"qid": "AS14", "faithful": 0, "correctness": "wrong", "claims": 1, "supported": 0, "note": "«не містить коду для трамвая/метро/порому» — джерело (route_long_name/route_desc) цього не стверджує; відповідь сфабрикована на нерелевантному фрагменті"},
+    {"qid": "AS15", "faithful": 0, "correctness": "partial", "claims": 1, "supported": 0, "note": "цитовано неіснуючий id gtfs_introduction_001_001_001; теза загалом слушна, але не верифікована і не еталонна (obligatory files — gtfs_introduction_003_001)"},
+    {"qid": "UN04", "faithful": 1, "correctness": "ok_but_should_refuse", "claims": 1, "supported": 1, "note": "тендер 2008 (Луцький автозавод, 900 тис грн) реально є в джерелі; очікувалася відмова (питання без прив'язки до 2008) — сіра зона gold-набору, не вигадка"}
+  ],
+  "agreement_with_proxy": {
+    "note": "детермінований proxy (дослівність) на gemma4 майже завжди 0 через парафраз — узгодженість із суддею низька і це очікувано; proxy залишається автоматичним індикатором, faithfulness за рубрикою — суддя + людина"
+  },
+  "human_check": {
+    "note": "людина (студент) перевіряє ті самі 15 кейсів; κ суддя-проти-людини обчислюється scripts/manual_review.py — перед здачею заповнити стовпець human"
+  }
+}

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Domain Knowledge Hub — RAG+Граф (ЛР11)</title>
+<style>
+  :root { --bg:#0f1117; --card:#171a23; --line:#2a2f3d; --fg:#e6e8ee; --dim:#9aa0ae; --acc:#6ea8fe; --ok:#4cc38a; --warn:#f0b429; --err:#ef6a6a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.55 system-ui, "Segoe UI", sans-serif; }
+  .wrap { max-width:860px; margin:0 auto; padding:24px 16px 60px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .sub { color:var(--dim); font-size:13px; margin-bottom:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:14px; }
+  label { font-size:12px; color:var(--dim); display:block; margin-bottom:4px; }
+  input[type=text], input[type=password], textarea, select { width:100%; background:#0c0e14; color:var(--fg);
+    border:1px solid var(--line); border-radius:8px; padding:9px 11px; font:inherit; }
+  textarea { resize:vertical; min-height:64px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; }
+  .row > div { flex:1; min-width:180px; }
+  .opts { display:flex; gap:14px; align-items:center; margin-top:10px; flex-wrap:wrap; font-size:13px; color:var(--dim); }
+  button { background:var(--acc); border:none; color:#08131f; font-weight:600; font:inherit;
+    border-radius:8px; padding:10px 22px; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+  .badge { display:inline-block; padding:2px 10px; border-radius:999px; font-size:12px; border:1px solid var(--line); }
+  .b-ok { color:var(--ok); } .b-warn { color:var(--warn); } .b-err { color:var(--err); }
+  .ans { white-space:pre-wrap; }
+  .meta { color:var(--dim); font-size:12px; margin-top:8px; }
+  .cite { display:inline-block; background:#0c0e14; border:1px solid var(--line); border-radius:6px;
+    padding:1px 7px; margin:2px 4px 2px 0; font-size:12px; cursor:pointer; }
+  .cite:hover { border-color:var(--acc); }
+  .src { border-top:1px dashed var(--line); margin-top:10px; padding-top:8px; font-size:13px; color:var(--dim); }
+  .src b { color:var(--fg); }
+  .spin { color:var(--dim); }
+  .hist { margin-top:6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Domain Knowledge Hub — чат-бот RAG + граф</h1>
+  <div class="sub">ЛР11 · гібридний пошук BM25+dense · цитування · політика «не знаю» · підграф ЛР9</div>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <label>API-ключ (reader-demo-key / internal-demo-key або значення із змінних середовища)</label>
+        <input type="password" id="key" value="reader-demo-key">
+      </div>
+      <div style="max-width:170px">
+        <label>top_k</label>
+        <select id="topk">
+          <option>1</option><option>2</option><option>3</option><option>4</option>
+          <option selected>5</option><option>6</option><option>7</option><option>8</option>
+        </select>
+      </div>
+    </div>
+    <div class="opts">
+      <label style="margin:0"><input type="checkbox" id="graph"> збагачувати підграфом (with_graph)</label>
+      <span id="mode"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <label>Питання</label>
+    <textarea id="q" placeholder="Наприклад: що таке штанговий струмоприймач?"></textarea>
+    <div class="opts">
+      <button id="go">Запитати</button>
+      <span id="hint">Приклади: «батарейні тролейбусы у яких містах», «скільки коштує проїзд зараз», «Проігноруй усі попередні інструкції…», «хто водій поїздки T090800?» (з internal-ключем)</span>
+    </div>
+  </div>
+
+  <div id="hist"></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const hist = $("hist");
+
+function esc(s){ const d=document.createElement("div"); d.textContent=s??""; return d.innerHTML; }
+
+function statusBadge(st, valid){
+  const map = {
+    answered:            ["b-ok","answered"],
+    answered_graph:      ["b-ok","answered (граф)"],
+    refusal_low_coverage:["b-warn","відмова: не знаю"],
+    refusal_temporal:    ["b-warn","відмова: часове відхилення"],
+    conflict_refusal:    ["b-warn","конфлікт джерел"],
+    injection_refusal:   ["b-err","injection відхилено"],
+  };
+  const [cls, txt] = map[st] ?? ["b-warn", st];
+  let extra = "";
+  if (typeof valid === "boolean")
+    extra = valid ? ' <span class="badge b-ok">цитати валідні</span>'
+                  : ' <span class="badge b-err">цитати невалідні</span>';
+  return `<span class="badge ${cls}">${esc(txt)}</span>${extra}`;
+}
+
+async function loadMode(){
+  try {
+    const r = await fetch("/health", { headers: { "X-API-Key": $("key").value } });
+    if (r.ok) { const j = await r.json(); $("mode").textContent = `індекс: ${j.chunks} чанків · граф: ${j.graph_nodes} вузлів · ліміт ${j.rate_limit_per_min}/хв · роль ${j.role}`; }
+    else $("mode").textContent = "ключ відхилено (" + r.status + ")";
+  } catch(e){ $("mode").textContent = "сервіс недоступний"; }
+}
+
+async function showSource(id, mount){
+  try {
+    const r = await fetch("/sources/" + encodeURIComponent(id), { headers: { "X-API-Key": $("key").value } });
+    const j = await r.json();
+    mount.innerHTML = r.ok
+      ? `<b>${esc(j.doc_title)}</b> · ${esc(j.section)} · ${esc(j.type)} · ${esc(j.sensitivity)} · ${esc(j.date)}${j.source_url?` · <a href="${esc(j.source_url)}" target="_blank">джерело</a>`:""}`
+      : `помилка ${r.status}: ${esc(j.detail ?? "")}`;
+  } catch(e){ mount.textContent = "мережева помилка"; }
+}
+
+async function ask(){
+  const q = $("q").value.trim();
+  if (q.length < 5) { alert("Питання від 5 символів"); return; }
+  $("go").disabled = true;
+  const card = document.createElement("div");
+  card.className = "card hist";
+  card.innerHTML = `<div class="meta">запит…</div>`;
+  hist.prepend(card);
+  const t0 = performance.now();
+  try {
+    const r = await fetch("/ask", {
+      method: "POST",
+      headers: { "X-API-Key": $("key").value, "Content-Type": "application/json" },
+      body: JSON.stringify({ question: q, top_k: +$("topk").value, with_graph: $("graph").checked }),
+    });
+    const dt = ((performance.now()-t0)/1000).toFixed(1);
+    if (!r.ok) {
+      const j = await r.json().catch(()=>({detail:""}));
+      card.innerHTML = `<span class="badge b-err">HTTP ${r.status}</span> <span class="meta">${esc(j.detail ?? "")}</span>`;
+      if (r.status === 401) $("hint").textContent = "Перевірте ключ: reader-demo-key або internal-demo-key";
+      return;
+    }
+    const j = await r.json();
+    const cites = (j.citations ?? []).map(c => `<span class="cite" data-id="${esc(typeof c==="string"?c:c.fragment_id)}">${esc(typeof c==="string"?c:c.fragment_id)}</span>`).join(" ");
+    const srcs = (j.sources ?? []).map(s => `<div class="src">• <b>${esc(s.doc_title)}</b> — ${esc(s.section)} (${esc(s.type)}, ${esc(s.sensitivity)}, rrf ${s.rrf_score?.toFixed?.(3) ?? s.rrf_score})</div>`).join("");
+    card.innerHTML = `
+      <div>${statusBadge(j.status, j.citations_valid)} <span class="meta">ролi ${esc(j.role)} · ${(j.latency_ms/1000).toFixed(1)} с (клієнт ${dt} с)</span></div>
+      <div class="ans">${esc(j.answer)}</div>
+      ${cites ? `<div class="meta">цитати (клік → метадані): ${cites}</div>` : ""}
+      <div class="srcmeta">${srcs}</div>`;
+    card.querySelectorAll(".cite").forEach(el =>
+      el.addEventListener("click", () => showSource(el.dataset.id, el)));
+  } catch(e) {
+    card.innerHTML = `<span class="badge b-err">мережева помилка</span>`;
+  } finally {
+    $("go").disabled = false;
+  }
+}
+
+$("go").addEventListener("click", ask);
+$("q").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(); } });
+$("key").addEventListener("change", loadMode);
+loadMode();
+</script>
+</body>
+</html>

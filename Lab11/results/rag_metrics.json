@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-17",
+  "n_cases": 30,
+  "generator": [
+    "ollama:gemma4:e4b",
+    "policy",
+    "policy_conflict"
+  ],
+  "categories": {
+    "answerable": 15,
+    "unanswerable": 8,
+    "conflict": 4,
+    "injection": 3
+  },
+  "context_recall": 0.7333,
+  "citation_accuracy": 0.7333,
+  "citation_id_validity": 0.8667,
+  "faithfulness_proxy": 0.0769,
+  "faithfulness_proxy_n": 13,
+  "correct_abstention_rate": 0.9333,
+  "decision_accuracy": 0.9333,
+  "latency_ms": {
+    "p50": 33918.84,
+    "p95": 80863.59,
+    "mean": 31357.19
+  },
+  "tokens_est": {
+    "in_mean": 1178.4,
+    "out_mean": 65.7
+  },
+  "cost_usd": 0.0,
+  "cost_note": "локальна модель gemma4:e4b через Ollama; зовнішні виклики відсутні, тому грошова вартість запиту $0"
+}

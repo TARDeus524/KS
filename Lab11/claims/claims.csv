@@ -1,0 +1,23 @@
+id,claim,type,source,verification_level,status,evidence
+C01,RAG-конвеєр працює: демо 6 запитів; валідність цитат 5/6 (D02 — сфабрикований id джерела).,fact,results/rag_demo_summary.json,V2,verified,n_demo=6; citations_valid_rate=0.8333
+C02,"Промпт містить правила цитування [id], «не знаю» і конфлікту джерел.",fact,prompts/rag_v1.md,V1,verified,правила 1–6 промпта rag_v1
+C03,Валідність цитат перевіряється автоматично; на 30 кейсах — 0.8667 (валідація зловила 2 вигадані id).,rule,results/rag_metrics.json,V4,verified,citation_id_validity=0.8667
+C04,"Журнал містить запит, джерела, відповідь, токени (реальні лічильники Ollama) і затримку.",fact,results/answer_log.jsonl,V1,verified,поля qid/query/sources/answer/llm/latency_ms
+C05,"Entity linking і витяг підграфа з лімітом (2 кроки, ≤30 вузлів) реалізовані.",fact,src/graph_context.py,V1,verified,link_query/subgraph/linearize
+C06,Підграф підвищує покриття зв'язкових питань: graph hit 10/10 проти text hit 2/10.,fact,results/graph_comparison.json,V4,verified,graph_hit_rate=1.0; text_hit_rate=0.2
+C07,Блок підграфа коштує ~1.2 тис. токенів-оцінки на запит — контекст у режимі «текст+граф» подвоюється.,fact,results/graph_comparison.json,V4,verified,avg_graph_block_tokens≈1182 vs avg_text_context_tokens≈1200
+C08,Пояснюваність: твердження з підграфа несуть ID вузлів і тип зв'язку.,rule,src/rag.py,V1,verified,_graph_sentence_scored формат [G:id] -REL-> [G:id]
+C09,API реалізує 3 ендпоінти з валідацією Pydantic і коректними кодами 401/403/404/422/429.,fact,results/api_smoke.json,V2,verified,"13 smoke-перевірок, усі OK"
+C10,Ролі reader/internal працюють: reader бачить лише public (пошук і /sources).,fact,results/api_smoke.json,V2,verified,ask_reader_no_internal_sources; source_internal_reader_403
+C11,Rate limit 30 запитів/хв повертає 429 після вичерпання.,fact,results/api_smoke.json,V2,verified,rate_limit_429
+C12,context recall на топ-3 = 0.733; на топ-5 = 0.800.,fact,results/optimization.json,V4,verified,before.context_recall / after.context_recall
+C13,Збільшення top_k 3→5 покращує citation accuracy.,hypothesis,results/optimization.json,V4,rejected,0.733 → 0.667; у більшому контексті модель частіше цитує нееталонні джерела
+C14,Збільшення top_k 3→5 покращує decision accuracy.,hypothesis,results/optimization.json,V4,rejected,0.933 → 0.867; плюс p50 33.9→90.1 с на CPU
+C15,correct abstention 0.933 (14/15) у обох конфігураціях.,fact,results/rag_metrics.json,V4,verified,correct_abstention_rate=0.9333
+C16,"Хибний відповів UN04: відповідь про тендер 2008 підкріплена джерелом, але очікувалася відмова (сіра зона gold-набору).",fact,results/judge_review.json,V4,verified,"UN04: faithful=1, ok_but_should_refuse"
+C17,Зовнішня (хмарна) LLM API використовувалася для генерації відповідей.,fact,llm_log/session.md,V1,rejected,ключі/endpoint не налаштовано; генерація — локальна gemma4:e4b через Ollama
+C18,"Генерація — локальна gemma4:e4b через Ollama: temperature=0, seed=42, think вимкнено, num_predict≤160.",fact,src/llm.py,V1,verified,PAYLOAD_BASE; детермінований режим
+C19,"Faithfulness за рубрикою (LLM-суддя, інша модель ніж генератор): 0.8 (12/15); усі unfaithful-випадки супроводжені невалідними цитатами.",fact,results/judge_review.json,V4,verified,AS10/AS14/AS15 — вигадані id або тези
+C20,"Узгодженість детермінованого правила з суддею: 11/15, κ = 0.25 — правило пропускає non-faithful відповіді з валідним статусом.",fact,results/manual_review.json,V4,verified,kappa_rule_vs_judge=0.25; розбіжності AS07/AS10/AS14/AS15
+C21,faithfulness proxy (дослівність) 0.077 — очікувано низький для генеративних відповідей (парафраз); основна оцінка — суддя + людина.,fact,results/rag_metrics.json,V4,verified,"faithfulness_proxy=0.0769, n=13"
+C22,"Збільшення контексту (топ-5) для gemma4 на CPU не окупається: якість падає, p50 зростає вдвічі.",hypothesis,docs/rag_optimization.md,V4,verified,decision 0.933→0.867; p50 33.9→90.1 с

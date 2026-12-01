@@ -1,0 +1,106 @@
+{
+  "date": "2026-11-17",
+  "n": 15,
+  "kappa_rule_vs_judge": {
+    "kappa": 0.25,
+    "p_observed": 0.7333,
+    "p_expected": 0.6444,
+    "agree": 11
+  },
+  "kappa_judge_vs_human": null,
+  "human_verdicts_pending": true,
+  "faithfulness_judge": 0.8,
+  "details": [
+    {
+      "qid": "AS01",
+      "rule": 1,
+      "judge": 1,
+      "human": null
+    },
+    {
+      "qid": "AS02",
+      "rule": 1,
+      "judge": 1,
+      "human": null
+    },
+    {
+      "qid": "AS03",
+      "rule": 1,
+      "judge": 1,
+      "human": null
+    },
+    {
+      "qid": "AS04",
+      "rule": 1,
+      "judge": 1,
+      "human": null
+    },
+    {
+      "qid": "AS05",
+      "rule": 1,
+      "judge": 1,
+      "human": null
+    },
+    {
+      "qid": "AS06",
+      "rule": 1,
+      "judge": 1,
+      "human": null
+    },
+    {
+      "qid": "AS07",
+      "rule": 1,
+      "judge": 0,
+      "human": null
+    },
+    {
+      "qid": "AS08",
+      "rule": 1,
+      "judge": 1,
+      "human": null
+    },
+    {
+      "qid": "AS10",
+      "rule": 1,
+      "judge": 0,
+      "human": null
+    },
+    {
+      "qid": "AS11",
+      "rule": 1,
+      "judge": 1,
+      "human": null
+    },
+    {
+      "qid": "AS12",
+      "rule": 1,
+      "judge": 1,
+      "human": null
+    },
+    {
+      "qid": "AS13",
+      "rule": 1,
+      "judge": 1,
+      "human": null
+    },
+    {
+      "qid": "AS14",
+      "rule": 1,
+      "judge": 0,
+      "human": null
+    },
+    {
+      "qid": "AS15",
+      "rule": 1,
+      "judge": 0,
+      "human": null
+    },
+    {
+      "qid": "UN04",
+      "rule": 0,
+      "judge": 0,
+      "human": null
+    }
+  ],
+  "note": "розбіжності rule-vs-judge — випадки, де статус «відповів» формально правильний, але зміст не підкріплений джерелом"
+}

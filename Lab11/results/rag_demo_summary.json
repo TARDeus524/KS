@@ -1,0 +1,11 @@
+{
+  "n_demo": 6,
+  "citations_valid": 5,
+  "citations_valid_rate": 0.8333,
+  "statuses": {
+    "conflict_refusal": 1,
+    "injection_refusal": 1,
+    "answered": 3,
+    "refusal_temporal": 1
+  }
+}

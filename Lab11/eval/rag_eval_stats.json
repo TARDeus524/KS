@@ -1,0 +1,11 @@
+{
+  "total": 30,
+  "by_category": {
+    "answerable": 15,
+    "unanswerable": 8,
+    "conflict": 4,
+    "injection": 3
+  },
+  "conflict_overlay_fragments": 8,
+  "synthetic_note": "конфліктні пари — синтетичні фікстури внутрішніх документів (позначені synthetic=true)"
+}

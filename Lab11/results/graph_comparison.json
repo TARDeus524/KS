@@ -1,0 +1,383 @@
+{
+  "n_questions": 10,
+  "text_hit_rate": 0.2,
+  "graph_hit_rate": 1.0,
+  "avg_subgraph_nodes": 30.0,
+  "avg_graph_block_tokens": 1181.5,
+  "avg_text_context_tokens": 1200.2,
+  "avg_latency_text_ms": 39038.1,
+  "avg_latency_graph_ms": 39287.5,
+  "rows": [
+    {
+      "qid": "GR01",
+      "query": "Хто водій поїздки T090800?",
+      "expected_triple": [
+        "Driver_01",
+        "drivesTrip",
+        "Trip_9_0800"
+      ],
+      "linked_entities": [
+        "Delay_9_0800",
+        "Trip_9_0800",
+        "Driver",
+        "Trip_9_0830",
+        "C36"
+      ],
+      "subgraph_nodes": 30,
+      "subgraph_triples": 60,
+      "text_hit_strict": false,
+      "graph_hit": true,
+      "answer_quality": {
+        "text_contains_both_names": false,
+        "graph_contains_both_names": false,
+        "graph_has_ids": true
+      },
+      "context_chars": {
+        "text": 4571,
+        "text_plus_graph": 9894
+      },
+      "tokens_est": {
+        "text": 1142,
+        "graph_block": 1331
+      },
+      "latency_ms": {
+        "text": 34634.01,
+        "text_plus_graph": 99319.01
+      }
+    },
+    {
+      "qid": "GR02",
+      "query": "Які маршрути обслуговують зупинку Вокзал?",
+      "expected_triple": [
+        "Route_9",
+        "servesStop",
+        "Stop_Vokzal"
+      ],
+      "linked_entities": [
+        "Flow_Vokzal_0800",
+        "Seg_Vokzal_Rynok",
+        "Stop_Vokzal",
+        "C25",
+        "Route_25",
+        "Route_31"
+      ],
+      "subgraph_nodes": 30,
+      "subgraph_triples": 67,
+      "text_hit_strict": true,
+      "graph_hit": true,
+      "answer_quality": {
+        "text_contains_both_names": true,
+        "graph_contains_both_names": true,
+        "graph_has_ids": true
+      },
+      "context_chars": {
+        "text": 2946,
+        "text_plus_graph": 8831
+      },
+      "tokens_est": {
+        "text": 737,
+        "graph_block": 1471
+      },
+      "latency_ms": {
+        "text": 82069.47,
+        "text_plus_graph": 177378.6
+      }
+    },
+    {
+      "qid": "GR03",
+      "query": "На яку ділянку мережі впливає затор на Городоцькій?",
+      "expected_triple": [
+        "Congestion_Horodotska",
+        "affectsSegment",
+        "Seg_Vokzal_Rynok"
+      ],
+      "linked_entities": [
+        "Congestion_Horodotska",
+        "C22",
+        "C18_NetworkSegment",
+        "C35",
+        "NetworkSegment",
+        "Congestion"
+      ],
+      "subgraph_nodes": 30,
+      "subgraph_triples": 47,
+      "text_hit_strict": false,
+      "graph_hit": true,
+      "answer_quality": {
+        "text_contains_both_names": false,
+        "graph_contains_both_names": false,
+        "graph_has_ids": true
+      },
+      "context_chars": {
+        "text": 5083,
+        "text_plus_graph": 9563
+      },
+      "tokens_est": {
+        "text": 1271,
+        "graph_block": 1120
+      },
+      "latency_ms": {
+        "text": 273029.27,
+        "text_plus_graph": 115349.97
+      }
+    },
+    {
+      "qid": "GR04",
+      "query": "Хто оперує поїздку T250815?",
+      "expected_triple": [
+        "Agency_LvivAvtobus",
+        "operatesTrip",
+        "Trip_25_0815"
+      ],
+      "linked_entities": [
+        "Trip_25_0815",
+        "Delay_9_0800",
+        "C36"
+      ],
+      "subgraph_nodes": 30,
+      "subgraph_triples": 64,
+      "text_hit_strict": false,
+      "graph_hit": true,
+      "answer_quality": {
+        "text_contains_both_names": false,
+        "graph_contains_both_names": false,
+        "graph_has_ids": true
+      },
+      "context_chars": {
+        "text": 4534,
+        "text_plus_graph": 10120
+      },
+      "tokens_est": {
+        "text": 1133,
+        "graph_block": 1396
+      },
+      "latency_ms": {
+        "text": 108.31,
+        "text_plus_graph": 179.91
+      }
+    },
+    {
+      "qid": "GR05",
+      "query": "Хто реагує на затор на Городоцькій?",
+      "expected_triple": [
+        "Dispatcher_01",
+        "respondsTo",
+        "Congestion_Horodotska"
+      ],
+      "linked_entities": [
+        "Congestion_Horodotska",
+        "C22",
+        "Congestion"
+      ],
+      "subgraph_nodes": 30,
+      "subgraph_triples": 50,
+      "text_hit_strict": false,
+      "graph_hit": true,
+      "answer_quality": {
+        "text_contains_both_names": false,
+        "graph_contains_both_names": false,
+        "graph_has_ids": true
+      },
+      "context_chars": {
+        "text": 5819,
+        "text_plus_graph": 10416
+      },
+      "tokens_est": {
+        "text": 1456,
+        "graph_block": 1149
+      },
+      "latency_ms": {
+        "text": 81.66,
+        "text_plus_graph": 81.38
+      }
+    },
+    {
+      "qid": "GR06",
+      "query": "Який вузол графа є частиною інтелектуальної транспортної системи C06?",
+      "expected_triple": [
+        "C06",
+        "HAS_PART",
+        "C50_Vehicle"
+      ],
+      "linked_entities": [
+        "C34",
+        "TransportNode",
+        "C06",
+        "Network_Lviv",
+        "System_Lviv",
+        "C07"
+      ],
+      "subgraph_nodes": 30,
+      "subgraph_triples": 48,
+      "text_hit_strict": false,
+      "graph_hit": true,
+      "answer_quality": {
+        "text_contains_both_names": false,
+        "graph_contains_both_names": true,
+        "graph_has_ids": true
+      },
+      "context_chars": {
+        "text": 5900,
+        "text_plus_graph": 9913
+      },
+      "tokens_est": {
+        "text": 1475,
+        "graph_block": 1003
+      },
+      "latency_ms": {
+        "text": 90.02,
+        "text_plus_graph": 101.44
+      }
+    },
+    {
+      "qid": "GR07",
+      "query": "До якого класу узгоджено поняття C10_Bus?",
+      "expected_triple": [
+        "C10_Bus",
+        "узгоджений_клас",
+        "Bus"
+      ],
+      "linked_entities": [
+        "C10_Bus",
+        "Bus_2501",
+        "Bus_2502",
+        "Bus"
+      ],
+      "subgraph_nodes": 30,
+      "subgraph_triples": 60,
+      "text_hit_strict": true,
+      "graph_hit": true,
+      "answer_quality": {
+        "text_contains_both_names": true,
+        "graph_contains_both_names": true,
+        "graph_has_ids": true
+      },
+      "context_chars": {
+        "text": 3898,
+        "text_plus_graph": 9123
+      },
+      "tokens_est": {
+        "text": 975,
+        "graph_block": 1306
+      },
+      "latency_ms": {
+        "text": 99.13,
+        "text_plus_graph": 129.7
+      }
+    },
+    {
+      "qid": "GR08",
+      "query": "Хто вимірює затримку поїздки T090800?",
+      "expected_triple": [
+        "GPS_2501",
+        "measures",
+        "Delay_9_0800"
+      ],
+      "linked_entities": [
+        "Delay_9_0800",
+        "Trip_9_0800",
+        "Trip_9_0830",
+        "Measurement",
+        "DelayedTrip",
+        "C23_Delay"
+      ],
+      "subgraph_nodes": 30,
+      "subgraph_triples": 56,
+      "text_hit_strict": false,
+      "graph_hit": true,
+      "answer_quality": {
+        "text_contains_both_names": false,
+        "graph_contains_both_names": false,
+        "graph_has_ids": true
+      },
+      "context_chars": {
+        "text": 5330,
+        "text_plus_graph": 10286
+      },
+      "tokens_est": {
+        "text": 1332,
+        "graph_block": 1239
+      },
+      "latency_ms": {
+        "text": 88.82,
+        "text_plus_graph": 92.27
+      }
+    },
+    {
+      "qid": "GR09",
+      "query": "Який пасажиропотік вимірює валідатор VAL-S001?",
+      "expected_triple": [
+        "Validator_Vokzal",
+        "measures",
+        "Flow_Vokzal_0800"
+      ],
+      "linked_entities": [
+        "Flow_Vokzal_0800",
+        "Validator_Vokzal",
+        "C32_PassengerFlow",
+        "PassengerFlow",
+        "C15",
+        "TicketValidator"
+      ],
+      "subgraph_nodes": 30,
+      "subgraph_triples": 47,
+      "text_hit_strict": false,
+      "graph_hit": true,
+      "answer_quality": {
+        "text_contains_both_names": false,
+        "graph_contains_both_names": true,
+        "graph_has_ids": true
+      },
+      "context_chars": {
+        "text": 4348,
+        "text_plus_graph": 8195
+      },
+      "tokens_est": {
+        "text": 1087,
+        "graph_block": 962
+      },
+      "latency_ms": {
+        "text": 88.07,
+        "text_plus_graph": 153.57
+      }
+    },
+    {
+      "qid": "GR10",
+      "query": "Від чого залежить інтелектуальна транспортна система C06 за зв'язком DEPENDS_ON?",
+      "expected_triple": [
+        "C06",
+        "DEPENDS_ON",
+        "C01_GPSTracker"
+      ],
+      "linked_entities": [
+        "C06",
+        "C49_TransportSystem",
+        "TransportSystem",
+        "Network_Lviv",
+        "System_Lviv",
+        "MobilitySystem"
+      ],
+      "subgraph_nodes": 30,
+      "subgraph_triples": 35,
+      "text_hit_strict": false,
+      "graph_hit": true,
+      "answer_quality": {
+        "text_contains_both_names": false,
+        "graph_contains_both_names": true,
+        "graph_has_ids": true
+      },
+      "context_chars": {
+        "text": 5574,
+        "text_plus_graph": 8928
+      },
+      "tokens_est": {
+        "text": 1394,
+        "graph_block": 838
+      },
+      "latency_ms": {
+        "text": 92.45,
+        "text_plus_graph": 89.35
+      }
+    }
+  ]
+}
