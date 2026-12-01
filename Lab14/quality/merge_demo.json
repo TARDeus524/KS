@@ -1,0 +1,1341 @@
+{
+  "date": "2026-11-30",
+  "threshold": 0.72,
+  "clusters": {
+    "lab12:agency:ЛьвівАвтобус": [
+      "lab12:agency:ЛьвівАвтобус",
+      "lab8:Agency_LvivAvtobus"
+    ],
+    "lab12:agency:ЛьвівЕлектротранс": [
+      "lab12:agency:ЛьвівЕлектротранс",
+      "lab13:agency-lvivelektrotrans",
+      "lab8:Agency_LvivElektrotrans"
+    ],
+    "lab12:class:AccessibleStop": [
+      "lab12:class:AccessibleStop",
+      "lab8class:AccessibleStop"
+    ],
+    "lab12:class:Actor": [
+      "lab12:class:Actor",
+      "lab8class:Actor"
+    ],
+    "lab12:class:Analytics": [
+      "lab12:class:Analytics",
+      "lab8class:Analytics"
+    ],
+    "lab12:class:Bus": [
+      "lab12:class:Bus",
+      "lab8class:Bus"
+    ],
+    "lab12:class:BusRoute": [
+      "lab12:class:BusRoute",
+      "lab8class:BusRoute"
+    ],
+    "lab12:class:CongestedSegment": [
+      "lab12:class:CongestedSegment",
+      "lab8class:CongestedSegment"
+    ],
+    "lab12:class:Congestion": [
+      "lab12:class:Congestion",
+      "lab8class:Congestion"
+    ],
+    "lab12:class:CrowdedState": [
+      "lab12:class:CrowdedState",
+      "lab8class:CrowdedState"
+    ],
+    "lab12:class:DataAsset": [
+      "lab12:class:DataAsset",
+      "lab8class:DataAsset"
+    ],
+    "lab12:class:DecisionSupport": [
+      "lab12:class:DecisionSupport",
+      "lab8class:DecisionSupport"
+    ],
+    "lab12:class:Delay": [
+      "lab12:class:Delay",
+      "lab8class:Delay"
+    ],
+    "lab12:class:DelayedState": [
+      "lab12:class:DelayedState",
+      "lab8class:DelayedState"
+    ],
+    "lab12:class:DelayedTrip": [
+      "lab12:class:DelayedTrip",
+      "lab8class:DelayedTrip"
+    ],
+    "lab12:class:DispatchDecision": [
+      "lab12:class:DispatchDecision",
+      "lab8class:DispatchDecision"
+    ],
+    "lab12:class:Dispatcher": [
+      "lab12:class:Dispatcher",
+      "lab8class:Dispatcher"
+    ],
+    "lab12:class:Driver": [
+      "lab12:class:Driver",
+      "lab8class:Driver"
+    ],
+    "lab12:class:Event": [
+      "lab12:class:Event",
+      "lab8class:Event"
+    ],
+    "lab12:class:Fare": [
+      "lab12:class:Fare",
+      "lab8class:Fare"
+    ],
+    "lab12:class:Forecast": [
+      "lab12:class:Forecast",
+      "lab8class:Forecast"
+    ],
+    "lab12:class:Frequency": [
+      "lab12:class:Frequency",
+      "lab8class:Frequency"
+    ],
+    "lab12:class:GPSTracker": [
+      "lab12:class:GPSTracker",
+      "lab8class:GPSTracker"
+    ],
+    "lab12:class:GTFSDataset": [
+      "lab12:class:GTFSDataset",
+      "lab8class:GTFSDataset"
+    ],
+    "lab12:class:InterchangeStop": [
+      "lab12:class:InterchangeStop",
+      "lab8class:InterchangeStop"
+    ],
+    "lab12:class:LoadFactor": [
+      "lab12:class:LoadFactor",
+      "lab8class:LoadFactor"
+    ],
+    "lab12:class:Measurement": [
+      "lab12:class:Measurement",
+      "lab8class:Measurement"
+    ],
+    "lab12:class:MobilitySystem": [
+      "lab12:class:MobilitySystem",
+      "lab8class:MobilitySystem"
+    ],
+    "lab12:class:NeTExDataset": [
+      "lab12:class:NeTExDataset",
+      "lab8class:NeTExDataset"
+    ],
+    "lab12:class:NetworkSegment": [
+      "lab12:class:NetworkSegment",
+      "lab8class:NetworkSegment"
+    ],
+    "lab12:class:OnTimeState": [
+      "lab12:class:OnTimeState",
+      "lab8class:OnTimeState"
+    ],
+    "lab12:class:Passenger": [
+      "lab12:class:Passenger",
+      "lab8class:Passenger"
+    ],
+    "lab12:class:PassengerCounter": [
+      "lab12:class:PassengerCounter",
+      "lab8class:PassengerCounter"
+    ],
+    "lab12:class:PassengerFlow": [
+      "lab12:class:PassengerFlow",
+      "lab8class:PassengerFlow"
+    ],
+    "lab12:class:PassengerSurge": [
+      "lab12:class:PassengerSurge",
+      "lab8class:PassengerSurge"
+    ],
+    "lab12:class:Recommendation": [
+      "lab12:class:Recommendation",
+      "lab8class:Recommendation"
+    ],
+    "lab12:class:Roadwork": [
+      "lab12:class:Roadwork",
+      "lab8class:Roadwork"
+    ],
+    "lab12:class:RouteShape": [
+      "lab12:class:RouteShape",
+      "lab8class:RouteShape"
+    ],
+    "lab12:class:SIRIFeed": [
+      "lab12:class:SIRIFeed",
+      "lab8class:SIRIFeed"
+    ],
+    "lab12:class:Schedule": [
+      "lab12:class:Schedule",
+      "lab8class:Schedule"
+    ],
+    "lab12:class:Sensor": [
+      "lab12:class:Sensor",
+      "lab8class:Sensor"
+    ],
+    "lab12:class:ServiceCalendar": [
+      "lab12:class:ServiceCalendar",
+      "lab8class:ServiceCalendar"
+    ],
+    "lab12:class:Stop": [
+      "lab12:class:Stop",
+      "lab8class:Stop"
+    ],
+    "lab12:class:StopTime": [
+      "lab12:class:StopTime",
+      "lab8class:StopTime"
+    ],
+    "lab12:class:TicketValidator": [
+      "lab12:class:TicketValidator",
+      "lab8class:TicketValidator"
+    ],
+    "lab12:class:Tram": [
+      "lab12:class:Tram",
+      "lab8class:Tram"
+    ],
+    "lab12:class:TramRoute": [
+      "lab12:class:TramRoute",
+      "lab8class:TramRoute"
+    ],
+    "lab12:class:TransportAgency": [
+      "lab12:class:TransportAgency",
+      "lab8class:TransportAgency"
+    ],
+    "lab12:class:TransportNetwork": [
+      "lab12:class:TransportNetwork",
+      "lab8class:TransportNetwork"
+    ],
+    "lab12:class:TransportNode": [
+      "lab12:class:TransportNode",
+      "lab8class:TransportNode"
+    ],
+    "lab12:class:TransportRoute": [
+      "lab12:class:TransportRoute",
+      "lab8class:TransportRoute"
+    ],
+    "lab12:class:TransportState": [
+      "lab12:class:TransportState",
+      "lab8class:TransportState"
+    ],
+    "lab12:class:TransportSystem": [
+      "lab12:class:TransportSystem",
+      "lab8class:TransportSystem"
+    ],
+    "lab12:class:TravelTime": [
+      "lab12:class:TravelTime",
+      "lab8class:TravelTime"
+    ],
+    "lab12:class:Trip": [
+      "lab12:class:Trip",
+      "lab8class:Trip"
+    ],
+    "lab12:class:Trolleybus": [
+      "lab12:class:Trolleybus",
+      "lab8class:Trolleybus"
+    ],
+    "lab12:class:TrolleybusRoute": [
+      "lab12:class:TrolleybusRoute",
+      "lab8class:TrolleybusRoute"
+    ],
+    "lab12:class:Vehicle": [
+      "lab12:class:Vehicle",
+      "lab8class:Vehicle"
+    ],
+    "lab12:class:VehicleFailure": [
+      "lab12:class:VehicleFailure",
+      "lab8class:VehicleFailure"
+    ],
+    "lab12:class:WeatherEvent": [
+      "lab12:class:WeatherEvent",
+      "lab8class:WeatherEvent"
+    ],
+    "lab12:stop:S02:v1": [
+      "lab12:stop:S02:v1",
+      "lab8:Stop_Rynok"
+    ],
+    "lab12:stop:S03:v1": [
+      "lab12:stop:S03:v1",
+      "lab12:stop:S03:v2",
+      "lab8:Stop_Universytet"
+    ],
+    "lab12:stop:S04:v1": [
+      "lab12:stop:S04:v1",
+      "lab8:Stop_Politekhnika"
+    ],
+    "lab12:stop:S07:v1": [
+      "lab12:stop:S07:v1",
+      "lab12:stop:S07:v2",
+      "lab13:stop-sykhiv"
+    ],
+    "lab12:stop:S11:v1": [
+      "lab12:stop:S11:v1",
+      "lab12:stop:S11:v2"
+    ],
+    "lab12:stop:S13:v1": [
+      "lab12:stop:S13:v1",
+      "lab13:stop-holosko"
+    ],
+    "lab12:stop:S14:v1": [
+      "lab12:stop:S14:v1",
+      "lab13:stop-klepariv"
+    ],
+    "lab12:stop:S15:v1": [
+      "lab12:stop:S15:v1",
+      "lab12:stop:S15:v2",
+      "lab13:stop-pidzamche"
+    ],
+    "lab12:stop:S16:v1": [
+      "lab12:stop:S16:v1",
+      "lab13:stop-lychakiv"
+    ],
+    "lab12:stop:S24:v1": [
+      "lab12:stop:S24:v1",
+      "lab13:stop-bohdanivka"
+    ],
+    "lab12:vehicle:B2501": [
+      "lab12:vehicle:B2501",
+      "lab8:Bus_2501"
+    ],
+    "lab13:delay-zatrymka": [
+      "lab13:delay-zatrymka",
+      "lab13:delay-zatrymka-15-khv"
+    ],
+    "lab13:route-2": [
+      "lab13:route-2",
+      "lab13:route-trolley-2"
+    ],
+    "lab13:route-24": [
+      "lab13:route-24",
+      "lab13:route-trolley-24"
+    ],
+    "lab13:route-9": [
+      "lab13:route-9",
+      "lab13:route-trolley-9"
+    ],
+    "lab13:stop-vokzal": [
+      "lab12:stop:S01:v1",
+      "lab13:stop-vokzal",
+      "lab8:Stop_Vokzal"
+    ],
+    "lab13:street-adama-mitskevycha": [
+      "lab13:street-adama-mitskevycha",
+      "lab13:street-mitskevycha"
+    ],
+    "lab13:street-franka": [
+      "lab13:street-franka",
+      "lab13:street-ivana-franka"
+    ],
+    "lab13:street-horodotska": [
+      "lab13:street-horodotska",
+      "lab13:street-horodotskiy"
+    ],
+    "lab13:street-lychakivska": [
+      "lab13:street-lychakivska",
+      "lab13:street-lychakivskiy"
+    ]
+  },
+  "merge_log": [
+    {
+      "left": "lab12:stop:S03:v1",
+      "right": "lab12:stop:S03:v2",
+      "score": 0.9118,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "stop:S03:v1",
+        "right_source": "lab12",
+        "right_source_id": "stop:S03:v2"
+      }
+    },
+    {
+      "left": "lab12:stop:S11:v1",
+      "right": "lab12:stop:S11:v2",
+      "score": 0.9106,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "stop:S11:v1",
+        "right_source": "lab12",
+        "right_source_id": "stop:S11:v2"
+      }
+    },
+    {
+      "left": "lab12:stop:S15:v1",
+      "right": "lab12:stop:S15:v2",
+      "score": 0.9106,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "stop:S15:v1",
+        "right_source": "lab12",
+        "right_source_id": "stop:S15:v2"
+      }
+    },
+    {
+      "left": "lab12:stop:S07:v1",
+      "right": "lab12:stop:S07:v2",
+      "score": 0.9082,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "stop:S07:v1",
+        "right_source": "lab12",
+        "right_source_id": "stop:S07:v2"
+      }
+    },
+    {
+      "left": "lab12:stop:S02:v1",
+      "right": "lab8:Stop_Rynok",
+      "score": 0.907,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "stop:S02:v1",
+        "right_source": "lab8",
+        "right_source_id": "Stop_Rynok"
+      }
+    },
+    {
+      "left": "lab12:stop:S04:v1",
+      "right": "lab8:Stop_Politekhnika",
+      "score": 0.8823,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "stop:S04:v1",
+        "right_source": "lab8",
+        "right_source_id": "Stop_Politekhnika"
+      }
+    },
+    {
+      "left": "lab12:stop:S01:v1",
+      "right": "lab8:Stop_Vokzal",
+      "score": 0.87,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "stop:S01:v1",
+        "right_source": "lab8",
+        "right_source_id": "Stop_Vokzal"
+      }
+    },
+    {
+      "left": "lab12:stop:S03:v1",
+      "right": "lab8:Stop_Universytet",
+      "score": 0.8532,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "stop:S03:v1",
+        "right_source": "lab8",
+        "right_source_id": "Stop_Universytet"
+      }
+    },
+    {
+      "left": "lab12:stop:S03:v2",
+      "right": "lab8:Stop_Universytet",
+      "score": 0.8532,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "stop:S03:v2",
+        "right_source": "lab8",
+        "right_source_id": "Stop_Universytet"
+      }
+    },
+    {
+      "left": "lab12:agency:ЛьвівАвтобус",
+      "right": "lab8:Agency_LvivAvtobus",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "agency:ЛьвівАвтобус",
+        "right_source": "lab8",
+        "right_source_id": "Agency_LvivAvtobus"
+      }
+    },
+    {
+      "left": "lab12:agency:ЛьвівЕлектротранс",
+      "right": "lab8:Agency_LvivElektrotrans",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "agency:ЛьвівЕлектротранс",
+        "right_source": "lab8",
+        "right_source_id": "Agency_LvivElektrotrans"
+      }
+    },
+    {
+      "left": "lab12:class:AccessibleStop",
+      "right": "lab8class:AccessibleStop",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:AccessibleStop",
+        "right_source": "lab8",
+        "right_source_id": "class:AccessibleStop"
+      }
+    },
+    {
+      "left": "lab12:class:Actor",
+      "right": "lab8class:Actor",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:Actor",
+        "right_source": "lab8",
+        "right_source_id": "class:Actor"
+      }
+    },
+    {
+      "left": "lab12:class:Analytics",
+      "right": "lab8class:Analytics",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:Analytics",
+        "right_source": "lab8",
+        "right_source_id": "class:Analytics"
+      }
+    },
+    {
+      "left": "lab12:class:Bus",
+      "right": "lab8class:Bus",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:Bus",
+        "right_source": "lab8",
+        "right_source_id": "class:Bus"
+      }
+    },
+    {
+      "left": "lab12:class:BusRoute",
+      "right": "lab8class:BusRoute",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:BusRoute",
+        "right_source": "lab8",
+        "right_source_id": "class:BusRoute"
+      }
+    },
+    {
+      "left": "lab12:class:CongestedSegment",
+      "right": "lab8class:CongestedSegment",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:CongestedSegment",
+        "right_source": "lab8",
+        "right_source_id": "class:CongestedSegment"
+      }
+    },
+    {
+      "left": "lab12:class:Congestion",
+      "right": "lab8class:Congestion",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:Congestion",
+        "right_source": "lab8",
+        "right_source_id": "class:Congestion"
+      }
+    },
+    {
+      "left": "lab12:class:CrowdedState",
+      "right": "lab8class:CrowdedState",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:CrowdedState",
+        "right_source": "lab8",
+        "right_source_id": "class:CrowdedState"
+      }
+    },
+    {
+      "left": "lab12:class:DataAsset",
+      "right": "lab8class:DataAsset",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:DataAsset",
+        "right_source": "lab8",
+        "right_source_id": "class:DataAsset"
+      }
+    },
+    {
+      "left": "lab12:class:DecisionSupport",
+      "right": "lab8class:DecisionSupport",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:DecisionSupport",
+        "right_source": "lab8",
+        "right_source_id": "class:DecisionSupport"
+      }
+    },
+    {
+      "left": "lab12:class:Delay",
+      "right": "lab8class:Delay",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:Delay",
+        "right_source": "lab8",
+        "right_source_id": "class:Delay"
+      }
+    },
+    {
+      "left": "lab12:class:DelayedState",
+      "right": "lab8class:DelayedState",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:DelayedState",
+        "right_source": "lab8",
+        "right_source_id": "class:DelayedState"
+      }
+    },
+    {
+      "left": "lab12:class:DelayedTrip",
+      "right": "lab8class:DelayedTrip",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:DelayedTrip",
+        "right_source": "lab8",
+        "right_source_id": "class:DelayedTrip"
+      }
+    },
+    {
+      "left": "lab12:class:DispatchDecision",
+      "right": "lab8class:DispatchDecision",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:DispatchDecision",
+        "right_source": "lab8",
+        "right_source_id": "class:DispatchDecision"
+      }
+    },
+    {
+      "left": "lab12:class:Dispatcher",
+      "right": "lab8class:Dispatcher",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:Dispatcher",
+        "right_source": "lab8",
+        "right_source_id": "class:Dispatcher"
+      }
+    },
+    {
+      "left": "lab12:class:Driver",
+      "right": "lab8class:Driver",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:Driver",
+        "right_source": "lab8",
+        "right_source_id": "class:Driver"
+      }
+    },
+    {
+      "left": "lab12:class:Event",
+      "right": "lab8class:Event",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:Event",
+        "right_source": "lab8",
+        "right_source_id": "class:Event"
+      }
+    },
+    {
+      "left": "lab12:class:Fare",
+      "right": "lab8class:Fare",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:Fare",
+        "right_source": "lab8",
+        "right_source_id": "class:Fare"
+      }
+    },
+    {
+      "left": "lab12:class:Forecast",
+      "right": "lab8class:Forecast",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:Forecast",
+        "right_source": "lab8",
+        "right_source_id": "class:Forecast"
+      }
+    },
+    {
+      "left": "lab12:class:Frequency",
+      "right": "lab8class:Frequency",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:Frequency",
+        "right_source": "lab8",
+        "right_source_id": "class:Frequency"
+      }
+    },
+    {
+      "left": "lab12:class:GPSTracker",
+      "right": "lab8class:GPSTracker",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:GPSTracker",
+        "right_source": "lab8",
+        "right_source_id": "class:GPSTracker"
+      }
+    },
+    {
+      "left": "lab12:class:GTFSDataset",
+      "right": "lab8class:GTFSDataset",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:GTFSDataset",
+        "right_source": "lab8",
+        "right_source_id": "class:GTFSDataset"
+      }
+    },
+    {
+      "left": "lab12:class:InterchangeStop",
+      "right": "lab8class:InterchangeStop",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:InterchangeStop",
+        "right_source": "lab8",
+        "right_source_id": "class:InterchangeStop"
+      }
+    },
+    {
+      "left": "lab12:class:LoadFactor",
+      "right": "lab8class:LoadFactor",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:LoadFactor",
+        "right_source": "lab8",
+        "right_source_id": "class:LoadFactor"
+      }
+    },
+    {
+      "left": "lab12:class:Measurement",
+      "right": "lab8class:Measurement",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:Measurement",
+        "right_source": "lab8",
+        "right_source_id": "class:Measurement"
+      }
+    },
+    {
+      "left": "lab12:class:MobilitySystem",
+      "right": "lab8class:MobilitySystem",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:MobilitySystem",
+        "right_source": "lab8",
+        "right_source_id": "class:MobilitySystem"
+      }
+    },
+    {
+      "left": "lab12:class:NeTExDataset",
+      "right": "lab8class:NeTExDataset",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:NeTExDataset",
+        "right_source": "lab8",
+        "right_source_id": "class:NeTExDataset"
+      }
+    },
+    {
+      "left": "lab12:class:NetworkSegment",
+      "right": "lab8class:NetworkSegment",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:NetworkSegment",
+        "right_source": "lab8",
+        "right_source_id": "class:NetworkSegment"
+      }
+    },
+    {
+      "left": "lab12:class:OnTimeState",
+      "right": "lab8class:OnTimeState",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:OnTimeState",
+        "right_source": "lab8",
+        "right_source_id": "class:OnTimeState"
+      }
+    },
+    {
+      "left": "lab12:class:Passenger",
+      "right": "lab8class:Passenger",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:Passenger",
+        "right_source": "lab8",
+        "right_source_id": "class:Passenger"
+      }
+    },
+    {
+      "left": "lab12:class:PassengerCounter",
+      "right": "lab8class:PassengerCounter",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:PassengerCounter",
+        "right_source": "lab8",
+        "right_source_id": "class:PassengerCounter"
+      }
+    },
+    {
+      "left": "lab12:class:PassengerFlow",
+      "right": "lab8class:PassengerFlow",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:PassengerFlow",
+        "right_source": "lab8",
+        "right_source_id": "class:PassengerFlow"
+      }
+    },
+    {
+      "left": "lab12:class:PassengerSurge",
+      "right": "lab8class:PassengerSurge",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:PassengerSurge",
+        "right_source": "lab8",
+        "right_source_id": "class:PassengerSurge"
+      }
+    },
+    {
+      "left": "lab12:class:Recommendation",
+      "right": "lab8class:Recommendation",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:Recommendation",
+        "right_source": "lab8",
+        "right_source_id": "class:Recommendation"
+      }
+    },
+    {
+      "left": "lab12:class:Roadwork",
+      "right": "lab8class:Roadwork",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:Roadwork",
+        "right_source": "lab8",
+        "right_source_id": "class:Roadwork"
+      }
+    },
+    {
+      "left": "lab12:class:RouteShape",
+      "right": "lab8class:RouteShape",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:RouteShape",
+        "right_source": "lab8",
+        "right_source_id": "class:RouteShape"
+      }
+    },
+    {
+      "left": "lab12:class:SIRIFeed",
+      "right": "lab8class:SIRIFeed",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:SIRIFeed",
+        "right_source": "lab8",
+        "right_source_id": "class:SIRIFeed"
+      }
+    },
+    {
+      "left": "lab12:class:Schedule",
+      "right": "lab8class:Schedule",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:Schedule",
+        "right_source": "lab8",
+        "right_source_id": "class:Schedule"
+      }
+    },
+    {
+      "left": "lab12:class:Sensor",
+      "right": "lab8class:Sensor",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:Sensor",
+        "right_source": "lab8",
+        "right_source_id": "class:Sensor"
+      }
+    },
+    {
+      "left": "lab12:class:ServiceCalendar",
+      "right": "lab8class:ServiceCalendar",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:ServiceCalendar",
+        "right_source": "lab8",
+        "right_source_id": "class:ServiceCalendar"
+      }
+    },
+    {
+      "left": "lab12:class:Stop",
+      "right": "lab8class:Stop",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:Stop",
+        "right_source": "lab8",
+        "right_source_id": "class:Stop"
+      }
+    },
+    {
+      "left": "lab12:class:StopTime",
+      "right": "lab8class:StopTime",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:StopTime",
+        "right_source": "lab8",
+        "right_source_id": "class:StopTime"
+      }
+    },
+    {
+      "left": "lab12:class:TicketValidator",
+      "right": "lab8class:TicketValidator",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:TicketValidator",
+        "right_source": "lab8",
+        "right_source_id": "class:TicketValidator"
+      }
+    },
+    {
+      "left": "lab12:class:Tram",
+      "right": "lab8class:Tram",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:Tram",
+        "right_source": "lab8",
+        "right_source_id": "class:Tram"
+      }
+    },
+    {
+      "left": "lab12:class:TramRoute",
+      "right": "lab8class:TramRoute",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:TramRoute",
+        "right_source": "lab8",
+        "right_source_id": "class:TramRoute"
+      }
+    },
+    {
+      "left": "lab12:class:TransportAgency",
+      "right": "lab8class:TransportAgency",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:TransportAgency",
+        "right_source": "lab8",
+        "right_source_id": "class:TransportAgency"
+      }
+    },
+    {
+      "left": "lab12:class:TransportNetwork",
+      "right": "lab8class:TransportNetwork",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:TransportNetwork",
+        "right_source": "lab8",
+        "right_source_id": "class:TransportNetwork"
+      }
+    },
+    {
+      "left": "lab12:class:TransportNode",
+      "right": "lab8class:TransportNode",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:TransportNode",
+        "right_source": "lab8",
+        "right_source_id": "class:TransportNode"
+      }
+    },
+    {
+      "left": "lab12:class:TransportRoute",
+      "right": "lab8class:TransportRoute",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:TransportRoute",
+        "right_source": "lab8",
+        "right_source_id": "class:TransportRoute"
+      }
+    },
+    {
+      "left": "lab12:class:TransportState",
+      "right": "lab8class:TransportState",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:TransportState",
+        "right_source": "lab8",
+        "right_source_id": "class:TransportState"
+      }
+    },
+    {
+      "left": "lab12:class:TransportSystem",
+      "right": "lab8class:TransportSystem",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:TransportSystem",
+        "right_source": "lab8",
+        "right_source_id": "class:TransportSystem"
+      }
+    },
+    {
+      "left": "lab12:class:TravelTime",
+      "right": "lab8class:TravelTime",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:TravelTime",
+        "right_source": "lab8",
+        "right_source_id": "class:TravelTime"
+      }
+    },
+    {
+      "left": "lab12:class:Trip",
+      "right": "lab8class:Trip",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:Trip",
+        "right_source": "lab8",
+        "right_source_id": "class:Trip"
+      }
+    },
+    {
+      "left": "lab12:class:Trolleybus",
+      "right": "lab8class:Trolleybus",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:Trolleybus",
+        "right_source": "lab8",
+        "right_source_id": "class:Trolleybus"
+      }
+    },
+    {
+      "left": "lab12:class:TrolleybusRoute",
+      "right": "lab8class:TrolleybusRoute",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:TrolleybusRoute",
+        "right_source": "lab8",
+        "right_source_id": "class:TrolleybusRoute"
+      }
+    },
+    {
+      "left": "lab12:class:Vehicle",
+      "right": "lab8class:Vehicle",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:Vehicle",
+        "right_source": "lab8",
+        "right_source_id": "class:Vehicle"
+      }
+    },
+    {
+      "left": "lab12:class:VehicleFailure",
+      "right": "lab8class:VehicleFailure",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:VehicleFailure",
+        "right_source": "lab8",
+        "right_source_id": "class:VehicleFailure"
+      }
+    },
+    {
+      "left": "lab12:class:WeatherEvent",
+      "right": "lab8class:WeatherEvent",
+      "score": 0.85,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "class:WeatherEvent",
+        "right_source": "lab8",
+        "right_source_id": "class:WeatherEvent"
+      }
+    },
+    {
+      "left": "lab12:vehicle:B2501",
+      "right": "lab8:Bus_2501",
+      "score": 0.8077,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "vehicle:B2501",
+        "right_source": "lab8",
+        "right_source_id": "Bus_2501"
+      }
+    },
+    {
+      "left": "lab13:route-24",
+      "right": "lab13:route-trolley-24",
+      "score": 0.803,
+      "provenance": {
+        "left_source": "lab13",
+        "left_source_id": "route-24",
+        "right_source": "lab13",
+        "right_source_id": "route-trolley-24"
+      }
+    },
+    {
+      "left": "lab13:street-adama-mitskevycha",
+      "right": "lab13:street-mitskevycha",
+      "score": 0.801,
+      "provenance": {
+        "left_source": "lab13",
+        "left_source_id": "street-adama-mitskevycha",
+        "right_source": "lab13",
+        "right_source_id": "street-mitskevycha"
+      }
+    },
+    {
+      "left": "lab13:street-lychakivska",
+      "right": "lab13:street-lychakivskiy",
+      "score": 0.7995,
+      "provenance": {
+        "left_source": "lab13",
+        "left_source_id": "street-lychakivska",
+        "right_source": "lab13",
+        "right_source_id": "street-lychakivskiy"
+      }
+    },
+    {
+      "left": "lab13:street-horodotska",
+      "right": "lab13:street-horodotskiy",
+      "score": 0.7934,
+      "provenance": {
+        "left_source": "lab13",
+        "left_source_id": "street-horodotska",
+        "right_source": "lab13",
+        "right_source_id": "street-horodotskiy"
+      }
+    },
+    {
+      "left": "lab13:delay-zatrymka",
+      "right": "lab13:delay-zatrymka-15-khv",
+      "score": 0.7746,
+      "provenance": {
+        "left_source": "lab13",
+        "left_source_id": "delay-zatrymka",
+        "right_source": "lab13",
+        "right_source_id": "delay-zatrymka-15-khv"
+      }
+    },
+    {
+      "left": "lab13:street-franka",
+      "right": "lab13:street-ivana-franka",
+      "score": 0.7742,
+      "provenance": {
+        "left_source": "lab13",
+        "left_source_id": "street-franka",
+        "right_source": "lab13",
+        "right_source_id": "street-ivana-franka"
+      }
+    },
+    {
+      "left": "lab13:route-9",
+      "right": "lab13:route-trolley-9",
+      "score": 0.7704,
+      "provenance": {
+        "left_source": "lab13",
+        "left_source_id": "route-9",
+        "right_source": "lab13",
+        "right_source_id": "route-trolley-9"
+      }
+    },
+    {
+      "left": "lab13:route-2",
+      "right": "lab13:route-trolley-2",
+      "score": 0.7678,
+      "provenance": {
+        "left_source": "lab13",
+        "left_source_id": "route-2",
+        "right_source": "lab13",
+        "right_source_id": "route-trolley-2"
+      }
+    },
+    {
+      "left": "lab13:stop-vokzal",
+      "right": "lab8:Stop_Vokzal",
+      "score": 0.7572,
+      "provenance": {
+        "left_source": "lab13",
+        "left_source_id": "stop-vokzal",
+        "right_source": "lab8",
+        "right_source_id": "Stop_Vokzal"
+      }
+    },
+    {
+      "left": "lab12:agency:ЛьвівЕлектротранс",
+      "right": "lab13:agency-lvivelektrotrans",
+      "score": 0.7496,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "agency:ЛьвівЕлектротранс",
+        "right_source": "lab13",
+        "right_source_id": "agency-lvivelektrotrans"
+      }
+    },
+    {
+      "left": "lab13:agency-lvivelektrotrans",
+      "right": "lab8:Agency_LvivElektrotrans",
+      "score": 0.7496,
+      "provenance": {
+        "left_source": "lab13",
+        "left_source_id": "agency-lvivelektrotrans",
+        "right_source": "lab8",
+        "right_source_id": "Agency_LvivElektrotrans"
+      }
+    },
+    {
+      "left": "lab12:stop:S07:v1",
+      "right": "lab13:stop-sykhiv",
+      "score": 0.7419,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "stop:S07:v1",
+        "right_source": "lab13",
+        "right_source_id": "stop-sykhiv"
+      }
+    },
+    {
+      "left": "lab12:stop:S07:v2",
+      "right": "lab13:stop-sykhiv",
+      "score": 0.7419,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "stop:S07:v2",
+        "right_source": "lab13",
+        "right_source_id": "stop-sykhiv"
+      }
+    },
+    {
+      "left": "lab12:stop:S15:v1",
+      "right": "lab13:stop-pidzamche",
+      "score": 0.7343,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "stop:S15:v1",
+        "right_source": "lab13",
+        "right_source_id": "stop-pidzamche"
+      }
+    },
+    {
+      "left": "lab12:stop:S15:v2",
+      "right": "lab13:stop-pidzamche",
+      "score": 0.7343,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "stop:S15:v2",
+        "right_source": "lab13",
+        "right_source_id": "stop-pidzamche"
+      }
+    },
+    {
+      "left": "lab12:stop:S01:v1",
+      "right": "lab13:stop-vokzal",
+      "score": 0.7322,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "stop:S01:v1",
+        "right_source": "lab13",
+        "right_source_id": "stop-vokzal"
+      }
+    },
+    {
+      "left": "lab12:stop:S24:v1",
+      "right": "lab13:stop-bohdanivka",
+      "score": 0.7283,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "stop:S24:v1",
+        "right_source": "lab13",
+        "right_source_id": "stop-bohdanivka"
+      }
+    },
+    {
+      "left": "lab12:stop:S14:v1",
+      "right": "lab13:stop-klepariv",
+      "score": 0.7272,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "stop:S14:v1",
+        "right_source": "lab13",
+        "right_source_id": "stop-klepariv"
+      }
+    },
+    {
+      "left": "lab12:stop:S16:v1",
+      "right": "lab13:stop-lychakiv",
+      "score": 0.7233,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "stop:S16:v1",
+        "right_source": "lab13",
+        "right_source_id": "stop-lychakiv"
+      }
+    },
+    {
+      "left": "lab12:stop:S13:v1",
+      "right": "lab13:stop-holosko",
+      "score": 0.7226,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "stop:S13:v1",
+        "right_source": "lab13",
+        "right_source_id": "stop-holosko"
+      }
+    }
+  ],
+  "stats": {
+    "merged_pairs": 90,
+    "clusters": 80,
+    "entities_in_clusters": 165
+  },
+  "unmerge_demo": {
+    "rolled_back": {
+      "left": "lab12:stop:S01:v1",
+      "right": "lab8:Stop_Vokzal",
+      "score": 0.87
+    },
+    "cluster_after_rollback": [
+      "lab12:stop:S01:v1",
+      "lab13:stop-vokzal",
+      "lab8:Stop_Vokzal"
+    ]
+  },
+  "provenance_note": "Кожне злиття зберігає source/source_id обох записів; unmerge відновлює окремі вузли з журналу merge_log."
+}

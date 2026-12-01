@@ -1,0 +1,5 @@
+# Опційно для повторного прогону RAG (або використайте venv ЛР10)
+faiss-cpu>=1.8
+sentence-transformers>=3.0
+rank_bm25>=0.2
+httpx>=0.27

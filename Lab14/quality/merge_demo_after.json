@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-30",
+  "threshold": 0.72,
+  "clusters": {
+    "https://knowledge.uni.lviv.ua/lab13/entity/route-trolley-24": [
+      "https://knowledge.uni.lviv.ua/lab13/entity/route-trolley-24",
+      "lab12:route:Tr24"
+    ],
+    "https://knowledge.uni.lviv.ua/mobility#Agency_LvivElektrotrans": [
+      "https://knowledge.uni.lviv.ua/mobility#Agency_LvivElektrotrans",
+      "lab13:agency-elektrontrans"
+    ],
+    "lab12:route:T8": [
+      "lab12:route:T8",
+      "lab13:route-tram-8"
+    ]
+  },
+  "merge_log": [
+    {
+      "left": "lab12:route:T8",
+      "right": "lab13:route-tram-8",
+      "score": 0.9319,
+      "provenance": {
+        "left_source": "lab12",
+        "left_source_id": "route:T8",
+        "right_source": "lab13",
+        "right_source_id": "route-tram-8"
+      }
+    },
+    {
+      "left": "https://knowledge.uni.lviv.ua/lab13/entity/route-trolley-24",
+      "right": "lab12:route:Tr24",
+      "score": 0.9233,
+      "provenance": {
+        "left_source": "lab13",
+        "left_source_id": "route-trolley-24",
+        "right_source": "lab12",
+        "right_source_id": "route:Tr24"
+      }
+    },
+    {
+      "left": "https://knowledge.uni.lviv.ua/mobility#Agency_LvivElektrotrans",
+      "right": "lab13:agency-elektrontrans",
+      "score": 0.8298,
+      "provenance": {
+        "left_source": "lab8",
+        "left_source_id": "Agency_LvivElektrotrans",
+        "right_source": "lab13",
+        "right_source_id": "agency-elektrontrans"
+      }
+    }
+  ],
+  "stats": {
+    "merged_pairs": 3,
+    "clusters": 3,
+    "entities_in_clusters": 6
+  },
+  "unmerge_demo": null,
+  "provenance_note": "Кожне злиття зберігає source/source_id обох записів; unmerge відновлює окремі вузли з журналу merge_log."
+}

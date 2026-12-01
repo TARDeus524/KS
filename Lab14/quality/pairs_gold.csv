@@ -1,0 +1,101 @@
+pair_id,split,left_id,right_id,left_label,right_label,gold_label,subtype,reason
+P001,test,lab8class:AccessibleStop,lab12:class:AccessibleStop,Доступна зупинка,Доступна зупинка,1,class_same_iri,той самий клас AccessibleStop: однаковий IRI/локальне ім'я
+P002,dev,lab8class:Bus,lab12:class:Bus,Автобус,Автобус,1,class_same_iri,той самий клас Bus: однаковий IRI/локальне ім'я
+P003,test,lab8class:Congestion,lab12:class:Congestion,Затор,Затор,1,class_same_iri,той самий клас Congestion: однаковий IRI/локальне ім'я
+P004,dev,lab8class:DecisionSupport,lab12:class:DecisionSupport,Підтримка рішень,Підтримка рішень,1,class_same_iri,той самий клас DecisionSupport: однаковий IRI/локальне ім'я
+P005,test,lab8class:DelayedTrip,lab12:class:DelayedTrip,Затриманий рейс,Затриманий рейс,1,class_same_iri,той самий клас DelayedTrip: однаковий IRI/локальне ім'я
+P006,dev,lab8class:Driver,lab12:class:Driver,Водій,Водій,1,class_same_iri,той самий клас Driver: однаковий IRI/локальне ім'я
+P007,test,lab8class:Forecast,lab12:class:Forecast,Прогноз,Прогноз,1,class_same_iri,той самий клас Forecast: однаковий IRI/локальне ім'я
+P008,dev,lab8class:GTFSDataset,lab12:class:GTFSDataset,Набір GTFS,Набір GTFS,1,class_same_iri,той самий клас GTFSDataset: однаковий IRI/локальне ім'я
+P009,test,lab8class:Measurement,lab12:class:Measurement,Вимірювання,Вимірювання,1,class_same_iri,той самий клас Measurement: однаковий IRI/локальне ім'я
+P010,dev,lab8class:NetworkSegment,lab12:class:NetworkSegment,Ділянка мережі,Ділянка мережі,1,class_same_iri,той самий клас NetworkSegment: однаковий IRI/локальне ім'я
+P011,test,lab8class:PassengerCounter,lab12:class:PassengerCounter,Лічильник пасажирів,Лічильник пасажирів,1,class_same_iri,той самий клас PassengerCounter: однаковий IRI/локальне ім'я
+P012,dev,lab8class:Recommendation,lab12:class:Recommendation,Рекомендація,Рекомендація,1,class_same_iri,той самий клас Recommendation: однаковий IRI/локальне ім'я
+P013,test,lab8class:SIRIFeed,lab12:class:SIRIFeed,Потік SIRI,Потік SIRI,1,class_same_iri,той самий клас SIRIFeed: однаковий IRI/локальне ім'я
+P014,dev,lab8class:ServiceCalendar,lab12:class:ServiceCalendar,Календар обслуговування,Календар обслуговування,1,class_same_iri,той самий клас ServiceCalendar: однаковий IRI/локальне ім'я
+P015,test,lab8class:TicketValidator,lab12:class:TicketValidator,Валідатор квитків,Валідатор квитків,1,class_same_iri,той самий клас TicketValidator: однаковий IRI/локальне ім'я
+P016,dev,lab8class:TransportAgency,lab12:class:TransportAgency,Перевізник,Перевізник,1,class_same_iri,той самий клас TransportAgency: однаковий IRI/локальне ім'я
+P017,test,lab8class:TransportRoute,lab12:class:TransportRoute,Транспортний маршрут,Транспортний маршрут,1,class_same_iri,той самий клас TransportRoute: однаковий IRI/локальне ім'я
+P018,dev,lab8class:TravelTime,lab12:class:TravelTime,Час у дорозі,Час у дорозі,1,class_same_iri,той самий клас TravelTime: однаковий IRI/локальне ім'я
+P019,test,lab8class:TrolleybusRoute,lab12:class:TrolleybusRoute,Тролейбусний маршрут,Тролейбусний маршрут,1,class_same_iri,той самий клас TrolleybusRoute: однаковий IRI/локальне ім'я
+P020,test,lab8:Stop_Vokzal,lab12:stop:S01:v1,Вокзал,Вокзал,1,stop_cross_source,Вокзал: RDF ЛР8 ↔ DWH ЛР12
+P021,dev,lab8:Stop_Vokzal,lab13:stop-vokzal,Вокзал,Vokzal,1,stop_cross_source,Вокзал: RDF ↔ витяг ЛР13 (транслітерація)
+P022,dev,lab12:stop:S01:v1,lab13:stop-vokzal,Вокзал,Vokzal,1,stop_cross_source,Вокзал: DWH ↔ витяг
+P023,dev,lab8:Stop_Rynok,lab12:stop:S02:v1,Площа Ринок,Площа Ринок,1,stop_cross_source,Площа Ринок: RDF ↔ DWH
+P024,test,lab8:Stop_Universytet,lab12:stop:S03:v1,Університет,Університет,1,stop_cross_source,Університет: RDF ↔ DWH v1
+P025,dev,lab8:Stop_Universytet,lab12:stop:S03:v2,Університет,Університет,1,stop_cross_source,Університет: RDF ↔ DWH v2
+P026,test,lab12:stop:S03:v1,lab12:stop:S03:v2,Університет,Університет,1,scd_version,SCD-версії тієї самої зупинки S03
+P027,test,lab8:Stop_Politekhnika,lab12:stop:S04:v1,Політехніка,Політехніка,1,stop_cross_source,Політехніка: RDF ↔ DWH
+P028,test,lab12:stop:S07:v1,lab13:stop-sykhiv,Сихів,Sykhiv,1,stop_cross_source,Сихів: DWH ↔ витяг
+P029,dev,lab12:stop:S07:v2,lab13:stop-sykhiv,Сихів,Sykhiv,1,stop_cross_source,Сихів: DWH v2 ↔ витяг
+P030,dev,lab12:stop:S07:v1,lab12:stop:S07:v2,Сихів,Сихів,1,scd_version,SCD-версії S07
+P031,dev,lab12:stop:S13:v1,lab13:stop-holosko,Голоско,Holosko,1,stop_cross_source,Голоско
+P032,test,lab12:stop:S14:v1,lab13:stop-klepariv,Клепарів,Klepariv,1,stop_cross_source,Клепарів
+P033,dev,lab12:stop:S15:v1,lab12:stop:S15:v2,Підзамче,Підзамче,1,scd_version,SCD-версії S15
+P034,test,lab12:stop:S15:v1,lab13:stop-pidzamche,Підзамче,Pidzamche,1,stop_cross_source,Підзамче v1
+P035,dev,lab12:stop:S15:v2,lab13:stop-pidzamche,Підзамче,Pidzamche,1,stop_cross_source,Підзамче v2
+P036,test,lab12:stop:S16:v1,lab13:stop-lychakiv,Личаків,Lychakiv,1,stop_cross_source,Личаків
+P037,dev,lab12:stop:S24:v1,lab13:stop-bohdanivka,Богданівка,Bohdanivka,1,stop_cross_source,Богданівка
+P038,test,lab12:stop:S11:v1,lab12:stop:S11:v2,Любінська,Любінська,1,scd_version,SCD-версії S11
+P039,dev,lab8:Route_9,lab12:route:R9,9,Автобус №9,1,route_same_mode,автобус №9: RDF ↔ DWH
+P040,test,lab8:Route_25,lab12:route:R25,25,Автобус №25,1,route_same_mode,автобус №25: RDF ↔ DWH
+P041,dev,lab12:route:Tr24,lab13:route-24,Тролейбус №24,24,1,route_same_mode,тролейбус №24
+P042,test,lab12:route:Tr24,lab13:route-trolley-24,Тролейбус №24,Trolley 24,1,route_same_mode,тролейбус №24 (mode-specific)
+P043,test,lab13:route-24,lab13:route-trolley-24,24,Trolley 24,1,route_intra_source,той самий тролейбусний маршрут 24
+P044,dev,lab13:route-2,lab13:route-trolley-2,2,Trolley 2,1,route_intra_source,той самий тролейбусний маршрут 2
+P045,test,lab12:route:T8,lab13:route-tram-8,Трамвай №8,Tram 8,1,route_same_mode,трамвай №8
+P046,dev,lab13:route-9,lab13:route-trolley-9,9,Trolley 9,1,route_intra_source,той самий тролейбусний маршрут 9
+P047,test,lab8:Agency_LvivAvtobus,lab12:agency:ЛьвівАвтобус,ЛьвівАвтобус,ЛьвівАвтобус,1,agency_alias,ЛьвівАвтобус: RDF ↔ DWH
+P048,dev,lab8:Agency_LvivElektrotrans,lab12:agency:ЛьвівЕлектротранс,ЛьвівЕлектротранс,ЛьвівЕлектротранс,1,agency_alias,ЛьвівЕлектротранс: RDF ↔ DWH
+P049,test,lab8:Agency_LvivElektrotrans,lab13:agency-lvivelektrotrans,ЛьвівЕлектротранс,Lvivelektrotrans,1,agency_alias,ЛьвівЕлектротранс: RDF ↔ витяг
+P050,dev,lab12:agency:ЛьвівЕлектротранс,lab13:agency-lvivelektrotrans,ЛьвівЕлектротранс,Lvivelektrotrans,1,agency_alias,ЛьвівЕлектротранс: DWH ↔ витяг
+P051,test,lab13:agency-lvivelektrotrans,lab13:agency-elektrontrans,Lvivelektrotrans,Elektrontrans,1,agency_alias,скорочений/повний варіант назви
+P052,dev,lab8:Bus_2501,lab12:vehicle:B2501,B2501,B2501,1,vehicle_same_id,B2501: RDF ↔ DWH (конфлікт capacity — окремо)
+P053,dev,lab13:street-mitskevycha,lab13:street-adama-mitskevycha,Mitskevycha,Adama mitskevycha,1,street_alias,вул. Міцкевича / Адама Міцкевича
+P054,dev,lab13:street-horodotska,lab13:street-horodotskiy,Horodotska,Horodotskiy,1,street_alias,Городоцька / Городоцький
+P055,test,lab13:street-lychakivska,lab13:street-lychakivskiy,Lychakivska,Lychakivskiy,1,street_alias,Личаківська / Личаківський
+P056,test,lab13:street-franka,lab13:street-ivana-franka,Franka,Ivana franka,1,street_alias,Франка / Івана Франка
+P057,dev,lab13:route-9,lab12:route:R9,9,Автобус №9,0,route_mode_conflict,"№9, але витяг — тролейбус, DWH — автобус"
+P058,dev,lab13:route-trolley-9,lab12:route:R9,Trolley 9,Автобус №9,0,route_mode_conflict,тролейбус №9 ≠ автобус №9
+P059,test,lab13:route-trolley-25,lab12:route:R25,Trolley 25,Автобус №25,0,route_mode_conflict,тролейбус №25 ≠ автобус №25
+P060,test,lab13:route-2,lab12:route:T2,2,Трамвай №2,0,route_mode_conflict,тролейбус №2 ≠ трамвай №2
+P061,dev,lab13:route-tram-4,lab13:route-trolley-4,Tram 4,Trolley 4,0,route_mode_conflict,трамвай №4 ≠ тролейбус №4
+P062,dev,lab13:route-24,lab13:route-2,24,2,0,route_number_conflict,№24 ≠ №2
+P063,test,lab13:route-9,lab13:route-12,9,12,0,route_number_conflict,№9 ≠ №12
+P064,dev,lab12:route:Tr24,lab12:route:Tr30,Тролейбус №24,Тролейбус №30,0,route_number_conflict,№24 ≠ №30
+P065,dev,lab8:Route_9,lab13:route-12,9,12,0,route_number_conflict,автобус №9 ≠ №12
+P066,test,lab8:Route_31,lab13:route-31,31,31,0,route_ambiguous_mode,у витягу режим №31 неоднозначний; консервативно не зливаємо
+P067,test,lab13:route-6,lab12:route:T6,6,Трамвай №6,0,route_ambiguous_mode,у витягу №6 змішано трамвай/тролейбус; не зливаємо
+P068,dev,lab8:Route_25,lab13:route-trolley-25,25,Trolley 25,0,route_mode_conflict,автобус №25 ≠ тролейбус №25
+P069,test,lab8:Stop_Vokzal,lab13:stop-aeroport,Вокзал,Aeroport,0,stop_different,Вокзал ≠ Аеропорт
+P070,dev,lab8:Stop_Vokzal,lab13:stop-stantsiia,Вокзал,Stantsiia,0,stop_different,Вокзал ≠ родова «станція»
+P071,test,lab12:stop:S01:v1,lab12:stop:S02:v1,Вокзал,Площа Ринок,0,stop_different,S01 Вокзал ≠ S02 Площа Ринок
+P072,dev,lab12:stop:S03:v1,lab12:stop:S04:v1,Університет,Політехніка,0,stop_different,S03 ≠ S04
+P073,test,lab12:stop:S13:v1,lab12:stop:S14:v1,Голоско,Клепарів,0,stop_different,Голоско ≠ Клепарів
+P074,dev,lab13:stop-lychakiv,lab13:stop-sykhiv,Lychakiv,Sykhiv,0,stop_different,Личаків ≠ Сихів
+P075,test,lab13:stop-holosko,lab13:stop-klepariv,Holosko,Klepariv,0,stop_different,Голоско ≠ Клепарів
+P076,dev,lab12:stop:S16:v1,lab12:stop:S24:v1,Личаків,Богданівка,0,stop_different,Личаків ≠ Богданівка
+P077,test,lab12:stop:S05:v1,lab13:stop-aeroport,Зелена,Aeroport,0,stop_different,Зелена ≠ Аеропорт
+P078,dev,lab12:stop:S06:v1,lab13:stop-aeroport,Площа Франка,Aeroport,0,stop_different,Площа Франка ≠ Аеропорт
+P079,test,lab13:stop-soborna,lab13:stop-stantsiia,Soborna,Stantsiia,0,stop_different,Соборна ≠ родова «станція»
+P080,test,lab8class:Stop,lab8class:AccessibleStop,Зупинка,Доступна зупинка,0,class_subclass,AccessibleStop ⊂ Stop
+P081,test,lab8class:Bus,lab8class:BusRoute,Автобус,Автобусний маршрут,0,class_related,автобус ≠ автобусний маршрут
+P082,dev,lab8class:Tram,lab8class:TramRoute,Трамвай,Трамвайний маршрут,0,class_related,трамвай ≠ трамвайний маршрут
+P083,test,lab8class:Trip,lab8class:DelayedTrip,Рейс,Затриманий рейс,0,class_subclass,DelayedTrip ⊂ Trip
+P084,test,lab8class:Vehicle,lab8class:VehicleFailure,Транспортний засіб,Поломка транспортного засобу,0,class_related,ТЗ ≠ поломка ТЗ
+P085,dev,lab8class:Recommendation,lab8class:DispatchDecision,Рекомендація,Диспетчерське рішення,0,class_related,рекомендація ≠ рішення
+P086,test,lab8class:TransportRoute,lab8class:TrolleybusRoute,Транспортний маршрут,Тролейбусний маршрут,0,class_subclass,TrolleybusRoute ⊂ TransportRoute
+P087,test,lab8class:Passenger,lab8class:PassengerFlow,Пасажир,Пасажиропотік,0,class_related,пасажир ≠ пасажиропотік
+P088,dev,lab8class:TransportState,lab8class:DelayedState,Стан рейсу,Стан затримки,0,class_subclass,DelayedState ⊂ TransportState
+P089,dev,lab8class:DataAsset,lab8class:GTFSDataset,Джерело даних,Набір GTFS,0,class_subclass,GTFSDataset ⊂ DataAsset
+P090,dev,lab8class:Vehicle,lab8class:Trolleybus,Транспортний засіб,Тролейбус,0,class_subclass,Trolleybus ⊂ Vehicle
+P091,test,lab12:vehicle:B2501,lab12:vehicle:B2504,B2501,B2504,0,vehicle_number_conflict,B2501 ≠ B2504
+P092,dev,lab12:vehicle:T2502,lab12:vehicle:T2506,T2502,T2506,0,vehicle_number_conflict,T2502 ≠ T2506
+P093,test,lab8:Bus_2501,lab12:vehicle:B2504,B2501,B2504,0,vehicle_number_conflict,B2501 ≠ B2504
+P094,dev,lab8:Bus_2502,lab12:vehicle:B2501,B2502,B2501,0,vehicle_number_conflict,B2502 ≠ B2501
+P095,dev,lab8:Agency_LvivAvtobus,lab13:agency-lvivelektrotrans,ЛьвівАвтобус,Lvivelektrotrans,0,agency_different,різні перевізники
+P096,test,lab13:agency-pereviznyk,lab13:agency-ut-lmr,Pereviznyk,Ut lmr,0,agency_different,родовий перевізник ≠ управління ЛМР
+P097,test,lab13:street-mitskevycha,lab13:street-horodotska,Mitskevycha,Horodotska,0,street_different,різні вулиці
+P098,dev,lab13:street-franka,lab13:street-halytska,Franka,Halytska,0,street_different,різні вулиці
+P099,dev,lab13:dataset-gtfs,lab13:dataset-transmodel,Gtfs,Transmodel,0,dataset_different,GTFS ≠ Transmodel
+P100,test,lab8:Network_Lviv,lab13:network-transport,,Transport,0,generic_vs_specific,конкретна мережа ≠ родовий вузол

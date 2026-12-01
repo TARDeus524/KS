@@ -1,0 +1,447 @@
+{
+  "version": "lab14-after-1.0.0",
+  "date": "2026-11-30",
+  "store": "quality/enriched/store_after.ttl",
+  "n_records": 252,
+  "raw_values": {
+    "label_coverage": 1.0,
+    "required_fields": 1.0,
+    "provenance_entities": 1.0,
+    "fresh": 1.0,
+    "accessible": 1.0,
+    "inverse_closure": 1.0,
+    "inverse_missing": 0,
+    "functional_violations": 0,
+    "statement_duplicate_rate": 0.0,
+    "statement_provenance": 1.0,
+    "entity_duplicate_rate": 0.0119,
+    "shacl_conformance": 1.0,
+    "shacl_violations": 0,
+    "json_schema_valid": 1.0,
+    "json_schema_invalid": 0,
+    "accuracy": 1.0,
+    "api_smoke": 1.0
+  },
+  "dimensions": {
+    "актуальність": [
+      {
+        "id": "timeliness.fresh_share",
+        "dimension": "актуальність",
+        "name": "Частка свіжих записів (2026 / чинні версії)",
+        "value": 1.0,
+        "threshold": 0.9,
+        "comparator": ">=",
+        "status": "pass",
+        "formula": "fresh / all",
+        "source": "data/inventory.json",
+        "details": ""
+      }
+    ],
+    "валідність": [
+      {
+        "id": "validity.shacl_conformance",
+        "dimension": "валідність",
+        "name": "Відповідність SHACL-формам",
+        "value": 1.0,
+        "threshold": 1.0,
+        "comparator": ">=",
+        "status": "pass",
+        "formula": "conforms",
+        "source": "quality/shapes.ttl",
+        "details": "violations=0"
+      },
+      {
+        "id": "validity.json_schema",
+        "dimension": "валідність",
+        "name": "Валідність записів за JSON Schema",
+        "value": 1.0,
+        "threshold": 1.0,
+        "comparator": ">=",
+        "status": "pass",
+        "formula": "valid / all",
+        "source": "quality/tests/inventory.schema.json",
+        "details": "invalid=0"
+      }
+    ],
+    "доступність": [
+      {
+        "id": "accessibility.public_labeled",
+        "dimension": "доступність",
+        "name": "Публічні підписані сутності з provenance",
+        "value": 1.0,
+        "threshold": 0.95,
+        "comparator": ">=",
+        "status": "pass",
+        "formula": "public+label+prov / all",
+        "source": "data/inventory.json",
+        "details": ""
+      },
+      {
+        "id": "availability.api_smoke",
+        "dimension": "доступність",
+        "name": "Успішність smoke-тестів RAG API",
+        "value": 1.0,
+        "threshold": 1.0,
+        "comparator": ">=",
+        "status": "pass",
+        "formula": "passed / total",
+        "source": "Lab11/results/api_smoke.json",
+        "details": ""
+      }
+    ],
+    "повнота": [
+      {
+        "id": "completeness.label_coverage",
+        "dimension": "повнота",
+        "name": "Частка сутностей із назвою/підписом",
+        "value": 1.0,
+        "threshold": 0.95,
+        "comparator": ">=",
+        "status": "pass",
+        "formula": "labeled / all",
+        "source": "data/inventory.json",
+        "details": ""
+      },
+      {
+        "id": "completeness.required_fields",
+        "dimension": "повнота",
+        "name": "Заповненість обов'язкових полів за типом",
+        "value": 1.0,
+        "threshold": 0.95,
+        "comparator": ">=",
+        "status": "pass",
+        "formula": "valid required / all",
+        "source": "data/inventory.json",
+        "details": ""
+      }
+    ],
+    "походження": [
+      {
+        "id": "provenance.statement_provenance",
+        "dimension": "походження",
+        "name": "Частка тверджень із provenance та evidence",
+        "value": 1.0,
+        "threshold": 1.0,
+        "comparator": ">=",
+        "status": "pass",
+        "formula": "with prov / statements",
+        "source": "Lab13/data/graph_load.ttl",
+        "details": ""
+      },
+      {
+        "id": "provenance.entity_provenance",
+        "dimension": "походження",
+        "name": "Частка сутностей із provenance",
+        "value": 1.0,
+        "threshold": 0.95,
+        "comparator": ">=",
+        "status": "pass",
+        "formula": "with source / all",
+        "source": "data/inventory.json",
+        "details": ""
+      }
+    ],
+    "точність": [
+      {
+        "id": "accuracy.expert_sample",
+        "dimension": "точність",
+        "name": "Точність на експертній вибірці 30 фактів",
+        "value": 1.0,
+        "threshold": 0.9,
+        "comparator": ">=",
+        "status": "pass",
+        "formula": "correct / 30",
+        "source": "quality/accuracy_sample.csv",
+        "details": ""
+      }
+    ],
+    "узгодженість": [
+      {
+        "id": "consistency.inverse_closure",
+        "dimension": "узгодженість",
+        "name": "Явна взаємність обернених властивостей",
+        "value": 1.0,
+        "threshold": 0.98,
+        "comparator": ">=",
+        "status": "pass",
+        "formula": "(inverse_edges - missing) / inverse_edges",
+        "source": "Lab8/data/kb.ttl",
+        "details": "missing=0, total=126"
+      },
+      {
+        "id": "consistency.functional_violations",
+        "dimension": "узгодженість",
+        "name": "Порушення функціональних властивостей",
+        "value": 0.0,
+        "threshold": 0,
+        "comparator": "<=",
+        "status": "pass",
+        "formula": "count",
+        "source": "Lab8/data/kb.ttl",
+        "details": ""
+      }
+    ],
+    "унікальність": [
+      {
+        "id": "uniqueness.statement_duplicate_rate",
+        "dimension": "унікальність",
+        "name": "Частка дубльованих тверджень ЛР13",
+        "value": 0.0,
+        "threshold": 0.05,
+        "comparator": "<=",
+        "status": "pass",
+        "formula": "(statements - distinct) / statements",
+        "source": "Lab13/data/graph_load.ttl",
+        "details": ""
+      },
+      {
+        "id": "uniqueness.entity_duplicate_rate",
+        "dimension": "унікальність",
+        "name": "Частка зайвих записів у кластерах дублікатів",
+        "value": 0.0119,
+        "threshold": 0.1,
+        "comparator": "<=",
+        "status": "pass",
+        "formula": "(entities_in_clusters - clusters) / all",
+        "source": "quality/merge_demo.json",
+        "details": ""
+      }
+    ]
+  },
+  "metrics": [
+    {
+      "id": "completeness.label_coverage",
+      "dimension": "повнота",
+      "name": "Частка сутностей із назвою/підписом",
+      "value": 1.0,
+      "threshold": 0.95,
+      "comparator": ">=",
+      "status": "pass",
+      "formula": "labeled / all",
+      "source": "data/inventory.json",
+      "details": ""
+    },
+    {
+      "id": "completeness.required_fields",
+      "dimension": "повнота",
+      "name": "Заповненість обов'язкових полів за типом",
+      "value": 1.0,
+      "threshold": 0.95,
+      "comparator": ">=",
+      "status": "pass",
+      "formula": "valid required / all",
+      "source": "data/inventory.json",
+      "details": ""
+    },
+    {
+      "id": "consistency.inverse_closure",
+      "dimension": "узгодженість",
+      "name": "Явна взаємність обернених властивостей",
+      "value": 1.0,
+      "threshold": 0.98,
+      "comparator": ">=",
+      "status": "pass",
+      "formula": "(inverse_edges - missing) / inverse_edges",
+      "source": "Lab8/data/kb.ttl",
+      "details": "missing=0, total=126"
+    },
+    {
+      "id": "consistency.functional_violations",
+      "dimension": "узгодженість",
+      "name": "Порушення функціональних властивостей",
+      "value": 0.0,
+      "threshold": 0,
+      "comparator": "<=",
+      "status": "pass",
+      "formula": "count",
+      "source": "Lab8/data/kb.ttl",
+      "details": ""
+    },
+    {
+      "id": "accuracy.expert_sample",
+      "dimension": "точність",
+      "name": "Точність на експертній вибірці 30 фактів",
+      "value": 1.0,
+      "threshold": 0.9,
+      "comparator": ">=",
+      "status": "pass",
+      "formula": "correct / 30",
+      "source": "quality/accuracy_sample.csv",
+      "details": ""
+    },
+    {
+      "id": "timeliness.fresh_share",
+      "dimension": "актуальність",
+      "name": "Частка свіжих записів (2026 / чинні версії)",
+      "value": 1.0,
+      "threshold": 0.9,
+      "comparator": ">=",
+      "status": "pass",
+      "formula": "fresh / all",
+      "source": "data/inventory.json",
+      "details": ""
+    },
+    {
+      "id": "uniqueness.statement_duplicate_rate",
+      "dimension": "унікальність",
+      "name": "Частка дубльованих тверджень ЛР13",
+      "value": 0.0,
+      "threshold": 0.05,
+      "comparator": "<=",
+      "status": "pass",
+      "formula": "(statements - distinct) / statements",
+      "source": "Lab13/data/graph_load.ttl",
+      "details": ""
+    },
+    {
+      "id": "uniqueness.entity_duplicate_rate",
+      "dimension": "унікальність",
+      "name": "Частка зайвих записів у кластерах дублікатів",
+      "value": 0.0119,
+      "threshold": 0.1,
+      "comparator": "<=",
+      "status": "pass",
+      "formula": "(entities_in_clusters - clusters) / all",
+      "source": "quality/merge_demo.json",
+      "details": ""
+    },
+    {
+      "id": "provenance.statement_provenance",
+      "dimension": "походження",
+      "name": "Частка тверджень із provenance та evidence",
+      "value": 1.0,
+      "threshold": 1.0,
+      "comparator": ">=",
+      "status": "pass",
+      "formula": "with prov / statements",
+      "source": "Lab13/data/graph_load.ttl",
+      "details": ""
+    },
+    {
+      "id": "provenance.entity_provenance",
+      "dimension": "походження",
+      "name": "Частка сутностей із provenance",
+      "value": 1.0,
+      "threshold": 0.95,
+      "comparator": ">=",
+      "status": "pass",
+      "formula": "with source / all",
+      "source": "data/inventory.json",
+      "details": ""
+    },
+    {
+      "id": "validity.shacl_conformance",
+      "dimension": "валідність",
+      "name": "Відповідність SHACL-формам",
+      "value": 1.0,
+      "threshold": 1.0,
+      "comparator": ">=",
+      "status": "pass",
+      "formula": "conforms",
+      "source": "quality/shapes.ttl",
+      "details": "violations=0"
+    },
+    {
+      "id": "validity.json_schema",
+      "dimension": "валідність",
+      "name": "Валідність записів за JSON Schema",
+      "value": 1.0,
+      "threshold": 1.0,
+      "comparator": ">=",
+      "status": "pass",
+      "formula": "valid / all",
+      "source": "quality/tests/inventory.schema.json",
+      "details": "invalid=0"
+    },
+    {
+      "id": "accessibility.public_labeled",
+      "dimension": "доступність",
+      "name": "Публічні підписані сутності з provenance",
+      "value": 1.0,
+      "threshold": 0.95,
+      "comparator": ">=",
+      "status": "pass",
+      "formula": "public+label+prov / all",
+      "source": "data/inventory.json",
+      "details": ""
+    },
+    {
+      "id": "availability.api_smoke",
+      "dimension": "доступність",
+      "name": "Успішність smoke-тестів RAG API",
+      "value": 1.0,
+      "threshold": 1.0,
+      "comparator": ">=",
+      "status": "pass",
+      "formula": "passed / total",
+      "source": "Lab11/results/api_smoke.json",
+      "details": ""
+    }
+  ],
+  "passed": 14,
+  "failed": 0,
+  "accuracy_sample": {
+    "n": 30,
+    "correct": 30,
+    "accuracy": 1.0,
+    "by_source": {
+      "lab13": {
+        "n": 22,
+        "correct": 22
+      },
+      "lab8": {
+        "n": 8,
+        "correct": 8
+      }
+    },
+    "method": "Перевірка evidence у документі-джерелі + консенсус ЛР8/ЛР12; родові вузли та розбіжності зараховано як помилки.",
+    "csv": "quality/accuracy_sample_after.csv"
+  },
+  "priorities": [
+    {
+      "rank": 1,
+      "improvement": "Дедуплікація тверджень і сутностей ЛР13 та між джерелами",
+      "dimension": [
+        "унікальність",
+        "точність"
+      ],
+      "baseline": {
+        "statement_duplicate_rate": 0.0,
+        "entity_duplicate_rate": 0.0119
+      },
+      "expected_rag_impact": "менше повторів у контексті → вища context recall і менше дублювання цитат; менший шум для генератора",
+      "target": "statement_duplicate_rate ≤ 0.05; entity_duplicate_rate ≤ 0.10"
+    },
+    {
+      "rank": 2,
+      "improvement": "Розв'язання суперечностей значень/режимів і збереження альтернатив",
+      "dimension": [
+        "узгодженість",
+        "точність"
+      ],
+      "baseline": {
+        "functional_violations": 0,
+        "accuracy": 1.0
+      },
+      "expected_rag_impact": "усуває суперечливі факти в контексті; підвищує faithfulness і correct abstention на конфліктних кейсах",
+      "target": "≥5 конфліктів розв'язано; accuracy ≥ 0.90"
+    },
+    {
+      "rank": 3,
+      "improvement": "Повнота підписів, provenance та актуальності для всіх сутностей",
+      "dimension": [
+        "повнота",
+        "походження",
+        "актуальність",
+        "доступність"
+      ],
+      "baseline": {
+        "label_coverage": 1.0,
+        "entity_provenance": 1.0,
+        "fresh_share": 1.0
+      },
+      "expected_rag_impact": "кожен факт має джерело й підпис → краща цитованість та пояснюваність відповідей RAG",
+      "target": "label ≥ 0.95; provenance ≥ 0.95; fresh ≥ 0.90"
+    }
+  ]
+}

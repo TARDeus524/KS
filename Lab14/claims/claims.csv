@@ -1,0 +1,21 @@
+id,statement,type,source,verification_level,status,comment
+C01,Сховище має ≥8 вимірів якості з порогами,факт,quality/metrics.json,V4,verified,"14 метрик, 8 вимірів; baseline 4/14 pass"
+C02,Дубльовані твердження ЛР13 становлять 48.63%,факт,Lab13/data/graph_load.ttl,V4,verified,160 зайвих із 329; після очищення 0
+C03,"Дедуплікація на test: precision=1.0, recall=1.0, F1=1.0",факт,quality/dedup_results.json,V4,verified,"100 пар, dev50/test50; поріг 0.52 на dev"
+C04,Blocking покриває 100% позитивних gold-пар,факт,quality/dedup_results.json,V2,verified,blocking_recall=1.0 на 56 позитивах
+C05,"ЛьвівЕлектротранс, Львівелектротранс, agency-elektrontrans — та сама організація",правило,"llm_log/decisions.csv (J01,J08)",V3,verified,LLM-суддя + канонікалізація; human_final=true
+C06,delay-zatrymka і delay-zatrymka-15-khv — дублікати,правило,llm_log/raw_judge.jsonl (J03),V3,verified,LLM conf=0.95; human_final=true
+C07,GTFS_Lviv (ЛР8) і dataset-gtfs (ЛР13) — той самий набір,гіпотеза,llm_log/raw_judge.jsonl (J02),V3,rejected,LLM=ні; різні id/рівень; у gold не включено
+C08,"route-9 (ЛР13, тролейбус) = R9 (ЛР12, автобус)",гіпотеза,quality/conflicts.json C1,V3,rejected,різний режим; reasoner disjoint BusRoute/TrolleybusRoute
+C09,route-6 (ЛР13) = T6 (ЛР12),гіпотеза,quality/pairs_gold.csv P067,V2,rejected,у витягу змішано трамвай/тролейбус; консервативно не злито
+C10,capacity B2501 = 77 (ЛР12),гіпотеза,quality/conflicts.json C2,V3,rejected,прийнято 90 (GTFS ЛР8); 77 — alternative
+C11,stopId S004 (ЛР8) = S03 (ЛР12) для Університету,гіпотеза,quality/conflicts.json C9,V3,rejected,source-scoped ID; зіставлення за назвою+координатами
+C12,Stop_Vokzal longitude = 23.9944,факт,quality/conflicts.json C3,V3,verified,прийнято DWH SCD; 24.0045 — alternative
+C13,Після очищення всі 14 метрик проходять пороги,факт,quality/after_metrics.json,V4,verified,"14/14 pass, accuracy 1.0"
+C14,SHACL+SPARQL+JSON Schema+pytest виявляють 3 навмисні дефекти,правило,quality/ci/defect_demo.json,V2,verified,"D1 duplicate, D2 unlabeled, D3 invalid stopId"
+C15,Quality gate блокує baseline і пропускає after,факт,quality/ci/trend.csv,V4,verified,"baseline 13/17, after 17/17"
+C16,Покращення якості підвищило faithfulness RAG 0.8→0.857,факт,results/judge_review_after.json,V3,verified,суддя: 12/14 vs 12/15; citation validity 0.867→0.933
+C17,Покращення якості підвищило context recall,гіпотеза,results/rag_compare_llm.json,V4,rejected,recall 0.7333→0.7333; провали пошуку не через дублікати
+C18,Покращення якості не погіршило decision accuracy,гіпотеза,results/rag_compare_llm.json,V4,rejected,0.9333→0.9; додаткова хибна відмова AS15
+C19,RAGAS використано для faithfulness,гіпотеза,Lab11/README.md,V1,rejected,RAGAS не запускався; proxy + рубрика LLM-судді
+C20,Усі факти after-сховища верифіковані,гіпотеза,quality/enriched/after_stats.json,V2,rejected,"47 унікальних, лише 42 verified; 5 unverified позначено"

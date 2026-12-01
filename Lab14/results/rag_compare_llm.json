@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-30",
+  "mode": "llm",
+  "elapsed_s": 919.8,
+  "baseline": null,
+  "after": {
+    "n_cases": 30,
+    "context_recall": 0.7333,
+    "citation_accuracy": 0.7333,
+    "citation_id_validity": 0.9333,
+    "faithfulness_proxy": 0.1538,
+    "faithfulness_proxy_n": 13,
+    "correct_abstention_rate": 0.9333,
+    "decision_accuracy": 0.9,
+    "latency_ms": {
+      "p50": 30112.42,
+      "p95": 72075.07,
+      "mean": 30400.95
+    },
+    "generators": [
+      "ollama:gemma4:e4b",
+      "policy",
+      "policy_conflict"
+    ]
+  },
+  "cards": {
+    "total": 42,
+    "all": 84,
+    "drop_corpus_chunks": 8
+  },
+  "note": "Baseline і after використовують однаковий генератор; різниця — якість контексту (dedup, verified-картки, прибраний табличний шум)."
+}

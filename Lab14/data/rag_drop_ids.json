@@ -1,0 +1,14 @@
+{
+  "drop_fragment_ids": [
+    "gtfs_fare_rules_001_004",
+    "lab5-task_002_001",
+    "lab5-task_003_001",
+    "wiki_154dba6ee8_009_001",
+    "wiki_154dba6ee8_010_001",
+    "wiki_25c989de60_004_001",
+    "wiki_aab7768cab_007_001",
+    "wiki_e302e9945f_016_001"
+  ],
+  "n": 8,
+  "reason": "exact duplicate / короткий / HTML-табличний шум"
+}

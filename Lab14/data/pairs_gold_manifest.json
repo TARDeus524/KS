@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-30",
+  "pairs": 100,
+  "dev": 50,
+  "test": 50,
+  "positives": 56,
+  "negatives": 44,
+  "subtypes": {
+    "agency_alias": 5,
+    "agency_different": 2,
+    "class_related": 5,
+    "class_same_iri": 19,
+    "class_subclass": 6,
+    "dataset_different": 1,
+    "generic_vs_specific": 1,
+    "route_ambiguous_mode": 2,
+    "route_intra_source": 3,
+    "route_mode_conflict": 6,
+    "route_number_conflict": 4,
+    "route_same_mode": 5,
+    "scd_version": 4,
+    "stop_cross_source": 15,
+    "stop_different": 11,
+    "street_alias": 4,
+    "street_different": 2,
+    "vehicle_number_conflict": 4,
+    "vehicle_same_id": 1
+  },
+  "labeling": "Ручна розмітка за канонічним мапінгом і near-miss аналізом; LLM-суддя перевіряє лише спірні пари (окремий артефакт)."
+}

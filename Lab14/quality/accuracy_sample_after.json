@@ -1,0 +1,17 @@
+{
+  "n": 30,
+  "correct": 30,
+  "accuracy": 1.0,
+  "by_source": {
+    "lab13": {
+      "n": 22,
+      "correct": 22
+    },
+    "lab8": {
+      "n": 8,
+      "correct": 8
+    }
+  },
+  "method": "Перевірка evidence у документі-джерелі + консенсус ЛР8/ЛР12; родові вузли та розбіжності зараховано як помилки.",
+  "csv": "quality/accuracy_sample_after.csv"
+}

@@ -1,0 +1,338 @@
+id,source,source_id,kind,label,norm_label,date,provenance,evidence_count
+lab12:agency:ЛьвівАвтобус,lab12,agency:ЛьвівАвтобус,agency,ЛьвівАвтобус,львівавтобус,2026-01-01,True,0
+lab12:agency:ЛьвівЕлектротранс,lab12,agency:ЛьвівЕлектротранс,agency,ЛьвівЕлектротранс,львівелектротранс,2026-01-01,True,0
+lab12:class:AccessibleStop,lab12,class:AccessibleStop,class,Доступна зупинка,доступна зупинка,,True,0
+lab12:class:Actor,lab12,class:Actor,class,Учасник процесу,учасник процесу,,True,0
+lab12:class:Analytics,lab12,class:Analytics,class,Аналітика,аналітика,,True,0
+lab12:class:Bus,lab12,class:Bus,class,Автобус,автобус,,True,0
+lab12:class:BusRoute,lab12,class:BusRoute,class,Автобусний маршрут,автобусний маршрут,,True,0
+lab12:class:CongestedSegment,lab12,class:CongestedSegment,class,Завантажена ділянка,завантажена ділянка,,True,0
+lab12:class:Congestion,lab12,class:Congestion,class,Затор,затор,,True,0
+lab12:class:CrowdedState,lab12,class:CrowdedState,class,Стан перевантаження,стан перевантаження,,True,0
+lab12:class:DataAsset,lab12,class:DataAsset,class,Джерело даних,джерело даних,,True,0
+lab12:class:DecisionSupport,lab12,class:DecisionSupport,class,Підтримка рішень,підтримка рішень,,True,0
+lab12:class:Delay,lab12,class:Delay,class,Затримка,затримка,,True,0
+lab12:class:DelayedState,lab12,class:DelayedState,class,Стан затримки,стан затримки,,True,0
+lab12:class:DelayedTrip,lab12,class:DelayedTrip,class,Затриманий рейс,затриманий рейс,,True,0
+lab12:class:DispatchDecision,lab12,class:DispatchDecision,class,Диспетчерське рішення,диспетчерське рішення,,True,0
+lab12:class:Dispatcher,lab12,class:Dispatcher,class,Диспетчер,диспетчер,,True,0
+lab12:class:Driver,lab12,class:Driver,class,Водій,водій,,True,0
+lab12:class:Event,lab12,class:Event,class,Подія,подія,,True,0
+lab12:class:Fare,lab12,class:Fare,class,Тариф,тариф,,True,0
+lab12:class:Forecast,lab12,class:Forecast,class,Прогноз,прогноз,,True,0
+lab12:class:Frequency,lab12,class:Frequency,class,Інтервал руху,інтервал руху,,True,0
+lab12:class:GPSTracker,lab12,class:GPSTracker,class,GPS-трекер,gps-трекер,,True,0
+lab12:class:GTFSDataset,lab12,class:GTFSDataset,class,Набір GTFS,набір gtfs,,True,0
+lab12:class:InterchangeStop,lab12,class:InterchangeStop,class,Пересадочна зупинка,пересадочна зупинка,,True,0
+lab12:class:LoadFactor,lab12,class:LoadFactor,class,Завантаженість,завантаженість,,True,0
+lab12:class:Measurement,lab12,class:Measurement,class,Вимірювання,вимірювання,,True,0
+lab12:class:MobilitySystem,lab12,class:MobilitySystem,class,Інтелектуальна мобільність,інтелектуальна мобільність,,True,0
+lab12:class:NeTExDataset,lab12,class:NeTExDataset,class,Набір NeTEx,набір netex,,True,0
+lab12:class:NetworkSegment,lab12,class:NetworkSegment,class,Ділянка мережі,ділянка мережі,,True,0
+lab12:class:NoEvent,lab12,class:NoEvent,class,Без події,без події,,True,0
+lab12:class:OnTimeState,lab12,class:OnTimeState,class,Стан за розкладом,стан за розкладом,,True,0
+lab12:class:Passenger,lab12,class:Passenger,class,Пасажир,пасажир,,True,0
+lab12:class:PassengerCounter,lab12,class:PassengerCounter,class,Лічильник пасажирів,лічильник пасажирів,,True,0
+lab12:class:PassengerFlow,lab12,class:PassengerFlow,class,Пасажиропотік,пасажиропотік,,True,0
+lab12:class:PassengerSurge,lab12,class:PassengerSurge,class,Сплеск пасажиропотоку,сплеск пасажиропотоку,,True,0
+lab12:class:Recommendation,lab12,class:Recommendation,class,Рекомендація,рекомендація,,True,0
+lab12:class:Roadwork,lab12,class:Roadwork,class,Ремонт дороги,ремонт дороги,,True,0
+lab12:class:RouteShape,lab12,class:RouteShape,class,Форма маршруту,форма маршруту,,True,0
+lab12:class:SIRIFeed,lab12,class:SIRIFeed,class,Потік SIRI,потік siri,,True,0
+lab12:class:Schedule,lab12,class:Schedule,class,Розклад,розклад,,True,0
+lab12:class:Sensor,lab12,class:Sensor,class,Сенсор,сенсор,,True,0
+lab12:class:ServiceCalendar,lab12,class:ServiceCalendar,class,Календар обслуговування,календар обслуговування,,True,0
+lab12:class:Stop,lab12,class:Stop,class,Зупинка,зупинка,,True,0
+lab12:class:StopTime,lab12,class:StopTime,class,Зупиночний час,зупиночний час,,True,0
+lab12:class:TicketValidator,lab12,class:TicketValidator,class,Валідатор квитків,валідатор квитків,,True,0
+lab12:class:Tram,lab12,class:Tram,class,Трамвай,трамвай,,True,0
+lab12:class:TramRoute,lab12,class:TramRoute,class,Трамвайний маршрут,трамвайний маршрут,,True,0
+lab12:class:TransportAgency,lab12,class:TransportAgency,class,Перевізник,перевізник,,True,0
+lab12:class:TransportNetwork,lab12,class:TransportNetwork,class,Транспортна мережа,транспортна мережа,,True,0
+lab12:class:TransportNode,lab12,class:TransportNode,class,Транспортний вузол,транспортний вузол,,True,0
+lab12:class:TransportRoute,lab12,class:TransportRoute,class,Транспортний маршрут,транспортний маршрут,,True,0
+lab12:class:TransportState,lab12,class:TransportState,class,Стан рейсу,стан рейсу,,True,0
+lab12:class:TransportSystem,lab12,class:TransportSystem,class,Транспортна система,транспортна система,,True,0
+lab12:class:TravelTime,lab12,class:TravelTime,class,Час у дорозі,час у дорозі,,True,0
+lab12:class:Trip,lab12,class:Trip,class,Рейс,рейс,,True,0
+lab12:class:Trolleybus,lab12,class:Trolleybus,class,Тролейбус,тролейбус,,True,0
+lab12:class:TrolleybusRoute,lab12,class:TrolleybusRoute,class,Тролейбусний маршрут,тролейбусний маршрут,,True,0
+lab12:class:Vehicle,lab12,class:Vehicle,class,Транспортний засіб,транспортний засіб,,True,0
+lab12:class:VehicleFailure,lab12,class:VehicleFailure,class,Поломка транспортного засобу,поломка транспортного засобу,,True,0
+lab12:class:WeatherEvent,lab12,class:WeatherEvent,class,Погіршення погоди,погіршення погоди,,True,0
+lab12:route:R25,lab12,route:R25,route,Автобус №25,автобус no25,2026-01-01,True,0
+lab12:route:R35,lab12,route:R35,route,Автобус №35,автобус no35,2026-01-01,True,0
+lab12:route:R41,lab12,route:R41,route,Автобус №41,автобус no41,2026-01-01,True,0
+lab12:route:R53,lab12,route:R53,route,Автобус №53,автобус no53,2026-01-01,True,0
+lab12:route:R9,lab12,route:R9,route,Автобус №9,автобус no9,2026-01-01,True,0
+lab12:route:T2,lab12,route:T2,route,Трамвай №2,трамвай no2,2026-01-01,True,0
+lab12:route:T6,lab12,route:T6,route,Трамвай №6,трамвай no6,2026-01-01,True,0
+lab12:route:T8,lab12,route:T8,route,Трамвай №8,трамвай no8,2026-01-01,True,0
+lab12:route:Tr22,lab12,route:Tr22,route,Тролейбус №22,тролейбус no22,2026-01-01,True,0
+lab12:route:Tr24,lab12,route:Tr24,route,Тролейбус №24,тролейбус no24,2026-01-01,True,0
+lab12:route:Tr30,lab12,route:Tr30,route,Тролейбус №30,тролейбус no30,2026-01-01,True,0
+lab12:route:Tr33,lab12,route:Tr33,route,Тролейбус №33,тролейбус no33,2026-01-01,True,0
+lab12:stop:S01:v1,lab12,stop:S01:v1,stop,Вокзал,вокзал,2026-01-01,True,0
+lab12:stop:S02:v1,lab12,stop:S02:v1,stop,Площа Ринок,площа ринок,2026-01-01,True,0
+lab12:stop:S03:v1,lab12,stop:S03:v1,stop,Університет,університет,2026-01-01,True,0
+lab12:stop:S03:v2,lab12,stop:S03:v2,stop,Університет,університет,2026-10-01,True,0
+lab12:stop:S04:v1,lab12,stop:S04:v1,stop,Політехніка,політехніка,2026-01-01,True,0
+lab12:stop:S05:v1,lab12,stop:S05:v1,stop,Зелена,зелена,2026-01-01,True,0
+lab12:stop:S06:v1,lab12,stop:S06:v1,stop,Площа Франка,площа франка,2026-01-01,True,0
+lab12:stop:S07:v1,lab12,stop:S07:v1,stop,Сихів,сихів,2026-01-01,True,0
+lab12:stop:S07:v2,lab12,stop:S07:v2,stop,Сихів,сихів,2026-10-01,True,0
+lab12:stop:S08:v1,lab12,stop:S08:v1,stop,Шувар,шувар,2026-01-01,True,0
+lab12:stop:S09:v1,lab12,stop:S09:v1,stop,Санта-Барбара,санта-барбара,2026-01-01,True,0
+lab12:stop:S10:v1,lab12,stop:S10:v1,stop,Городоцька,городоцька,2026-01-01,True,0
+lab12:stop:S11:v1,lab12,stop:S11:v1,stop,Любінська,любінська,2026-01-01,True,0
+lab12:stop:S11:v2,lab12,stop:S11:v2,stop,Любінська,любінська,2026-10-01,True,0
+lab12:stop:S12:v1,lab12,stop:S12:v1,stop,Рясне,рясне,2026-01-01,True,0
+lab12:stop:S13:v1,lab12,stop:S13:v1,stop,Голоско,голоско,2026-01-01,True,0
+lab12:stop:S14:v1,lab12,stop:S14:v1,stop,Клепарів,клепарів,2026-01-01,True,0
+lab12:stop:S15:v1,lab12,stop:S15:v1,stop,Підзамче,підзамче,2026-01-01,True,0
+lab12:stop:S15:v2,lab12,stop:S15:v2,stop,Підзамче,підзамче,2026-10-01,True,0
+lab12:stop:S16:v1,lab12,stop:S16:v1,stop,Личаків,личаків,2026-01-01,True,0
+lab12:stop:S17:v1,lab12,stop:S17:v1,stop,Винники,винники,2026-01-01,True,0
+lab12:stop:S18:v1,lab12,stop:S18:v1,stop,Знесіння,знесіння,2026-01-01,True,0
+lab12:stop:S19:v1,lab12,stop:S19:v1,stop,Погулянка,погулянка,2026-01-01,True,0
+lab12:stop:S20:v1,lab12,stop:S20:v1,stop,Франківський,франківський,2026-01-01,True,0
+lab12:stop:S21:v1,lab12,stop:S21:v1,stop,Стрийська,стрийська,2026-01-01,True,0
+lab12:stop:S22:v1,lab12,stop:S22:v1,stop,Південний,південний,2026-01-01,True,0
+lab12:stop:S23:v1,lab12,stop:S23:v1,stop,Кульпарків,кульпарків,2026-01-01,True,0
+lab12:stop:S24:v1,lab12,stop:S24:v1,stop,Богданівка,богданівка,2026-01-01,True,0
+lab12:vehicle:B2501,lab12,vehicle:B2501,vehicle,B2501,b2501,,True,0
+lab12:vehicle:B2504,lab12,vehicle:B2504,vehicle,B2504,b2504,,True,0
+lab12:vehicle:B2505,lab12,vehicle:B2505,vehicle,B2505,b2505,,True,0
+lab12:vehicle:B2508,lab12,vehicle:B2508,vehicle,B2508,b2508,,True,0
+lab12:vehicle:B2509,lab12,vehicle:B2509,vehicle,B2509,b2509,,True,0
+lab12:vehicle:B2512,lab12,vehicle:B2512,vehicle,B2512,b2512,,True,0
+lab12:vehicle:B2513,lab12,vehicle:B2513,vehicle,B2513,b2513,,True,0
+lab12:vehicle:B2516,lab12,vehicle:B2516,vehicle,B2516,b2516,,True,0
+lab12:vehicle:B2517,lab12,vehicle:B2517,vehicle,B2517,b2517,,True,0
+lab12:vehicle:B2520,lab12,vehicle:B2520,vehicle,B2520,b2520,,True,0
+lab12:vehicle:B2521,lab12,vehicle:B2521,vehicle,B2521,b2521,,True,0
+lab12:vehicle:B2524,lab12,vehicle:B2524,vehicle,B2524,b2524,,True,0
+lab12:vehicle:B2525,lab12,vehicle:B2525,vehicle,B2525,b2525,,True,0
+lab12:vehicle:B2528,lab12,vehicle:B2528,vehicle,B2528,b2528,,True,0
+lab12:vehicle:B2529,lab12,vehicle:B2529,vehicle,B2529,b2529,,True,0
+lab12:vehicle:B2532,lab12,vehicle:B2532,vehicle,B2532,b2532,,True,0
+lab12:vehicle:B2533,lab12,vehicle:B2533,vehicle,B2533,b2533,,True,0
+lab12:vehicle:B2536,lab12,vehicle:B2536,vehicle,B2536,b2536,,True,0
+lab12:vehicle:T2502,lab12,vehicle:T2502,vehicle,T2502,t2502,,True,0
+lab12:vehicle:T2506,lab12,vehicle:T2506,vehicle,T2506,t2506,,True,0
+lab12:vehicle:T2510,lab12,vehicle:T2510,vehicle,T2510,t2510,,True,0
+lab12:vehicle:T2514,lab12,vehicle:T2514,vehicle,T2514,t2514,,True,0
+lab12:vehicle:T2518,lab12,vehicle:T2518,vehicle,T2518,t2518,,True,0
+lab12:vehicle:T2522,lab12,vehicle:T2522,vehicle,T2522,t2522,,True,0
+lab12:vehicle:T2526,lab12,vehicle:T2526,vehicle,T2526,t2526,,True,0
+lab12:vehicle:T2530,lab12,vehicle:T2530,vehicle,T2530,t2530,,True,0
+lab12:vehicle:T2534,lab12,vehicle:T2534,vehicle,T2534,t2534,,True,0
+lab12:vehicle:TB2503,lab12,vehicle:TB2503,vehicle,TB2503,tb2503,,True,0
+lab12:vehicle:TB2507,lab12,vehicle:TB2507,vehicle,TB2507,tb2507,,True,0
+lab12:vehicle:TB2511,lab12,vehicle:TB2511,vehicle,TB2511,tb2511,,True,0
+lab12:vehicle:TB2515,lab12,vehicle:TB2515,vehicle,TB2515,tb2515,,True,0
+lab12:vehicle:TB2519,lab12,vehicle:TB2519,vehicle,TB2519,tb2519,,True,0
+lab12:vehicle:TB2523,lab12,vehicle:TB2523,vehicle,TB2523,tb2523,,True,0
+lab12:vehicle:TB2527,lab12,vehicle:TB2527,vehicle,TB2527,tb2527,,True,0
+lab12:vehicle:TB2531,lab12,vehicle:TB2531,vehicle,TB2531,tb2531,,True,0
+lab12:vehicle:TB2535,lab12,vehicle:TB2535,vehicle,TB2535,tb2535,,True,0
+lab13:agency-elektrontrans,lab13,agency-elektrontrans,agency,Elektrontrans,elektrontrans,2026-11-23,True,1
+lab13:agency-lvivelektrotrans,lab13,agency-lvivelektrotrans,agency,Lvivelektrotrans,lvivelektrotrans,2026-11-23,True,22
+lab13:agency-pereviznyk,lab13,agency-pereviznyk,agency,Pereviznyk,pereviznyk,2026-11-23,True,7
+lab13:agency-ut-lmr,lab13,agency-ut-lmr,agency,Ut lmr,ut lmr,2026-11-23,True,1
+lab13:dataset-gtfs,lab13,dataset-gtfs,dataset,Gtfs,gtfs,2026-11-23,True,2
+lab13:dataset-transmodel,lab13,dataset-transmodel,dataset,Transmodel,transmodel,2026-11-23,True,3
+lab13:delay-zatrymka,lab13,delay-zatrymka,delay,Zatrymka,zatrymka,2026-11-23,True,3
+lab13:delay-zatrymka-15-khv,lab13,delay-zatrymka-15-khv,delay,Zatrymka 15 khv,zatrymka 15 khv,2026-11-23,True,1
+lab13:event-avariia,lab13,event-avariia,event,Avariia,avariia,2026-11-23,True,2
+lab13:event-dtp,lab13,event-dtp,event,Dtp,dtp,2026-11-23,True,2
+lab13:event-remont,lab13,event-remont,event,Remont,remont,2026-11-23,True,4
+lab13:event-zator,lab13,event-zator,event,Zator,zator,2026-11-23,True,7
+lab13:infrastructure-infrastruktura,lab13,infrastructure-infrastruktura,infrastructure,Infrastruktura,infrastruktura,2026-11-23,True,26
+lab13:network-transport,lab13,network-transport,network,Transport,transport,2026-11-23,True,45
+lab13:passenger-generic,lab13,passenger-generic,passenger,Generic,generic,2026-11-23,True,72
+lab13:route-1,lab13,route-1,route,1,1,2026-11-23,True,16
+lab13:route-10,lab13,route-10,route,10,10,2026-11-23,True,6
+lab13:route-12,lab13,route-12,route,12,12,2026-11-23,True,2
+lab13:route-2,lab13,route-2,route,2,2,2026-11-23,True,5
+lab13:route-24,lab13,route-24,route,24,24,2026-11-23,True,3
+lab13:route-27,lab13,route-27,route,27,27,2026-11-23,True,1
+lab13:route-30,lab13,route-30,route,30,30,2026-11-23,True,1
+lab13:route-31,lab13,route-31,route,31,31,2026-11-23,True,2
+lab13:route-4,lab13,route-4,route,4,4,2026-11-23,True,5
+lab13:route-5,lab13,route-5,route,5,5,2026-11-23,True,3
+lab13:route-6,lab13,route-6,route,6,6,2026-11-23,True,4
+lab13:route-9,lab13,route-9,route,9,9,2026-11-23,True,6
+lab13:route-tram-4,lab13,route-tram-4,route,Tram 4,tram 4,2026-11-23,True,3
+lab13:route-tram-5,lab13,route-tram-5,route,Tram 5,tram 5,2026-11-23,True,1
+lab13:route-tram-8,lab13,route-tram-8,route,Tram 8,tram 8,2026-11-23,True,2
+lab13:route-tram-9,lab13,route-tram-9,route,Tram 9,tram 9,2026-11-23,True,2
+lab13:route-trolley-10,lab13,route-trolley-10,route,Trolley 10,trolley 10,2026-11-23,True,1
+lab13:route-trolley-2,lab13,route-trolley-2,route,Trolley 2,trolley 2,2026-11-23,True,2
+lab13:route-trolley-24,lab13,route-trolley-24,route,Trolley 24,trolley 24,2026-11-23,True,1
+lab13:route-trolley-25,lab13,route-trolley-25,route,Trolley 25,trolley 25,2026-11-23,True,1
+lab13:route-trolley-38,lab13,route-trolley-38,route,Trolley 38,trolley 38,2026-11-23,True,1
+lab13:route-trolley-4,lab13,route-trolley-4,route,Trolley 4,trolley 4,2026-11-23,True,1
+lab13:route-trolley-9,lab13,route-trolley-9,route,Trolley 9,trolley 9,2026-11-23,True,5
+lab13:stop-aeroport,lab13,stop-aeroport,stop,Aeroport,aeroport,2026-11-23,True,24
+lab13:stop-bohdanivka,lab13,stop-bohdanivka,stop,Bohdanivka,bohdanivka,2026-11-23,True,2
+lab13:stop-generic,lab13,stop-generic,stop,Generic,generic,2026-11-23,True,50
+lab13:stop-holosko,lab13,stop-holosko,stop,Holosko,holosko,2026-11-23,True,4
+lab13:stop-klepariv,lab13,stop-klepariv,stop,Klepariv,klepariv,2026-11-23,True,6
+lab13:stop-lychakiv,lab13,stop-lychakiv,stop,Lychakiv,lychakiv,2026-11-23,True,13
+lab13:stop-pidzamche,lab13,stop-pidzamche,stop,Pidzamche,pidzamche,2026-11-23,True,6
+lab13:stop-soborna,lab13,stop-soborna,stop,Soborna,soborna,2026-11-23,True,4
+lab13:stop-stantsiia,lab13,stop-stantsiia,stop,Stantsiia,stantsiia,2026-11-23,True,10
+lab13:stop-sykhiv,lab13,stop-sykhiv,stop,Sykhiv,sykhiv,2026-11-23,True,17
+lab13:stop-vernadskoho,lab13,stop-vernadskoho,stop,Vernadskoho,vernadskoho,2026-11-23,True,1
+lab13:stop-vokzal,lab13,stop-vokzal,stop,Vokzal,vokzal,2026-11-23,True,33
+lab13:street-adama-mitskevycha,lab13,street-adama-mitskevycha,street,Adama mitskevycha,adama mitskevycha,2026-11-23,True,2
+lab13:street-chernivetskiy,lab13,street-chernivetskiy,street,Chernivetskiy,chernivetskiy,2026-11-23,True,1
+lab13:street-dvirtseviy,lab13,street-dvirtseviy,street,Dvirtseviy,dvirtseviy,2026-11-23,True,2
+lab13:street-franka,lab13,street-franka,street,Franka,franka,2026-11-23,True,2
+lab13:street-halytska,lab13,street-halytska,street,Halytska,halytska,2026-11-23,True,1
+lab13:street-hasheka,lab13,street-hasheka,street,Hasheka,hasheka,2026-11-23,True,2
+lab13:street-hetmanska,lab13,street-hetmanska,street,Hetmanska,hetmanska,2026-11-23,True,1
+lab13:street-horodnytskoho,lab13,street-horodnytskoho,street,Horodnytskoho,horodnytskoho,2026-11-23,True,1
+lab13:street-horodotska,lab13,street-horodotska,street,Horodotska,horodotska,2026-11-23,True,2
+lab13:street-horodotskiy,lab13,street-horodotskiy,street,Horodotskiy,horodotskiy,2026-11-23,True,2
+lab13:street-hutsulskoyi,lab13,street-hutsulskoyi,street,Hutsulskoyi,hutsulskoyi,2026-11-23,True,1
+lab13:street-ivana-franka,lab13,street-ivana-franka,street,Ivana franka,ivana franka,2026-11-23,True,3
+lab13:street-knyazya-romana,lab13,street-knyazya-romana,street,Knyazya romana,knyazya romana,2026-11-23,True,1
+lab13:street-konovaltsya,lab13,street-konovaltsya,street,Konovaltsya,konovaltsya,2026-11-23,True,1
+lab13:street-kyyivska,lab13,street-kyyivska,street,Kyyivska,kyyivska,2026-11-23,True,1
+lab13:street-lvova,lab13,street-lvova,street,Lvova,lvova,2026-11-23,True,1
+lab13:street-lychakivska,lab13,street-lychakivska,street,Lychakivska,lychakivska,2026-11-23,True,3
+lab13:street-lychakivskiy,lab13,street-lychakivskiy,street,Lychakivskiy,lychakivskiy,2026-11-23,True,1
+lab13:street-lyublinskoyi-uniyi,lab13,street-lyublinskoyi-uniyi,street,Lyublinskoyi uniyi,lyublinskoyi uniyi,2026-11-23,True,1
+lab13:street-mitskevycha,lab13,street-mitskevycha,street,Mitskevycha,mitskevycha,2026-11-23,True,3
+lab13:street-mytna,lab13,street-mytna,street,Mytna,mytna,2026-11-23,True,2
+lab13:street-okruzhna,lab13,street-okruzhna,street,Okruzhna,okruzhna,2026-11-23,True,1
+lab13:street-pasichnoyi,lab13,street-pasichnoyi,street,Pasichnoyi,pasichnoyi,2026-11-23,True,1
+lab13:street-petrushevycha,lab13,street-petrushevycha,street,Petrushevycha,petrushevycha,2026-11-23,True,1
+lab13:street-rustaveli,lab13,street-rustaveli,street,Rustaveli,rustaveli,2026-11-23,True,3
+lab13:street-sakharova,lab13,street-sakharova,street,Sakharova,sakharova,2026-11-23,True,1
+lab13:street-shevchenka,lab13,street-shevchenka,street,Shevchenka,shevchenka,2026-11-23,True,3
+lab13:street-soborna,lab13,street-soborna,street,Soborna,soborna,2026-11-23,True,1
+lab13:street-stepana-bandery,lab13,street-stepana-bandery,street,Stepana bandery,stepana bandery,2026-11-23,True,3
+lab13:street-svobody,lab13,street-svobody,street,Svobody,svobody,2026-11-23,True,3
+lab13:street-vernadskoho,lab13,street-vernadskoho,street,Vernadskoho,vernadskoho,2026-11-23,True,1
+lab13:street-yanivska,lab13,street-yanivska,street,Yanivska,yanivska,2026-11-23,True,2
+lab13:street-zamarstynivskiy,lab13,street-zamarstynivskiy,street,Zamarstynivskiy,zamarstynivskiy,2026-11-23,True,1
+lab13:street-zelenoyi,lab13,street-zelenoyi,street,Zelenoyi,zelenoyi,2026-11-23,True,1
+lab13:ticket-generic,lab13,ticket-generic,ticket,Generic,generic,2026-11-23,True,3
+lab13:trip-generic,lab13,trip-generic,trip,Generic,generic,2026-11-23,True,5
+lab13:vehicle-bus,lab13,vehicle-bus,vehicle,Bus,bus,2026-11-23,True,42
+lab13:vehicle-electrobus,lab13,vehicle-electrobus,vehicle,Electrobus,electrobus,2026-11-23,True,4
+lab13:vehicle-tram,lab13,vehicle-tram,vehicle,Tram,tram,2026-11-23,True,38
+lab13:vehicle-trolleybus,lab13,vehicle-trolleybus,vehicle,Trolleybus,trolleybus,2026-11-23,True,68
+lab8:Agency_LvivAvtobus,lab8,Agency_LvivAvtobus,agency,ЛьвівАвтобус,львівавтобус,,False,0
+lab8:Agency_LvivElektrotrans,lab8,Agency_LvivElektrotrans,agency,ЛьвівЕлектротранс,львівелектротранс,,False,0
+lab8:Bus_2501,lab8,Bus_2501,vehicle,B2501,b2501,,False,0
+lab8:Bus_2502,lab8,Bus_2502,vehicle,B2502,b2502,,False,0
+lab8:Calendar_2026,lab8,Calendar_2026,calendar,Будні 2026,будні 2026,2026-01-01,False,0
+lab8:Congestion_Horodotska,lab8,Congestion_Horodotska,event,,congestion_horodotska,2026-10-27T08:10:00,False,0
+lab8:Counter_2501,lab8,Counter_2501,sensor,,counter_2501,,False,0
+lab8:Decision_D1,lab8,Decision_D1,decision,,decision_d1,,False,0
+lab8:Delay_9_0800,lab8,Delay_9_0800,measurement,,delay_9_0800,,False,0
+lab8:Dispatcher_01,lab8,Dispatcher_01,driver,Марія Шевчук,марія шевчук,,False,0
+lab8:Driver_01,lab8,Driver_01,driver,Іван Петренко,іван петренко,,False,0
+lab8:Driver_02,lab8,Driver_02,driver,Олена Коваль,олена коваль,,False,0
+lab8:Flow_Vokzal_0800,lab8,Flow_Vokzal_0800,measurement,,flow_vokzal_0800,,False,0
+lab8:Forecast_9_Peak,lab8,Forecast_9_Peak,forecast,,forecast_9_peak,,False,0
+lab8:Frequency_R25,lab8,Frequency_R25,frequency,,frequency_r25,,False,0
+lab8:Frequency_R9,lab8,Frequency_R9,frequency,,frequency_r9,,False,0
+lab8:GPS_2501,lab8,GPS_2501,sensor,,gps_2501,,False,0
+lab8:GTFS_Lviv,lab8,GTFS_Lviv,dataset,GTFS Lviv 2026,gtfs lviv 2026,,False,0
+lab8:Load_9_0800,lab8,Load_9_0800,measurement,,load_9_0800,,False,0
+lab8:NeTEx_Lviv,lab8,NeTEx_Lviv,dataset,NeTEx Lviv 2026,netex lviv 2026,,False,0
+lab8:Network_Lviv,lab8,Network_Lviv,network,,network_lviv,,False,0
+lab8:Passenger_P01,lab8,Passenger_P01,passenger,Андрій Мельник,андрій мельник,,False,0
+lab8:Passenger_P02,lab8,Passenger_P02,passenger,Софія Бондар,софія бондар,,False,0
+lab8:Recommendation_R1,lab8,Recommendation_R1,recommendation,,recommendation_r1,,False,0
+lab8:Roadwork_Stryiska,lab8,Roadwork_Stryiska,event,,roadwork_stryiska,2026-10-27T07:00:00,False,0
+lab8:Route_25,lab8,Route_25,route,25,25,,False,0
+lab8:Route_31,lab8,Route_31,route,31,31,,False,0
+lab8:Route_9,lab8,Route_9,route,9,9,,False,0
+lab8:SIRI_Lviv,lab8,SIRI_Lviv,dataset,SIRI Lviv realtime,siri lviv realtime,,False,0
+lab8:Seg_Rynok_Politekhnika,lab8,Seg_Rynok_Politekhnika,other,Площа Ринок — Політехніка,площа ринок політехніка,,False,0
+lab8:Seg_Vokzal_Rynok,lab8,Seg_Vokzal_Rynok,other,Вокзал — Площа Ринок,вокзал площа ринок,,False,0
+lab8:State_Delayed_9,lab8,State_Delayed_9,state,,state_delayed_9,,False,0
+lab8:State_OnTime_25,lab8,State_OnTime_25,state,,state_ontime_25,,False,0
+lab8:State_OnTime_31,lab8,State_OnTime_31,state,,state_ontime_31,,False,0
+lab8:State_OnTime_9_0830,lab8,State_OnTime_9_0830,state,,state_ontime_9_0830,,False,0
+lab8:StopTime_T31_Vokzal,lab8,StopTime_T31_Vokzal,stop_time,,stoptime_t31_vokzal,,False,0
+lab8:StopTime_T9_Politekhnika,lab8,StopTime_T9_Politekhnika,stop_time,,stoptime_t9_politekhnika,,False,0
+lab8:StopTime_T9_Rynok,lab8,StopTime_T9_Rynok,stop_time,,stoptime_t9_rynok,,False,0
+lab8:StopTime_T9_Vokzal,lab8,StopTime_T9_Vokzal,stop_time,,stoptime_t9_vokzal,,False,0
+lab8:Stop_Politekhnika,lab8,Stop_Politekhnika,stop,Політехніка,політехніка,,False,0
+lab8:Stop_Rynok,lab8,Stop_Rynok,stop,Площа Ринок,площа ринок,,False,0
+lab8:Stop_Universytet,lab8,Stop_Universytet,stop,Університет,університет,,False,0
+lab8:Stop_Vokzal,lab8,Stop_Vokzal,stop,Вокзал,вокзал,,False,0
+lab8:System_Lviv,lab8,System_Lviv,other,Транспортна система Львова,транспортна система львова,,False,0
+lab8:Tram_0903,lab8,Tram_0903,vehicle,T0903,t0903,,False,0
+lab8:TravelTime_9_0800,lab8,TravelTime_9_0800,measurement,,traveltime_9_0800,,False,0
+lab8:Trip_25_0815,lab8,Trip_25_0815,trip,,trip_25_0815,,False,0
+lab8:Trip_31_0700,lab8,Trip_31_0700,trip,,trip_31_0700,,False,0
+lab8:Trip_9_0800,lab8,Trip_9_0800,trip,,trip_9_0800,,False,0
+lab8:Trip_9_0830,lab8,Trip_9_0830,trip,,trip_9_0830,,False,0
+lab8:Trolleybus_1101,lab8,Trolleybus_1101,vehicle,TB1101,tb1101,,False,0
+lab8:Validator_Vokzal,lab8,Validator_Vokzal,sensor,,validator_vokzal,,False,0
+lab8class:AccessibleStop,lab8,class:AccessibleStop,class,Доступна зупинка,доступна зупинка,,True,0
+lab8class:Actor,lab8,class:Actor,class,Учасник процесу,учасник процесу,,True,0
+lab8class:Analytics,lab8,class:Analytics,class,Аналітика,аналітика,,True,0
+lab8class:Bus,lab8,class:Bus,class,Автобус,автобус,,True,0
+lab8class:BusRoute,lab8,class:BusRoute,class,Автобусний маршрут,автобусний маршрут,,True,0
+lab8class:CongestedSegment,lab8,class:CongestedSegment,class,Завантажена ділянка,завантажена ділянка,,True,0
+lab8class:Congestion,lab8,class:Congestion,class,Затор,затор,,True,0
+lab8class:CrowdedState,lab8,class:CrowdedState,class,Стан перевантаження,стан перевантаження,,True,0
+lab8class:DataAsset,lab8,class:DataAsset,class,Джерело даних,джерело даних,,True,0
+lab8class:DecisionSupport,lab8,class:DecisionSupport,class,Підтримка рішень,підтримка рішень,,True,0
+lab8class:Delay,lab8,class:Delay,class,Затримка,затримка,,True,0
+lab8class:DelayedState,lab8,class:DelayedState,class,Стан затримки,стан затримки,,True,0
+lab8class:DelayedTrip,lab8,class:DelayedTrip,class,Затриманий рейс,затриманий рейс,,True,0
+lab8class:DispatchDecision,lab8,class:DispatchDecision,class,Диспетчерське рішення,диспетчерське рішення,,True,0
+lab8class:Dispatcher,lab8,class:Dispatcher,class,Диспетчер,диспетчер,,True,0
+lab8class:Driver,lab8,class:Driver,class,Водій,водій,,True,0
+lab8class:Event,lab8,class:Event,class,Подія,подія,,True,0
+lab8class:Fare,lab8,class:Fare,class,Тариф,тариф,,True,0
+lab8class:Forecast,lab8,class:Forecast,class,Прогноз,прогноз,,True,0
+lab8class:Frequency,lab8,class:Frequency,class,Інтервал руху,інтервал руху,,True,0
+lab8class:GPSTracker,lab8,class:GPSTracker,class,GPS-трекер,gps-трекер,,True,0
+lab8class:GTFSDataset,lab8,class:GTFSDataset,class,Набір GTFS,набір gtfs,,True,0
+lab8class:InterchangeStop,lab8,class:InterchangeStop,class,Пересадочна зупинка,пересадочна зупинка,,True,0
+lab8class:LoadFactor,lab8,class:LoadFactor,class,Завантаженість,завантаженість,,True,0
+lab8class:Measurement,lab8,class:Measurement,class,Вимірювання,вимірювання,,True,0
+lab8class:MobilitySystem,lab8,class:MobilitySystem,class,Інтелектуальна мобільність,інтелектуальна мобільність,,True,0
+lab8class:NeTExDataset,lab8,class:NeTExDataset,class,Набір NeTEx,набір netex,,True,0
+lab8class:NetworkSegment,lab8,class:NetworkSegment,class,Ділянка мережі,ділянка мережі,,True,0
+lab8class:OnTimeState,lab8,class:OnTimeState,class,Стан за розкладом,стан за розкладом,,True,0
+lab8class:Passenger,lab8,class:Passenger,class,Пасажир,пасажир,,True,0
+lab8class:PassengerCounter,lab8,class:PassengerCounter,class,Лічильник пасажирів,лічильник пасажирів,,True,0
+lab8class:PassengerFlow,lab8,class:PassengerFlow,class,Пасажиропотік,пасажиропотік,,True,0
+lab8class:PassengerSurge,lab8,class:PassengerSurge,class,Сплеск пасажиропотоку,сплеск пасажиропотоку,,True,0
+lab8class:Recommendation,lab8,class:Recommendation,class,Рекомендація,рекомендація,,True,0
+lab8class:Roadwork,lab8,class:Roadwork,class,Ремонт дороги,ремонт дороги,,True,0
+lab8class:RouteShape,lab8,class:RouteShape,class,Форма маршруту,форма маршруту,,True,0
+lab8class:SIRIFeed,lab8,class:SIRIFeed,class,Потік SIRI,потік siri,,True,0
+lab8class:Schedule,lab8,class:Schedule,class,Розклад,розклад,,True,0
+lab8class:Sensor,lab8,class:Sensor,class,Сенсор,сенсор,,True,0
+lab8class:ServiceCalendar,lab8,class:ServiceCalendar,class,Календар обслуговування,календар обслуговування,,True,0
+lab8class:Stop,lab8,class:Stop,class,Зупинка,зупинка,,True,0
+lab8class:StopTime,lab8,class:StopTime,class,Зупиночний час,зупиночний час,,True,0
+lab8class:TicketValidator,lab8,class:TicketValidator,class,Валідатор квитків,валідатор квитків,,True,0
+lab8class:Tram,lab8,class:Tram,class,Трамвай,трамвай,,True,0
+lab8class:TramRoute,lab8,class:TramRoute,class,Трамвайний маршрут,трамвайний маршрут,,True,0
+lab8class:TransportAgency,lab8,class:TransportAgency,class,Перевізник,перевізник,,True,0
+lab8class:TransportNetwork,lab8,class:TransportNetwork,class,Транспортна мережа,транспортна мережа,,True,0
+lab8class:TransportNode,lab8,class:TransportNode,class,Транспортний вузол,транспортний вузол,,True,0
+lab8class:TransportRoute,lab8,class:TransportRoute,class,Транспортний маршрут,транспортний маршрут,,True,0
+lab8class:TransportState,lab8,class:TransportState,class,Стан рейсу,стан рейсу,,True,0
+lab8class:TransportSystem,lab8,class:TransportSystem,class,Транспортна система,транспортна система,,True,0
+lab8class:TravelTime,lab8,class:TravelTime,class,Час у дорозі,час у дорозі,,True,0
+lab8class:Trip,lab8,class:Trip,class,Рейс,рейс,,True,0
+lab8class:Trolleybus,lab8,class:Trolleybus,class,Тролейбус,тролейбус,,True,0
+lab8class:TrolleybusRoute,lab8,class:TrolleybusRoute,class,Тролейбусний маршрут,тролейбусний маршрут,,True,0
+lab8class:Vehicle,lab8,class:Vehicle,class,Транспортний засіб,транспортний засіб,,True,0
+lab8class:VehicleFailure,lab8,class:VehicleFailure,class,Поломка транспортного засобу,поломка транспортного засобу,,True,0
+lab8class:WeatherEvent,lab8,class:WeatherEvent,class,Погіршення погоди,погіршення погоди,,True,0

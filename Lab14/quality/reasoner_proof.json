@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-30",
+  "method": "OWL RL-сумісний SPARQL-запит на overlay кандидатного злиття (AllDisjointClasses → owl:disjointWith + FunctionalProperty)",
+  "overlay": "quality/enriched/merge_overlay_inconsistent.ttl",
+  "disjoint_violations": [
+    {
+      "subject": "https://knowledge.uni.lviv.ua/mobility#Route_9",
+      "class1": "https://knowledge.uni.lviv.ua/mobility#BusRoute",
+      "class2": "https://knowledge.uni.lviv.ua/mobility#TrolleybusRoute"
+    }
+  ],
+  "functional_violations": [
+    {
+      "subject": "https://knowledge.uni.lviv.ua/mobility#Bus_2501",
+      "property": "https://knowledge.uni.lviv.ua/mobility#capacity",
+      "value1": "77",
+      "value2": "90"
+    }
+  ],
+  "queries": {
+    "disjoint": "PREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nSELECT ?s ?c1 ?c2 WHERE {\n  ?s rdf:type ?c1, ?c2 . ?c1 owl:disjointWith ?c2 . FILTER(STR(?c1) < STR(?c2))\n}",
+    "functional": "PREFIX mm: <https://knowledge.uni.lviv.ua/mobility#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nSELECT ?s ?p ?v1 ?v2 WHERE {\n  ?p a owl:FunctionalProperty . ?s ?p ?v1, ?v2 . FILTER(STR(?v1) < STR(?v2))\n}"
+  }
+}

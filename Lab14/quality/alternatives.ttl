@@ -1,0 +1,185 @@
+@prefix l14: <https://knowledge.uni.lviv.ua/lab14/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://knowledge.uni.lviv.ua/lab14/alternative/C1/1> a prov:Entity ;
+    prov:generatedAtTime "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo "Lab8/data/kb.ttl" ;
+    prov:wasGeneratedBy l14:quality-check ;
+    l14:conflict <https://knowledge.uni.lviv.ua/lab14/conflict/C1> ;
+    l14:status "alternative" ;
+    l14:value "BusRoute / routeType=3 (Lab8)" .
+
+<https://knowledge.uni.lviv.ua/lab14/alternative/C1/2> a prov:Entity ;
+    prov:generatedAtTime "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo "Lab13/data/graph_load.ttl" ;
+    prov:wasGeneratedBy l14:quality-check ;
+    l14:conflict <https://knowledge.uni.lviv.ua/lab14/conflict/C1> ;
+    l14:status "alternative" ;
+    l14:value "TrolleybusRoute (Lab13)" .
+
+<https://knowledge.uni.lviv.ua/lab14/alternative/C2/1> a prov:Entity ;
+    prov:generatedAtTime "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo "Lab8/data/kb.ttl" ;
+    prov:wasGeneratedBy l14:quality-check ;
+    l14:conflict <https://knowledge.uni.lviv.ua/lab14/conflict/C2> ;
+    l14:status "alternative" ;
+    l14:value "90 (Lab8, GTFS)" .
+
+<https://knowledge.uni.lviv.ua/lab14/alternative/C2/2> a prov:Entity ;
+    prov:generatedAtTime "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo "Lab12/data/dim_vehicle.parquet" ;
+    prov:wasGeneratedBy l14:quality-check ;
+    l14:conflict <https://knowledge.uni.lviv.ua/lab14/conflict/C2> ;
+    l14:status "alternative" ;
+    l14:value "77 (Lab12, синтетичний DWH)" .
+
+<https://knowledge.uni.lviv.ua/lab14/alternative/C3/1> a prov:Entity ;
+    prov:generatedAtTime "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo "Lab8/data/kb.ttl" ;
+    prov:wasGeneratedBy l14:quality-check ;
+    l14:conflict <https://knowledge.uni.lviv.ua/lab14/conflict/C3> ;
+    l14:status "alternative" ;
+    l14:value "24.0045 (Lab8)" .
+
+<https://knowledge.uni.lviv.ua/lab14/alternative/C3/2> a prov:Entity ;
+    prov:generatedAtTime "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo "Lab12/data/dim_stop.parquet" ;
+    prov:wasGeneratedBy l14:quality-check ;
+    l14:conflict <https://knowledge.uni.lviv.ua/lab14/conflict/C3> ;
+    l14:status "alternative" ;
+    l14:value "23.9944 (Lab12 SCD)" .
+
+<https://knowledge.uni.lviv.ua/lab14/alternative/C4/1> a prov:Entity ;
+    prov:generatedAtTime "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo "Lab13/data/graph_load.ttl (s0003, s0004)" ;
+    prov:wasGeneratedBy l14:quality-check ;
+    l14:conflict <https://knowledge.uni.lviv.ua/lab14/conflict/C4> ;
+    l14:status "alternative" ;
+    l14:value "2021: 24 678 300" .
+
+<https://knowledge.uni.lviv.ua/lab14/alternative/C4/2> a prov:Entity ;
+    prov:generatedAtTime "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo "Lab13/data/graph_load.ttl (s0003, s0004)" ;
+    prov:wasGeneratedBy l14:quality-check ;
+    l14:conflict <https://knowledge.uni.lviv.ua/lab14/conflict/C4> ;
+    l14:status "alternative" ;
+    l14:value "2024: 17 614 198" .
+
+<https://knowledge.uni.lviv.ua/lab14/alternative/C5/1> a prov:Entity ;
+    prov:generatedAtTime "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo "Lab12/data/dim_stop.parquet" ;
+    prov:wasGeneratedBy l14:quality-check ;
+    l14:conflict <https://knowledge.uni.lviv.ua/lab14/conflict/C5> ;
+    l14:status "alternative" ;
+    l14:value "v1 (true, 2026-01-01..2026-09-30)" .
+
+<https://knowledge.uni.lviv.ua/lab14/alternative/C6/1> a prov:Entity ;
+    prov:generatedAtTime "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo "Lab8" ;
+    prov:wasGeneratedBy l14:quality-check ;
+    l14:conflict <https://knowledge.uni.lviv.ua/lab14/conflict/C6> ;
+    l14:status "alternative" ;
+    l14:value "Львівелектротранс" .
+
+<https://knowledge.uni.lviv.ua/lab14/alternative/C6/2> a prov:Entity ;
+    prov:generatedAtTime "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo "Lab12" ;
+    prov:wasGeneratedBy l14:quality-check ;
+    l14:conflict <https://knowledge.uni.lviv.ua/lab14/conflict/C6> ;
+    l14:status "alternative" ;
+    l14:value "lvivelektrotrans" .
+
+<https://knowledge.uni.lviv.ua/lab14/alternative/C6/3> a prov:Entity ;
+    prov:generatedAtTime "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo "Lab13" ;
+    prov:wasGeneratedBy l14:quality-check ;
+    l14:conflict <https://knowledge.uni.lviv.ua/lab14/conflict/C6> ;
+    l14:status "alternative" ;
+    l14:value "elektrontrans" .
+
+<https://knowledge.uni.lviv.ua/lab14/alternative/C7/1> a prov:Entity ;
+    prov:generatedAtTime "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo "Lab13/data/graph_load.ttl" ;
+    prov:wasGeneratedBy l14:quality-check ;
+    l14:conflict <https://knowledge.uni.lviv.ua/lab14/conflict/C7> ;
+    l14:status "alternative" ;
+    l14:value "короткі/відмінкові форми" .
+
+<https://knowledge.uni.lviv.ua/lab14/alternative/C8/1> a prov:Entity ;
+    prov:generatedAtTime "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo "Lab13/data/graph_load.ttl" ;
+    prov:wasGeneratedBy l14:quality-check ;
+    l14:conflict <https://knowledge.uni.lviv.ua/lab14/conflict/C8> ;
+    l14:status "alternative" ;
+    l14:value "stop-vokzal" .
+
+<https://knowledge.uni.lviv.ua/lab14/alternative/C8/2> a prov:Entity ;
+    prov:generatedAtTime "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo "Lab13/data/graph_load.ttl" ;
+    prov:wasGeneratedBy l14:quality-check ;
+    l14:conflict <https://knowledge.uni.lviv.ua/lab14/conflict/C8> ;
+    l14:status "alternative" ;
+    l14:value "stop-stantsiia" .
+
+<https://knowledge.uni.lviv.ua/lab14/alternative/C9/1> a prov:Entity ;
+    prov:generatedAtTime "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo "Lab8/data/kb.ttl" ;
+    prov:wasGeneratedBy l14:quality-check ;
+    l14:conflict <https://knowledge.uni.lviv.ua/lab14/conflict/C9> ;
+    l14:status "alternative" ;
+    l14:value "S004/S003 (Lab8)" .
+
+<https://knowledge.uni.lviv.ua/lab14/alternative/C9/2> a prov:Entity ;
+    prov:generatedAtTime "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo "Lab12/data/dim_stop.parquet" ;
+    prov:wasGeneratedBy l14:quality-check ;
+    l14:conflict <https://knowledge.uni.lviv.ua/lab14/conflict/C9> ;
+    l14:status "alternative" ;
+    l14:value "S03/S04 (Lab12)" .
+
+<https://knowledge.uni.lviv.ua/lab14/conflict/C5> a l14:Conflict ;
+    l14:acceptedValue "v2 (false, 2026-10-01..9999-12-31)" ;
+    l14:conflictType "часова" ;
+    l14:rationale "Запит «зараз» має бачити v2, історичний запит — v1; видалення v1 втратило б аудит." .
+
+<https://knowledge.uni.lviv.ua/lab14/conflict/C7> a l14:Conflict ;
+    l14:acceptedValue "повні назви (Adama Mitskevycha, Horodotska, Lychakivska, Ivana Franka)" ;
+    l14:conflictType "термінологічна" ;
+    l14:rationale "Відмінкові/скорочені форми створюють дублікати вузлів і шум у графі." .
+
+<https://knowledge.uni.lviv.ua/lab14/conflict/C1> a l14:Conflict ;
+    l14:acceptedValue "окремі сутності з mode-qualified IRI" ;
+    l14:conflictType "логічна" ;
+    l14:rationale "Хибне злиття створює логічно суперечливий вузол і псує відповіді про режим маршруту; номери маршрутів у Львові режимо-специфічні." .
+
+<https://knowledge.uni.lviv.ua/lab14/conflict/C2> a l14:Conflict ;
+    l14:acceptedValue "90" ;
+    l14:conflictType "логічна" ;
+    l14:rationale "DWH ЛР12 синтетичний (seed=42), RDF ЛР8 походить із GTFS; для довідкового значення обрано джерело з provenance." .
+
+<https://knowledge.uni.lviv.ua/lab14/conflict/C3> a l14:Conflict ;
+    l14:acceptedValue "23.9944" ;
+    l14:conflictType "значеннєва" ;
+    l14:rationale "Розбіжність перевищує допуск GPS-точності зупинки; альтернатива потрібна для аудиту й відкату." .
+
+<https://knowledge.uni.lviv.ua/lab14/conflict/C4> a l14:Conflict ;
+    l14:acceptedValue "both (time-qualified)" ;
+    l14:conflictType "часова" ;
+    l14:rationale "Це не суперечність фактів, а різні часові зрізи; без року відповідь RAG буде оманливою." .
+
+<https://knowledge.uni.lviv.ua/lab14/conflict/C8> a l14:Conflict ;
+    l14:acceptedValue "окремі сутності" ;
+    l14:conflictType "термінологічна" ;
+    l14:rationale "Родове поняття не є конкретною зупинкою; хибне злиття розмиває відповіді про конкретний вокзал." .
+
+<https://knowledge.uni.lviv.ua/lab14/conflict/C9> a l14:Conflict ;
+    l14:acceptedValue "source-scoped IDs" ;
+    l14:conflictType "значеннєва" ;
+    l14:rationale "Сирий stopId не є глобальним ключем; хибне порівняння блокувало правильні злиття (виявлено на парі P026)." .
+
+<https://knowledge.uni.lviv.ua/lab14/conflict/C6> a l14:Conflict ;
+    l14:acceptedValue "ЛьвівЕлектротранс" ;
+    l14:conflictType "термінологічна" ;
+    l14:rationale "Одна організація має різні написання; без канонікалізації RAG дає дублікати джерел." .
+

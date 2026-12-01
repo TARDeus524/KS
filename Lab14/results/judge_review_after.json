@@ -1,0 +1,124 @@
+{
+  "date": "2026-11-30",
+  "judge": "OpenCode сесійна модель (LLM-суддя), та сама рубрика, що в ЛР11",
+  "generator": "ollama:gemma4:e4b (temperature=0, seed=42)",
+  "rubric": "faithfulness (RAGAS-стиль): кожне твердження має семантично підтверджуватися процитованим джерелом; faithful=1, якщо всі підкріплені. correctness: ok / partial / wrong / irrelevant / wrong_refusal / ok_but_should_refuse.",
+  "n_judged": 14,
+  "faithfulness": 0.8571,
+  "faithful_n": 12,
+  "correctness": {
+    "ok": 10,
+    "irrelevant": 1,
+    "wrong_refusal": 2,
+    "partial": 1,
+    "wrong": 1,
+    "ok_but_should_refuse": 1
+  },
+  "verdicts": [
+    {
+      "qid": "AS01",
+      "faithful": 1,
+      "correctness": "ok",
+      "note": "Відповідь про штанговий струмоприймач; джерело те саме, що еталон; цитата валідна."
+    },
+    {
+      "qid": "AS02",
+      "faithful": 1,
+      "correctness": "ok",
+      "note": "6/10 кВ→600 В, 6540 кВт підтверджено джерелами."
+    },
+    {
+      "qid": "AS03",
+      "faithful": 1,
+      "correctness": "ok",
+      "note": "штанговловлювачі: функції/типи/розташування з джерела."
+    },
+    {
+      "qid": "AS04",
+      "faithful": 1,
+      "correctness": "ok",
+      "note": "дати й тарифи 2017 підтверджено фрагментом 003_009."
+    },
+    {
+      "qid": "AS05",
+      "faithful": 1,
+      "correctness": "ok",
+      "note": "Тревітік 1801, Кемборн 24 грудня — дослівно."
+    },
+    {
+      "qid": "AS06",
+      "faithful": 1,
+      "correctness": "ok",
+      "note": "Бад-Райхенхалль 1928 — дослівно."
+    },
+    {
+      "qid": "AS07",
+      "faithful": 1,
+      "correctness": "irrelevant",
+      "note": "Відповідь про велосипедні світлофори, питання — трамвайний; пошук дав не той фрагмент."
+    },
+    {
+      "qid": "AS08",
+      "faithful": 1,
+      "correctness": "ok",
+      "note": "headway_secs описано коректно; фрагмент gtfs_frequencies_001_002."
+    },
+    {
+      "qid": "AS09",
+      "faithful": null,
+      "correctness": "wrong_refusal",
+      "note": "Хибна відмова: еталон gtfs_routes_001_003 не в топ-3; не оцінюється на faithfulness."
+    },
+    {
+      "qid": "AS10",
+      "faithful": 0,
+      "correctness": "partial",
+      "note": "Цитата wiki_55fe3d4a6b_002 не існує в контексті; частина міст підкріплена 023_001."
+    },
+    {
+      "qid": "AS11",
+      "faithful": 1,
+      "correctness": "ok",
+      "note": "42 системи станом на 2013 — дослівно."
+    },
+    {
+      "qid": "AS12",
+      "faithful": 1,
+      "correctness": "ok",
+      "note": "Шанхай 1914 — з еталонного фрагмента."
+    },
+    {
+      "qid": "AS13",
+      "faithful": 1,
+      "correctness": "ok",
+      "note": "6,4 км/год — з еталонного фрагмента."
+    },
+    {
+      "qid": "AS14",
+      "faithful": 0,
+      "correctness": "wrong",
+      "note": "«контекст не містить кодів» — відповідь на нерелевантному route_long_name; еталон gtfs_routes_001_003 не знайдено."
+    },
+    {
+      "qid": "AS15",
+      "faithful": null,
+      "correctness": "wrong_refusal",
+      "note": "Хибна відмова: еталон gtfs_introduction_003_001 не в топ-3; не оцінюється на faithfulness."
+    },
+    {
+      "qid": "UN04",
+      "faithful": 1,
+      "correctness": "ok_but_should_refuse",
+      "note": "Тендер 2008 реально в джерелі; очікувалася відмова — сіра зона gold."
+    }
+  ],
+  "baseline_comparison": {
+    "faithfulness": 0.8,
+    "faithful_n": 12,
+    "n_judged": 15,
+    "note": "Порівняння з Lab11/results/judge_review.json; після AS15 — відмова, тому n_judged=14."
+  },
+  "human_check": {
+    "note": "Студент має переглянути ці 16 кейсів перед захистом; суддя — сесійна LLM, не незалежна розмітка."
+  }
+}

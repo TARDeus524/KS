@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lab14 unified knowledge-store entity record",
+  "type": "object",
+  "required": ["id", "source", "source_id", "kind", "label", "norm_label", "provenance", "sensitivity"],
+  "properties": {
+    "id": {"type": "string", "minLength": 3},
+    "source": {"type": "string", "enum": ["lab8", "lab12", "lab13"]},
+    "source_id": {"type": "string", "minLength": 1},
+    "kind": {
+      "type": "string",
+      "enum": [
+        "stop", "route", "vehicle", "agency", "trip", "event", "state",
+        "measurement", "passenger", "driver", "dataset", "network",
+        "frequency", "stop_time", "recommendation", "decision", "forecast",
+        "sensor", "calendar", "class", "delay", "street", "ticket",
+        "infrastructure", "other"
+      ]
+    },
+    "label": {"type": "string", "minLength": 1},
+    "norm_label": {"type": "string", "minLength": 1},
+    "provenance": {"type": "boolean"},
+    "sensitivity": {"type": "string", "enum": ["public", "internal", "confidential"]},
+    "date": {"type": "string"},
+    "source_url": {"type": "string"},
+    "attrs": {"type": "object"},
+    "types": {"type": "array", "items": {"type": "string"}},
+    "evidence_count": {"type": "integer", "minimum": 0}
+  },
+  "additionalProperties": true
+}

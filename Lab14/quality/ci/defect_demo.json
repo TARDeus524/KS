@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-30",
+  "defects": [
+    {
+      "id": "D1",
+      "defect": "Дубльоване твердження (той самий s,p,o)",
+      "expected_check": "sparql.no_duplicate_statements",
+      "detected": true,
+      "exit_code": 1,
+      "failed_checks": [
+        "sparql.no_duplicate_statements"
+      ],
+      "store": "quality/ci/defects/defect1_duplicate_statement.ttl"
+    },
+    {
+      "id": "D2",
+      "defect": "Сутність без rdfs:label (Trip_9_0800, без name-властивості)",
+      "expected_check": "sparql.no_unlabeled_domain_entities",
+      "detected": true,
+      "exit_code": 1,
+      "failed_checks": [
+        "sparql.no_unlabeled_domain_entities"
+      ],
+      "store": "quality/ci/defects/defect2_unlabeled_entity.ttl"
+    },
+    {
+      "id": "D3",
+      "defect": "Невалідний stopId=BAD-ID (порушує SHACL ^S[0-9]{3}$)",
+      "expected_check": "shacl.conformance",
+      "detected": true,
+      "exit_code": 1,
+      "failed_checks": [
+        "shacl.conformance",
+        "shacl.violation"
+      ],
+      "store": "quality/ci/defects/defect3_invalid_stop_id.ttl"
+    }
+  ],
+  "all_detected": true,
+  "gate": "quality/tests/ci_gate.py (SHACL + SPARQL + JSON Schema + metrics)"
+}

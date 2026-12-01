@@ -1,0 +1,53 @@
+{
+  "baseline_version": "lab14-baseline-1.0.0",
+  "generated_at": "2026-11-30",
+  "sources": {
+    "lab8_triples": 1146,
+    "lab8_individuals": 52,
+    "lab8_classes": 62,
+    "lab13_statements": 329,
+    "lab13_entities": 90,
+    "lab12_dims": {
+      "stop": 28,
+      "route": 12,
+      "vehicle": 36,
+      "date": 60,
+      "taxonomy": 59
+    }
+  },
+  "inventory_records": 337,
+  "by_source": {
+    "lab12": 137,
+    "lab13": 90,
+    "lab8": 110
+  },
+  "by_kind": {
+    "agency": 8,
+    "calendar": 1,
+    "class": 117,
+    "dataset": 5,
+    "decision": 1,
+    "delay": 2,
+    "driver": 3,
+    "event": 6,
+    "forecast": 1,
+    "frequency": 2,
+    "infrastructure": 1,
+    "measurement": 4,
+    "network": 2,
+    "other": 3,
+    "passenger": 3,
+    "recommendation": 1,
+    "route": 38,
+    "sensor": 3,
+    "state": 4,
+    "stop": 44,
+    "stop_time": 4,
+    "street": 34,
+    "ticket": 1,
+    "trip": 5,
+    "vehicle": 44
+  },
+  "inventory_sha256": "3f65d3a9087178a5",
+  "notes": "Baseline не змінює джерела; інвентар — знімок для вимірювань ЛР14."
+}

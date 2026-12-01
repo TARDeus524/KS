@@ -1,0 +1,138 @@
+{
+  "date": "2026-12-01T00:13:40",
+  "label": "after",
+  "store": "quality/enriched/store_after.ttl",
+  "inventory": "data/inventory_after.json",
+  "checks_total": 17,
+  "checks_passed": 17,
+  "checks_failed": 0,
+  "ok": true,
+  "checks": [
+    {
+      "tool": "shacl",
+      "id": "shacl.conformance",
+      "ok": true,
+      "violations": 0,
+      "detail": "violations=0"
+    },
+    {
+      "tool": "sparql",
+      "id": "sparql.no_duplicate_statements",
+      "ok": true,
+      "violations": 0,
+      "detail": "Немає дубльованих тверджень (s,p,o) у графі ЛР13"
+    },
+    {
+      "tool": "sparql",
+      "id": "sparql.no_unlabeled_domain_entities",
+      "ok": true,
+      "violations": 0,
+      "detail": "Кожна сутність домену має підпис або name-властивість"
+    },
+    {
+      "tool": "sparql",
+      "id": "sparql.no_disjoint_vehicle_modes",
+      "ok": true,
+      "violations": 0,
+      "detail": "Жодна сутність не має двох несумісних режимів ТЗ"
+    },
+    {
+      "tool": "sparql",
+      "id": "sparql.stops_have_coordinates",
+      "ok": true,
+      "violations": 0,
+      "detail": "Кожна зупинка ЛР8 має широту і довготу"
+    },
+    {
+      "tool": "sparql",
+      "id": "sparql.routes_have_trip_or_stop",
+      "ok": true,
+      "violations": 0,
+      "detail": "Кожен маршрут має рейс або зупинку"
+    },
+    {
+      "tool": "sparql",
+      "id": "sparql.statements_have_provenance",
+      "ok": true,
+      "violations": 0,
+      "detail": "Кожне твердження має prov:wasDerivedFrom"
+    },
+    {
+      "tool": "sparql",
+      "id": "sparql.statements_have_evidence",
+      "ok": true,
+      "violations": 0,
+      "detail": "Кожне твердження має дослівний evidence"
+    },
+    {
+      "tool": "sparql",
+      "id": "sparql.confidence_in_range",
+      "ok": true,
+      "violations": 0,
+      "detail": "confidence усіх тверджень у [0, 1]"
+    },
+    {
+      "tool": "sparql",
+      "id": "sparql.no_self_loops",
+      "ok": true,
+      "violations": 0,
+      "detail": "Немає тверджень із subject = object"
+    },
+    {
+      "tool": "sparql",
+      "id": "sparql.no_conflicting_capacity",
+      "ok": true,
+      "violations": 0,
+      "detail": "Функціональні властивості не мають двох різних значень"
+    },
+    {
+      "tool": "sparql",
+      "id": "sparql.no_orphan_lab13_entities",
+      "ok": true,
+      "violations": 0,
+      "detail": "Немає осиротілих сутностей ЛР13 поза твердженнями"
+    },
+    {
+      "tool": "sparql",
+      "id": "sparql.route_ids_digits",
+      "ok": true,
+      "violations": 0,
+      "detail": "routeId маршрутів — лише цифри"
+    },
+    {
+      "tool": "json_schema",
+      "id": "json_schema.inventory",
+      "ok": true,
+      "violations": 0,
+      "detail": "valid=252/252"
+    },
+    {
+      "tool": "metrics",
+      "id": "metrics.thresholds",
+      "ok": true,
+      "violations": 0,
+      "detail": "failed=0/14"
+    },
+    {
+      "tool": "metrics",
+      "id": "dedup.test_quality",
+      "ok": true,
+      "violations": 0,
+      "detail": "P=1.0 R=1.0 F1=1.0 blocking=1.0"
+    },
+    {
+      "tool": "pytest",
+      "id": "pytest.tests",
+      "ok": true,
+      "violations": 0,
+      "detail": "returncode=0"
+    }
+  ],
+  "tool_types": [
+    "json_schema",
+    "metrics",
+    "pytest",
+    "shacl",
+    "sparql"
+  ]
+}

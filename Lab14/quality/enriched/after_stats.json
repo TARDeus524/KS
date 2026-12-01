@@ -1,0 +1,20 @@
+{
+  "version": "lab14-after-1.0.0",
+  "date": "2026-11-30",
+  "before_records": 337,
+  "after_records": 252,
+  "merged_records_removed": 85,
+  "before_statements": 329,
+  "after_unique_statements": 47,
+  "after_verified_statements": 42,
+  "after_unverified_statements": 5,
+  "removed_duplicate_statements": 160,
+  "removed_generic_statements": 122,
+  "added_inverse_edges": 21,
+  "store_after": "quality/enriched/store_after.ttl",
+  "inventory_after": "data/inventory_after.json",
+  "clusters_merged": 80,
+  "after_candidate_pairs": 1410,
+  "after_duplicate_clusters": 3,
+  "after_entities_in_clusters": 6
+}

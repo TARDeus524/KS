@@ -1,0 +1,289 @@
+{
+  "date": "2026-11-30",
+  "conflicts": [
+    {
+      "id": "C1",
+      "type": "логічна",
+      "title": "Автобусний Route_9 і тролейбусний route-9 помилково зливаються",
+      "entities": [
+        "lab8:Route_9",
+        "lab13:route-9"
+      ],
+      "sources": [
+        "Lab8/data/kb.ttl",
+        "Lab13/data/graph_load.ttl"
+      ],
+      "values": [
+        "BusRoute / routeType=3",
+        "TrolleybusRoute (USES_VEHICLE vehicle-trolleybus)"
+      ],
+      "detection": "reasoner: після кандидатного злиття Route_9 має типи BusRoute і TrolleybusRoute, які в AllDisjointClasses",
+      "strategy": "відхилити злиття; розділити за режимом транспорту",
+      "resolution": "Route_9 (автобус) і route-9 (тролейбус) залишаються окремими; канонічні підписи «Автобус №9» / «Тролейбус №9»",
+      "accepted": "окремі сутності з mode-qualified IRI",
+      "alternatives": [
+        "BusRoute / routeType=3 (Lab8)",
+        "TrolleybusRoute (Lab13)"
+      ],
+      "owner": "Максим Невмержицький",
+      "date": "2026-11-30",
+      "rationale": "Хибне злиття створює логічно суперечливий вузол і псує відповіді про режим маршруту; номери маршрутів у Львові режимо-специфічні."
+    },
+    {
+      "id": "C2",
+      "type": "логічна",
+      "title": "Місткість B2501: 90 (RDF) vs 77 (DWH)",
+      "entities": [
+        "lab8:Bus_2501",
+        "lab12:vehicle:B2501"
+      ],
+      "sources": [
+        "Lab8/data/kb.ttl",
+        "Lab12/data/dim_vehicle.parquet"
+      ],
+      "values": [
+        "capacity=90",
+        "capacity=77"
+      ],
+      "detection": "reasoner: capacity — owl:FunctionalProperty; після злиття два різні значення для одного суб'єкта",
+      "strategy": "пріоритет джерела: GTFS-похідний RDF ЛР8",
+      "resolution": "прийнято 90; 77 збережено як alternative з provenance ЛР12",
+      "accepted": "90",
+      "alternatives": [
+        "90 (Lab8, GTFS)",
+        "77 (Lab12, синтетичний DWH)"
+      ],
+      "owner": "Максим Невмержицький",
+      "date": "2026-11-30",
+      "rationale": "DWH ЛР12 синтетичний (seed=42), RDF ЛР8 походить із GTFS; для довідкового значення обрано джерело з provenance."
+    },
+    {
+      "id": "C3",
+      "type": "значеннєва",
+      "title": "Довгота Stop_Vokzal: 24.0045 vs 23.9944",
+      "entities": [
+        "lab8:Stop_Vokzal",
+        "lab12:stop:S01:v1"
+      ],
+      "sources": [
+        "Lab8/data/kb.ttl",
+        "Lab12/data/dim_stop.parquet"
+      ],
+      "values": [
+        "longitude=24.0045",
+        "longitude=23.9944"
+      ],
+      "detection": "просторова перевірка: Δ≈0.0101° (>0.002°), приблизно 700 м",
+      "strategy": "довіра до DWH із SCD та явним provenance; перевірка діапазону",
+      "resolution": "прийнято 23.9944; 24.0045 збережено як rejected alternative",
+      "accepted": "23.9944",
+      "alternatives": [
+        "24.0045 (Lab8)",
+        "23.9944 (Lab12 SCD)"
+      ],
+      "owner": "Максим Невмержицький",
+      "date": "2026-11-30",
+      "rationale": "Розбіжність перевищує допуск GPS-точності зупинки; альтернатива потрібна для аудиту й відкату."
+    },
+    {
+      "id": "C4",
+      "type": "часова",
+      "title": "Пасажиропотік: 24 678 300 (2021) vs 17 614 198 (2024)",
+      "entities": [
+        "lab13:passenger-generic"
+      ],
+      "sources": [
+        "Lab13/data/graph_load.ttl (s0003, s0004)"
+      ],
+      "values": [
+        "24 678 300 (2021)",
+        "17 614 198 (2024)"
+      ],
+      "detection": "той самий predicate PASSENGER_USES_VEHICLE, різні значення й роки в evidence",
+      "strategy": "часове кваліфікування (time-scoping), не вибір одного значення",
+      "resolution": "обидва значення збережено з valid_from/valid_to за роками; RAG має відповідати із зазначенням року",
+      "accepted": "both (time-qualified)",
+      "alternatives": [
+        "2021: 24 678 300",
+        "2024: 17 614 198"
+      ],
+      "owner": "Максим Невмержицький",
+      "date": "2026-11-30",
+      "rationale": "Це не суперечність фактів, а різні часові зрізи; без року відповідь RAG буде оманливою."
+    },
+    {
+      "id": "C5",
+      "type": "часова",
+      "title": "Доступність S03 змінилася 2026-10-01",
+      "entities": [
+        "lab12:stop:S03:v1",
+        "lab12:stop:S03:v2"
+      ],
+      "sources": [
+        "Lab12/data/dim_stop.parquet"
+      ],
+      "values": [
+        "wheelchair_accessible=true до 2026-09-30",
+        "wheelchair_accessible=false з 2026-10-01"
+      ],
+      "detection": "SCD-версії з перекриттям/межею valid_to=2026-09-30",
+      "strategy": "бітемпоральність: чинна версія + історія",
+      "resolution": "для поточних відповідей — false; історія true збережена",
+      "accepted": "v2 (false, 2026-10-01..9999-12-31)",
+      "alternatives": [
+        "v1 (true, 2026-01-01..2026-09-30)"
+      ],
+      "owner": "Максим Невмержицький",
+      "date": "2026-11-30",
+      "rationale": "Запит «зараз» має бачити v2, історичний запит — v1; видалення v1 втратило б аудит."
+    },
+    {
+      "id": "C6",
+      "type": "термінологічна",
+      "title": "Варіанти назви перевізника ЛьвівЕлектротранс",
+      "entities": [
+        "lab8:Agency_LvivElektrotrans",
+        "lab12:agency:ЛьвівЕлектротранс",
+        "lab13:agency-lvivelektrotrans",
+        "lab13:agency-elektrontrans"
+      ],
+      "sources": [
+        "Lab8",
+        "Lab12",
+        "Lab13"
+      ],
+      "values": [
+        "ЛьвівЕлектротранс",
+        "Львівелектротранс",
+        "lvivelektrotrans",
+        "elektrontrans"
+      ],
+      "detection": "string/transliteration + LLM-суддя (J01, J08)",
+      "strategy": "канонікалізація + skos:altLabel",
+      "resolution": "канонічне «ЛьвівЕлектротранс»; решта — аліаси",
+      "accepted": "ЛьвівЕлектротранс",
+      "alternatives": [
+        "Львівелектротранс",
+        "lvivelektrotrans",
+        "elektrontrans"
+      ],
+      "owner": "Максим Невмержицький",
+      "date": "2026-11-30",
+      "rationale": "Одна організація має різні написання; без канонікалізації RAG дає дублікати джерел."
+    },
+    {
+      "id": "C7",
+      "type": "термінологічна",
+      "title": "Варіанти назв вулиць у витягу ЛР13",
+      "entities": [
+        "lab13:street-mitskevycha",
+        "lab13:street-adama-mitskevycha",
+        "lab13:street-horodotska",
+        "lab13:street-horodotskiy",
+        "lab13:street-lychakivska",
+        "lab13:street-lychakivskiy",
+        "lab13:street-franka",
+        "lab13:street-ivana-franka"
+      ],
+      "sources": [
+        "Lab13/data/graph_load.ttl"
+      ],
+      "values": [
+        "Mitskevycha/Adama mitskevycha",
+        "Horodotska/Horodotskiy",
+        "Lychakivska/Lychakivskiy",
+        "Franka/Ivana franka"
+      ],
+      "detection": "token/char-embedding + правила entity resolution",
+      "strategy": "канонікалізація повних назв",
+      "resolution": "канонічні повні назви; короткі форми — аліаси",
+      "accepted": "повні назви (Adama Mitskevycha, Horodotska, Lychakivska, Ivana Franka)",
+      "alternatives": [
+        "короткі/відмінкові форми"
+      ],
+      "owner": "Максим Невмержицький",
+      "date": "2026-11-30",
+      "rationale": "Відмінкові/скорочені форми створюють дублікати вузлів і шум у графі."
+    },
+    {
+      "id": "C8",
+      "type": "термінологічна",
+      "title": "«Вокзал» vs родова «станція»",
+      "entities": [
+        "lab13:stop-vokzal",
+        "lab13:stop-stantsiia"
+      ],
+      "sources": [
+        "Lab13/data/graph_load.ttl"
+      ],
+      "values": [
+        "Залізничний вокзал",
+        "родова станція"
+      ],
+      "detection": "similarity/LLM-суддя: схожі рядки, різна семантика",
+      "strategy": "дизамбігуація, заборона злиття",
+      "resolution": "окремі вузли; stop-vokzal отримує підпис «Залізничний вокзал», stop-stantsiia — «станція (родова)»",
+      "accepted": "окремі сутності",
+      "alternatives": [
+        "stop-vokzal",
+        "stop-stantsiia"
+      ],
+      "owner": "Максим Невмержицький",
+      "date": "2026-11-30",
+      "rationale": "Родове поняття не є конкретною зупинкою; хибне злиття розмиває відповіді про конкретний вокзал."
+    },
+    {
+      "id": "C9",
+      "type": "значеннєва",
+      "title": "Зсув stopId між RDF ЛР8 і DWH ЛР12",
+      "entities": [
+        "lab8:Stop_Universytet",
+        "lab12:stop:S03:v1",
+        "lab8:Stop_Politekhnika",
+        "lab12:stop:S04:v1"
+      ],
+      "sources": [
+        "Lab8/data/kb.ttl",
+        "Lab12/data/dim_stop.parquet"
+      ],
+      "values": [
+        "Університет: S004 (ЛР8) vs S03 (ЛР12); Політехніка: S003 (ЛР8) vs S04 (ЛР12)"
+      ],
+      "detection": "порівняння stopId для пари з однаковою назвою/координатами",
+      "strategy": "source-scoped ідентифікатори; не порівнювати сирі ID між джерелами",
+      "resolution": "ідент. за назвою+координатами; ID лишаються локальними для джерела (lab8:S004, lab12:S03)",
+      "accepted": "source-scoped IDs",
+      "alternatives": [
+        "S004/S003 (Lab8)",
+        "S03/S04 (Lab12)"
+      ],
+      "owner": "Максим Невмержицький",
+      "date": "2026-11-30",
+      "rationale": "Сирий stopId не є глобальним ключем; хибне порівняння блокувало правильні злиття (виявлено на парі P026)."
+    }
+  ],
+  "reasoner_proof": {
+    "date": "2026-11-30",
+    "method": "OWL RL-сумісний SPARQL-запит на overlay кандидатного злиття (AllDisjointClasses → owl:disjointWith + FunctionalProperty)",
+    "overlay": "quality/enriched/merge_overlay_inconsistent.ttl",
+    "disjoint_violations": [
+      {
+        "subject": "https://knowledge.uni.lviv.ua/mobility#Route_9",
+        "class1": "https://knowledge.uni.lviv.ua/mobility#BusRoute",
+        "class2": "https://knowledge.uni.lviv.ua/mobility#TrolleybusRoute"
+      }
+    ],
+    "functional_violations": [
+      {
+        "subject": "https://knowledge.uni.lviv.ua/mobility#Bus_2501",
+        "property": "https://knowledge.uni.lviv.ua/mobility#capacity",
+        "value1": "77",
+        "value2": "90"
+      }
+    ],
+    "queries": {
+      "disjoint": "PREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nSELECT ?s ?c1 ?c2 WHERE {\n  ?s rdf:type ?c1, ?c2 . ?c1 owl:disjointWith ?c2 . FILTER(STR(?c1) < STR(?c2))\n}",
+      "functional": "PREFIX mm: <https://knowledge.uni.lviv.ua/mobility#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nSELECT ?s ?p ?v1 ?v2 WHERE {\n  ?p a owl:FunctionalProperty . ?s ?p ?v1, ?v2 . FILTER(STR(?v1) < STR(?v2))\n}"
+    }
+  }
+}
