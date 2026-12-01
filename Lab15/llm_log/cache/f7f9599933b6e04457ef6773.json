@@ -1,0 +1,10 @@
+{
+  "text": "Середня затримка рейсів у пікові години становить 8,65 хвилини [SQL:avg_delay_minutes].",
+  "tool_calls": [],
+  "tokens_in": 240,
+  "tokens_out": 32,
+  "latency_ms": 13712.87,
+  "model": "gemma4:e4b",
+  "error": null,
+  "cache_hit": false
+}

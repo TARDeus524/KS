@@ -1,0 +1,26 @@
+{
+  "text": "",
+  "tool_calls": [
+    {
+      "id": "call_z2xgqcct",
+      "function": {
+        "index": 0,
+        "name": "sql_metric",
+        "arguments": {
+          "filters": {
+            "mode": "trolleybus",
+            "month": 9,
+            "year": 2026
+          },
+          "metric": "total_passengers"
+        }
+      }
+    }
+  ],
+  "tokens_in": 789,
+  "tokens_out": 40,
+  "latency_ms": 29592.98,
+  "model": "gemma4:e4b",
+  "error": null,
+  "cache_hit": false
+}

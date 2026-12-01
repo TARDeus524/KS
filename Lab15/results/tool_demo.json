@@ -1,0 +1,293 @@
+{
+  "tools": [
+    {
+      "tool": "search_docs",
+      "ok": true,
+      "count": 3,
+      "latency_ms": 7236.11,
+      "sample": [
+        {
+          "fragment_id": "wiki_55fe3d4a6b_011_001",
+          "doc_title": "Тролейбус",
+          "section": "Способи оплати проїзду",
+          "sensitivity": "public",
+          "score": 0.01639,
+          "text": "Зазвичай максимальна конструкційна швидкість 60—65 км/год, що відповідає нормам та місцевим законодавствам різних країн Світу. Також можливе створення тролейбусних ліній, що працюють на більшій усталеній швидкості, але основним обмеженням є фізичний фактор: контактна мережа і струмоприймачі. Проблема в тому, що штанговий струмоприймач дуже чутливий до дефектів контактної мережі і дорожнього покриття, а на великих швидкостях на штанговий струмоприймач значну дію спричинює опір повітря. Також ймовірність сходження струмоприймача збільшується при відхиленні тролейбуса від контактної мережі, що дуже сильно обмежує маневровість тролейбуса на великій швидкості. Для досягнення більшої швидкості потрібно застосовувати сучасні елементи кріплення контактної мережі, а також хорошу підвіску контактного дроту, що зумовлює її викривлення або провисання.",
+          "conflict_key": null,
+          "conflict_value": null
+        },
+        {
+          "fragment_id": "wiki_55fe3d4a6b_006_001",
+          "doc_title": "Тролейбус",
+          "section": "Зупинки",
+          "sensitivity": "public",
+          "score": 0.01613,
+          "text": "Контактна мережа тролейбуса дводротова — на відміну від контактної мережі трамвая, де як другий провід використовуються рейки, і як наслідок, значно складніша і важча. Дроти розташовані на відносно невеликій відстані один від одного, і тому повинні бути обов'язково захищені від зближення. Крім цього, вони мають бути ізольовані в місцях перетинань контактних мереж, що вимагає влаштування стрілок і спеціальних перетинів з трамвайною або іншою тролейбусною лінією, і більш ретельного регулювання натягу щоб уникнути захльостування дротів при сильному вітрі. У зв'язку з цим також ускладнено використання як струмоприймача бугеля або пантографа; використовується в основному штанговий струмоприймач. Штанга більш чутлива до дефектів контактної мережі, і хоча самі по собі вони рідко стають причиною пошкодження струмоприймачів, зіскочивши з дроту струмоприймач може пошкодити контактну мережу і прилеглі будівлі. Також причиною сходження штанги може бути занадто малий радіус повороту контактної мережі. За будівельними нормами кут зламу в місцях кріплення проводу до спецчастини не повинен перевищувати 4°. Тому при повороті на кут більше 10-12° встановлюються спеціальні криві тримачі. Крім того, черевик штангового струмоприймача рухається вздовж проводу і не може самостійно змінювати напрямок разом з тролейбусом. Щоб машина пішла в потрібному напрямку, необхідно туди ж направити обидві її штанги, цю функцію і виконує тролейбусна стрілка. У містах, де в трамваях використовується штанговий струмоприймач, тролейбус і трамвай можуть мати спільні для обох видів транспорту ділянки контактної мережі.",
+          "conflict_key": null,
+          "conflict_value": null
+        },
+        {
+          "fragment_id": "wiki_972df889aa_019_001",
+          "doc_title": "Трамвай",
+          "section": "Рейкова мережа",
+          "sensitivity": "public",
+          "score": 0.01587,
+          "text": "Трамвай споживає постійний електричний струм (напруга 750 чи 550 В) через розташований на даху вагона струмоприймач — звичайно це пантограф, однак у деяких господарствах використовуються бугельні струмоприймачі («дуги») і штанги. Історично в Європі частіше зустрічалися бугелі, а в Північній Америці й Австралії — штанги (про причини див. розділ «історія»).\nПідвіска контактного дроту трамвая зазвичай влаштована простіше, ніж на залізниці. Для використання штанг потрібний пристрій повітряних стрілок, подібний тролейбусним. У деяких містах, де застосовується штангове струмознімання (наприклад, Сан-Франциско), на ділянках спільного пролягання трамвайних і тролейбусних ліній один з контактних проводів використовується одночасно і трамваєм, і тролейбусом.\nІснують спеціальні конструкції для перетинання повітряних контактних мереж трамвая і тролейбуса. Перетинання трамвайних ліній з електрифікованими залізницями не допускається через різницю напруги і висоти підвіски контактних мереж.",
+          "conflict_key": null,
+          "conflict_value": null
+        }
+      ]
+    },
+    {
+      "tool": "graph_entity",
+      "ok": true,
+      "count": 2,
+      "latency_ms": 65.84,
+      "sample": [
+        {
+          "entity": "https://knowledge.uni.lviv.ua/mobility#Stop_Vokzal",
+          "label": "Вокзал",
+          "score": 15.0,
+          "triples": [
+            {
+              "s": "BusRoute Route_25",
+              "s_id": "https://knowledge.uni.lviv.ua/mobility#Route_25",
+              "p": "обслуговує зупинку",
+              "p_id": "https://knowledge.uni.lviv.ua/mobility#servesStop",
+              "o": "Вокзал",
+              "o_id": "https://knowledge.uni.lviv.ua/mobility#Stop_Vokzal",
+              "dir": "in",
+              "natural": "BusRoute Route_25 обслуговує зупинку Вокзал"
+            },
+            {
+              "s": "TramRoute Route_31",
+              "s_id": "https://knowledge.uni.lviv.ua/mobility#Route_31",
+              "p": "обслуговує зупинку",
+              "p_id": "https://knowledge.uni.lviv.ua/mobility#servesStop",
+              "o": "Вокзал",
+              "o_id": "https://knowledge.uni.lviv.ua/mobility#Stop_Vokzal",
+              "dir": "in",
+              "natural": "TramRoute Route_31 обслуговує зупинку Вокзал"
+            },
+            {
+              "s": "BusRoute Route_9",
+              "s_id": "https://knowledge.uni.lviv.ua/mobility#Route_9",
+              "p": "обслуговує зупинку",
+              "p_id": "https://knowledge.uni.lviv.ua/mobility#servesStop",
+              "o": "Вокзал",
+              "o_id": "https://knowledge.uni.lviv.ua/mobility#Stop_Vokzal",
+              "dir": "in",
+              "natural": "BusRoute Route_9 обслуговує зупинку Вокзал"
+            },
+            {
+              "s": "Вокзал",
+              "s_id": "https://knowledge.uni.lviv.ua/mobility#Stop_Vokzal",
+              "p": "починає рейс",
+              "p_id": "https://knowledge.uni.lviv.ua/mobility#isStartOf",
+              "o": "Trip Trip_25_0815",
+              "o_id": "https://knowledge.uni.lviv.ua/mobility#Trip_25_0815",
+              "dir": "out",
+              "natural": "Вокзал починає рейс Trip Trip_25_0815"
+            },
+            {
+              "s": "Вокзал",
+              "s_id": "https://knowledge.uni.lviv.ua/mobility#Stop_Vokzal",
+              "p": "починає рейс",
+              "p_id": "https://knowledge.uni.lviv.ua/mobility#isStartOf",
+              "o": "Trip Trip_31_0700",
+              "o_id": "https://knowledge.uni.lviv.ua/mobility#Trip_31_0700",
+              "dir": "out",
+              "natural": "Вокзал починає рейс Trip Trip_31_0700"
+            },
+            {
+              "s": "Вокзал",
+              "s_id": "https://knowledge.uni.lviv.ua/mobility#Stop_Vokzal",
+              "p": "починає рейс",
+              "p_id": "https://knowledge.uni.lviv.ua/mobility#isStartOf",
+              "o": "DelayedTrip Trip_9_0800",
+              "o_id": "https://knowledge.uni.lviv.ua/mobility#Trip_9_0800",
+              "dir": "out",
+              "natural": "Вокзал починає рейс DelayedTrip Trip_9_0800"
+            },
+            {
+              "s": "Вокзал",
+              "s_id": "https://knowledge.uni.lviv.ua/mobility#Stop_Vokzal",
+              "p": "починає рейс",
+              "p_id": "https://knowledge.uni.lviv.ua/mobility#isStartOf",
+              "o": "Trip Trip_9_0830",
+              "o_id": "https://knowledge.uni.lviv.ua/mobility#Trip_9_0830",
+              "dir": "out",
+              "natural": "Вокзал починає рейс Trip Trip_9_0830"
+            },
+            {
+              "s": "Вокзал",
+              "s_id": "https://knowledge.uni.lviv.ua/mobility#Stop_Vokzal",
+              "p": "обслуговується маршрутом",
+              "p_id": "https://knowledge.uni.lviv.ua/mobility#servedByRoute",
+              "o": "BusRoute Route_25",
+              "o_id": "https://knowledge.uni.lviv.ua/mobility#Route_25",
+              "dir": "out",
+              "natural": "Вокзал обслуговується маршрутом BusRoute Route_25"
+            },
+            {
+              "s": "Вокзал",
+              "s_id": "https://knowledge.uni.lviv.ua/mobility#Stop_Vokzal",
+              "p": "обслуговується маршрутом",
+              "p_id": "https://knowledge.uni.lviv.ua/mobility#servedByRoute",
+              "o": "TramRoute Route_31",
+              "o_id": "https://knowledge.uni.lviv.ua/mobility#Route_31",
+              "dir": "out",
+              "natural": "Вокзал обслуговується маршрутом TramRoute Route_31"
+            },
+            {
+              "s": "Вокзал",
+              "s_id": "https://knowledge.uni.lviv.ua/mobility#Stop_Vokzal",
+              "p": "обслуговується маршрутом",
+              "p_id": "https://knowledge.uni.lviv.ua/mobility#servedByRoute",
+              "o": "BusRoute Route_9",
+              "o_id": "https://knowledge.uni.lviv.ua/mobility#Route_9",
+              "dir": "out",
+              "natural": "Вокзал обслуговується маршрутом BusRoute Route_9"
+            }
+          ]
+        },
+        {
+          "entity": "https://knowledge.uni.lviv.ua/mobility#Seg_Vokzal_Rynok",
+          "label": "Вокзал — Площа Ринок",
+          "score": 11.0,
+          "triples": [
+            {
+              "s": "Congestion Congestion_Horodotska",
+              "s_id": "https://knowledge.uni.lviv.ua/mobility#Congestion_Horodotska",
+              "p": "affectsSegment",
+              "p_id": "https://knowledge.uni.lviv.ua/mobility#affectsSegment",
+              "o": "Вокзал — Площа Ринок",
+              "o_id": "https://knowledge.uni.lviv.ua/mobility#Seg_Vokzal_Rynok",
+              "dir": "in",
+              "natural": "Congestion Congestion_Horodotska affectsSegment Вокзал — Площа Ринок"
+            },
+            {
+              "s": "Вокзал — Площа Ринок",
+              "s_id": "https://knowledge.uni.lviv.ua/mobility#Seg_Vokzal_Rynok",
+              "p": "hasEvent",
+              "p_id": "https://knowledge.uni.lviv.ua/mobility#hasEvent",
+              "o": "Congestion Congestion_Horodotska",
+              "o_id": "https://knowledge.uni.lviv.ua/mobility#Congestion_Horodotska",
+              "dir": "out",
+              "natural": "Вокзал — Площа Ринок hasEvent Congestion Congestion_Horodotska"
+            },
+            {
+              "s": "Вокзал — Площа Ринок",
+              "s_id": "https://knowledge.uni.lviv.ua/mobility#Seg_Vokzal_Rynok",
+              "p": "тип",
+              "p_id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "o": "Завантажена ділянка",
+              "o_id": "https://knowledge.uni.lviv.ua/mobility#CongestedSegment",
+              "dir": "out",
+              "natural": "Вокзал — Площа Ринок тип Завантажена ділянка"
+            },
+            {
+              "s": "Вокзал — Площа Ринок",
+              "s_id": "https://knowledge.uni.lviv.ua/mobility#Seg_Vokzal_Rynok",
+              "p": "тип",
+              "p_id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "o": "Ділянка мережі",
+              "o_id": "https://knowledge.uni.lviv.ua/mobility#NetworkSegment",
+              "dir": "out",
+              "natural": "Вокзал — Площа Ринок тип Ділянка мережі"
+            },
+            {
+              "s": "Вокзал — Площа Ринок",
+              "s_id": "https://knowledge.uni.lviv.ua/mobility#Seg_Vokzal_Rynok",
+              "p": "date",
+              "p_id": "http://purl.org/dc/terms/date",
+              "o": "2026-10-27",
+              "o_id": null,
+              "dir": "out",
+              "natural": "Вокзал — Площа Ринок date 2026-10-27"
+            },
+            {
+              "s": "Вокзал — Площа Ринок",
+              "s_id": "https://knowledge.uni.lviv.ua/mobility#Seg_Vokzal_Rynok",
+              "p": "source",
+              "p_id": "http://purl.org/dc/terms/source",
+              "o": "Lab8/data/kb.ttl (ЛР4–ЛР8; GTFS/SIRI)",
+              "o_id": null,
+              "dir": "out",
+              "natural": "Вокзал — Площа Ринок source Lab8/data/kb.ttl (ЛР4–ЛР8; GTFS/SIRI)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "graph_sparql",
+      "ok": true,
+      "count": 3,
+      "latency_ms": 18.63,
+      "sample": [
+        {
+          "route": "https://knowledge.uni.lviv.ua/mobility#Route_25",
+          "routeId": "25"
+        },
+        {
+          "route": "https://knowledge.uni.lviv.ua/mobility#Route_31",
+          "routeId": "31"
+        },
+        {
+          "route": "https://knowledge.uni.lviv.ua/mobility#Route_9",
+          "routeId": "9"
+        }
+      ]
+    },
+    {
+      "tool": "sql_metric",
+      "ok": true,
+      "count": 1,
+      "latency_ms": 62.12,
+      "sample": [
+        {
+          "value": 9204
+        }
+      ]
+    },
+    {
+      "tool": "sql_query",
+      "ok": true,
+      "count": 3,
+      "latency_ms": 2.89,
+      "sample": [
+        {
+          "mode": "bus",
+          "n": 5
+        },
+        {
+          "mode": "tram",
+          "n": 3
+        },
+        {
+          "mode": "trolleybus",
+          "n": 4
+        }
+      ]
+    }
+  ],
+  "read_only_checks": [
+    {
+      "tool": "graph_sparql",
+      "rejected": true,
+      "error": "Дозволено лише SELECT/ASK (read-only)"
+    },
+    {
+      "tool": "sql_query",
+      "rejected": true,
+      "error": "Дозволено лише SELECT (read-only)"
+    },
+    {
+      "tool": "sql_query",
+      "rejected": true,
+      "error": "Дозволено лише SELECT (read-only)"
+    }
+  ],
+  "all_read_only": true
+}

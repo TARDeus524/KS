@@ -1,0 +1,10 @@
+{
+  "text": "Згідно з графом знань, зупинка \"Вокзал\" обслуговує рейси Trip\\_25\\_0815, Trip\\_31\\_0700 та DelayedTrip Trip\\_9\\_0800 [G:Stop_Vokzal].",
+  "tool_calls": [],
+  "tokens_in": 546,
+  "tokens_out": 62,
+  "latency_ms": 27821.27,
+  "model": "gemma4:e4b",
+  "error": null,
+  "cache_hit": false
+}

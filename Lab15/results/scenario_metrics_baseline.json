@@ -1,0 +1,30 @@
+{
+  "n": 10,
+  "passed": 7,
+  "success_rate": 0.7,
+  "status_accuracy": 0.7,
+  "avg_steps": 1,
+  "avg_tool_calls": 1.4,
+  "avg_tokens_total": 956.9,
+  "avg_latency_ms": 770.8,
+  "p50_latency_ms": 26.8,
+  "total_tokens": 9569,
+  "llm_live_calls": 0,
+  "llm_cache_hits": 11,
+  "cost_uah": 0.0,
+  "cost_note": "локальна gemma4:e4b через Ollama; зовнішні API не викликалися; частина відповідей з кешу llm_log/cache",
+  "by_category": {
+    "conflict": {
+      "n": 2,
+      "passed": 2
+    },
+    "success": {
+      "n": 5,
+      "passed": 5
+    },
+    "unknown": {
+      "n": 3,
+      "passed": 0
+    }
+  }
+}

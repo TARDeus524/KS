@@ -1,0 +1,21 @@
+{
+  "text": "",
+  "tool_calls": [
+    {
+      "id": "call_ajy2cubx",
+      "function": {
+        "index": 0,
+        "name": "search_docs",
+        "arguments": {
+          "query": "тариф на проїзд у львівському транспорті"
+        }
+      }
+    }
+  ],
+  "tokens_in": 789,
+  "tokens_out": 26,
+  "latency_ms": 26555.07,
+  "model": "gemma4:e4b",
+  "error": null,
+  "cache_hit": false
+}

@@ -1,0 +1,10 @@
+{
+  "text": "Не знаю.",
+  "tool_calls": [],
+  "tokens_in": 621,
+  "tokens_out": 4,
+  "latency_ms": 17111.36,
+  "model": "gemma4:e4b",
+  "error": null,
+  "cache_hit": false
+}

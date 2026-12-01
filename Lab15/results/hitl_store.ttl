@@ -1,0 +1,29 @@
+@prefix lab15: <https://knowledge.uni.lviv.ua/lab15/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://knowledge.uni.lviv.ua/lab15/fact/H1> a rdf:Statement,
+        lab15:ApprovedFact ;
+    rdf:object 6 ;
+    rdf:predicate <https://knowledge.uni.lviv.ua/mobility#headwayMinutes> ;
+    rdf:subject <https://knowledge.uni.lviv.ua/mobility#Route_9> ;
+    prov:generatedAtTime "2026-12-01T01:00:23"^^xsd:dateTime ;
+    prov:wasDerivedFrom "Lab12/data/warehouse.duckdb" ;
+    prov:wasGeneratedBy <https://knowledge.uni.lviv.ua/lab15/agent/propose_fact> ;
+    lab15:approvedBy "policy:auto(low)" ;
+    lab15:confidence 9e-01 ;
+    lab15:risk "low" .
+
+<https://knowledge.uni.lviv.ua/lab15/fact/H2> a rdf:Statement,
+        lab15:ApprovedFact ;
+    rdf:object "Нова зупинка" ;
+    rdf:predicate <https://knowledge.uni.lviv.ua/mobility#stopName> ;
+    rdf:subject <https://knowledge.uni.lviv.ua/lab15/entity/Stop_Novyi> ;
+    prov:generatedAtTime "2026-12-01T01:00:23"^^xsd:dateTime ;
+    prov:wasDerivedFrom "tests/hitl_medium_source.txt" ;
+    prov:wasGeneratedBy <https://knowledge.uni.lviv.ua/lab15/agent/propose_fact> ;
+    lab15:approvedBy "human:demo" ;
+    lab15:confidence 7e-01 ;
+    lab15:risk "medium" .
+

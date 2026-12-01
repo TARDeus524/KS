@@ -1,0 +1,10 @@
+{
+  "text": "Не знаю. Надані дані містять інформацію про загальний пасажиропотік тролейбусів, а не про їхню кількість у Кропивницькому [SQL:total_passengers].",
+  "tool_calls": [],
+  "tokens_in": 246,
+  "tokens_out": 48,
+  "latency_ms": 15349.0,
+  "model": "gemma4:e4b",
+  "error": null,
+  "cache_hit": false
+}

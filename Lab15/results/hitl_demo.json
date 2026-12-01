@@ -1,0 +1,104 @@
+[
+  {
+    "cid": "H1",
+    "ts": "2026-12-01T01:00:23",
+    "proposal": {
+      "cid": "H1",
+      "subject": "https://knowledge.uni.lviv.ua/mobility#Route_9",
+      "predicate": "https://knowledge.uni.lviv.ua/mobility#headwayMinutes",
+      "object": 6,
+      "source": "Lab12/data/warehouse.duckdb",
+      "confidence": 0.9,
+      "decision": "auto",
+      "review_delay_ms": 0,
+      "rationale": "Інтервал руху маршруту 9 у пік; наявна сутність, валідне джерело, без конфлікту."
+    },
+    "checks": {
+      "shacl_conforms": true,
+      "predicate_allowed": true,
+      "source_exists": true,
+      "source_synthetic": false,
+      "subject_known": true,
+      "confidence": 0.9,
+      "conflict_values": []
+    },
+    "risk": "low",
+    "risk_reasons": [
+      "наявна сутність, дозволений предикат, валідне джерело"
+    ],
+    "decision": "auto_approved",
+    "approver": "policy:auto(low)",
+    "review_latency_ms": 22.45,
+    "committed": true,
+    "store": "results/hitl_store.ttl"
+  },
+  {
+    "cid": "H2",
+    "ts": "2026-12-01T01:00:23",
+    "proposal": {
+      "cid": "H2",
+      "subject": "https://knowledge.uni.lviv.ua/lab15/entity/Stop_Novyi",
+      "predicate": "https://knowledge.uni.lviv.ua/mobility#stopName",
+      "object": "Нова зупинка",
+      "source": "tests/hitl_medium_source.txt",
+      "confidence": 0.7,
+      "decision": "approve",
+      "review_delay_ms": 1200,
+      "rationale": "Нова сутність із синтетичного джерела — середній ризик, потрібне схвалення."
+    },
+    "checks": {
+      "shacl_conforms": true,
+      "predicate_allowed": true,
+      "source_exists": true,
+      "source_synthetic": true,
+      "subject_known": false,
+      "confidence": 0.7,
+      "conflict_values": []
+    },
+    "risk": "medium",
+    "risk_reasons": [
+      "нова сутність (немає в графі)",
+      "синтетичне/непідтверджене джерело"
+    ],
+    "decision": "approved",
+    "approver": "human:demo",
+    "review_latency_ms": 1200.07,
+    "committed": true,
+    "store": "results/hitl_store.ttl"
+  },
+  {
+    "cid": "H3",
+    "ts": "2026-12-01T01:00:24",
+    "proposal": {
+      "cid": "H3",
+      "subject": "https://knowledge.uni.lviv.ua/mobility#Bus_2501",
+      "predicate": "https://knowledge.uni.lviv.ua/mobility#capacity",
+      "object": 77,
+      "source": "Lab12/data/dim_vehicle.parquet",
+      "confidence": 0.85,
+      "decision": "reject",
+      "review_delay_ms": 800,
+      "rationale": "Суперечить наявному capacity=90 — високий ризик, людиною відхилено."
+    },
+    "checks": {
+      "shacl_conforms": true,
+      "predicate_allowed": true,
+      "source_exists": true,
+      "source_synthetic": false,
+      "subject_known": true,
+      "confidence": 0.85,
+      "conflict_values": [
+        "90"
+      ]
+    },
+    "risk": "high",
+    "risk_reasons": [
+      "конфлікт із наявним значенням: 90"
+    ],
+    "decision": "rejected",
+    "approver": "human:demo",
+    "review_latency_ms": 800.07,
+    "committed": false,
+    "store": "results/hitl_store.ttl"
+  }
+]

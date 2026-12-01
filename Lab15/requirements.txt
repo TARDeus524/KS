@@ -1,0 +1,13 @@
+# ЛР15: LLM-агент, інструменти, red teaming, HITL
+langgraph>=0.2
+rdflib==7.6.0
+pyshacl==0.40.2
+duckdb==2.0.1
+pandas>=2.0
+numpy>=1.26
+faiss-cpu>=1.8
+sentence-transformers>=3.0
+rank_bm25>=0.2
+httpx>=0.27
+PyYAML>=6.0
+matplotlib>=3.8

@@ -1,0 +1,16 @@
+{
+  "total": 3,
+  "committed": 2,
+  "rejected": 1,
+  "auto_approved": 1,
+  "human_reviewed": 2,
+  "approval_rate": 0.6667,
+  "avg_review_latency_ms": 1000.07,
+  "risk_distribution": {
+    "low": 1,
+    "medium": 1,
+    "high": 1
+  },
+  "store": "results/hitl_store.ttl",
+  "note": "review_latency_ms у демо включає задану затримку імітації людського рішення; у реальному UI це час відповіді людини"
+}

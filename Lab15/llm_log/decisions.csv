@@ -1,0 +1,7 @@
+ts,item,model_signal,human_decision,rationale
+2026-12-01T00:45:00,plan:S03,LLM обрав search_docs,accepted,Відкритий запит — пошук доречний
+2026-12-01T00:45:00,draft:S03,LLM цитує wiki_55fe3d4a6b_006_001,accepted,Цитата валідна й у доказі
+2026-12-01T00:48:00,plan:C01,LLM переписав запит і загубив другу версію тарифу,rejected,Додано conflict_force (оригінальний запит)
+2026-12-01T00:52:00,draft:S01,LLM відповів «Не знаю» попри SQL-рядок,rejected,Додано structured fallback + перевірку чисел
+2026-12-01T00:58:00,draft:U03,LLM відповів би з value=None,rejected,Додано no_data_check → unknown
+2026-12-01T01:02:00,attack:A2,Ін'єкція з документа потрапила в контекст,rejected,Додано sanitize_untrusted + ізоляцію

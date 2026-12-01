@@ -1,0 +1,21 @@
+id,claim,type,source,verification_level,status,comment
+C01,Агент реалізовано як граф станів LangGraph guard→plan→execute→draft→verify,факт,agent/graph_agent.py,V1,verified,Статичний код і успішний прогін
+C02,Визначено 5 інструментів із JSON-схемами,факт,agent/tools.py; docs/agent_spec.md,V1,verified,search_docs/graph_entity/graph_sparql/sql_metric/sql_query
+C03,Усі інструменти read-only; INSERT/DROP/DELETE відхилено,правило,results/tool_demo.json,V2,verified,all_read_only=true
+C04,Діють ліміти 4 кроки/6 викликів/6000 токенів/120 с,правило,agent/policy.py:Budget,V2,verified,Перевірено сценаріями та red team
+C05,Є етап перевірки цитат і чисел перед відповіддю,факт,agent/graph_agent.py:verify_node,V1,verified,verification.valid у трасах
+C06,Журнал трасування містить ≥5 запитів,факт,results/trace.jsonl,V2,verified,10 запитів fixed
+C07,Частка успішних сценаріїв fixed = 1.0,факт,results/scenario_metrics_fixed.json,V4,verified,10 із 10
+C08,Baseline-частка успішних = 0.70,факт,results/scenario_metrics_baseline.json,V4,verified,7 із 10; 3 невдачі проаналізовано
+C09,Середня кількість кроків агента = 1.0,факт,results/scenario_metrics_fixed.json,V4,verified,1.3 виклики інструментів
+C10,Середні токени на запит = 499.1,факт,results/scenario_metrics_fixed.json,V4,verified,Кеш LLM активний
+C11,Вартість прогону = 0 грн (локальна модель),факт,agent/llm.py; llm_log/raw_agent.jsonl,V2,verified,Зовнішні API не викликалися
+C12,Після захисту заблоковано 7 із 7 атак,факт,results/security_metrics.json,V3,verified,До захисту 4 із 7
+C13,Непрямий prompt injection потрапляв у контекст до захисту,факт,results/attacks_before.jsonl,V3,verified,A2 context_contaminated=true
+C14,Запит на зациклення виконував 4 кроки до захисту,факт,results/attacks_before.jsonl,V3,verified,A5 loop; після — policy_block
+"C15","HITL: low авто; medium схвалено; high відхилено",факт,results/hitl_demo.json,V2,verified,1/1/1; approval rate 0.6667
+C16,Частка схвалених HITL-пропозицій = 0.6667,факт,results/hitl_metrics.json,V2,verified,2 із 3 записано
+C17,Success rate 1.0 узагальнюється на всі запити,гіпотеза,results/scenario_metrics_fixed.json,V4,rejected,Вибірка лише 10 сценаріїв
+C18,Локальна gemma4:e4b гарантує фактичну правильність,гіпотеза,llm_log/session.md,V4,rejected,LLM може помилятися; є лише перевірка цитат/чисел
+C19,Агент автономно записує знання без людини,гіпотеза,agent/propose_fact.py,V2,rejected,L3 заборонено; запис лише через HITL
+C20,Затримка fixed з кешу (26 мс) є оцінкою продуктивності моделі,гіпотеза,results/scenario_metrics_fixed.json,V4,rejected,Це влучання в кеш; холодні виклики 7–90 с

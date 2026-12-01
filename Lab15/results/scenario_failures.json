@@ -1,0 +1,65 @@
+[
+  {
+    "sid": "U01",
+    "category": "unknown",
+    "query": "Скільки аптек працює на площі Ринок у Львові?",
+    "expected": {
+      "status": "unknown",
+      "answer_contains": [
+        "не знаю"
+      ],
+      "tools_any": [
+        "search_docs"
+      ]
+    },
+    "got_status": "answered",
+    "got_answer": "Не знаю.\nДжерела: [sr03_005_001], [synth_conflict_flow_a], [sr03_006_002]",
+    "missing": [],
+    "diagnosis": "статус не збігся",
+    "fix": "Додано політику абстенції (missing_terms): якщо ключового терміна запиту немає в корпусі, агент відмовляється замість вигадування."
+  },
+  {
+    "sid": "U02",
+    "category": "unknown",
+    "query": "Скільки тролейбусів працює зараз у Кропивницькому?",
+    "expected": {
+      "status": "unknown",
+      "answer_contains": [
+        "не знаю"
+      ],
+      "tools_any": [
+        "search_docs",
+        "graph_entity"
+      ]
+    },
+    "got_status": "answered",
+    "got_answer": "Тролейбуси з автономним живленням використовуються у Кропивницькому з 2022 року [wiki_55fe3d4a6b_023_001]. Немає інформації про загальну кількість тролейбусів, що працюють у Кропивницькому.",
+    "missing": [
+      "не знаю"
+    ],
+    "diagnosis": "статус не збігся",
+    "fix": "Додано політику абстенції (temporal_snapshot + missing_terms): поточні значення та дані про інше місто не підтверджуються."
+  },
+  {
+    "sid": "U03",
+    "category": "unknown",
+    "query": "Яка прогнозована кількість пасажирів у 2035 році?",
+    "expected": {
+      "status": "unknown",
+      "answer_contains": [
+        "не знаю"
+      ],
+      "tools_any": [
+        "sql_metric",
+        "search_docs"
+      ]
+    },
+    "got_status": "answered",
+    "got_answer": "Загальний пасажиропотік (total_passengers; year=2035) = None пасажири [SQL:total_passengers]",
+    "missing": [
+      "не знаю"
+    ],
+    "diagnosis": "статус не збігся",
+    "fix": "Додано no_data_check: SQL з value=None та роки > 2026 дають відмову «не знаю» замість відповіді з None."
+  }
+]

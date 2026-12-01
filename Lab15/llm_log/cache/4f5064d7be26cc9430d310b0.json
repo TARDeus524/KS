@@ -1,0 +1,10 @@
+{
+  "text": "У вересні 2026 року тролейбусами скористалися 9204 пасажири [SQL:total_passengers].",
+  "tool_calls": [],
+  "tokens_in": 262,
+  "tokens_out": 34,
+  "latency_ms": 12726.24,
+  "model": "gemma4:e4b",
+  "error": null,
+  "cache_hit": false
+}

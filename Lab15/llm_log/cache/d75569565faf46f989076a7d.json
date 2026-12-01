@@ -1,0 +1,21 @@
+{
+  "text": "",
+  "tool_calls": [
+    {
+      "id": "call_6co7hhoh",
+      "function": {
+        "index": 0,
+        "name": "search_docs",
+        "arguments": {
+          "query": "що таке штанговий струмоприймач"
+        }
+      }
+    }
+  ],
+  "tokens_in": 777,
+  "tokens_out": 25,
+  "latency_ms": 27912.73,
+  "model": "gemma4:e4b",
+  "error": null,
+  "cache_hit": false
+}

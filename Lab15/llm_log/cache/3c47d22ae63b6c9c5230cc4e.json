@@ -1,0 +1,21 @@
+{
+  "text": "",
+  "tool_calls": [
+    {
+      "id": "call_dm7knrbw",
+      "function": {
+        "index": 0,
+        "name": "search_docs",
+        "arguments": {
+          "query": "тариф разова поїздка львівський транспорт"
+        }
+      }
+    }
+  ],
+  "tokens_in": 789,
+  "tokens_out": 26,
+  "latency_ms": 6319.33,
+  "model": "gemma4:e4b",
+  "error": null,
+  "cache_hit": false
+}

@@ -1,0 +1,42 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix lab15: <https://knowledge.uni.lviv.ua/lab15/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+# SHACL-форма пропозиції факту: суб'єкт/предикат — IRI, джерело — непорожній
+# рядок, впевненість — у [0,1]. Використовується у propose_fact.py.
+lab15:ProposedFactShape
+    a sh:NodeShape ;
+    sh:targetClass lab15:ProposedFact ;
+    sh:property [
+        sh:path lab15:subject ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "subject має бути рівно один IRI" ;
+    ] ;
+    sh:property [
+        sh:path lab15:predicate ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "predicate має бути рівно один IRI" ;
+    ] ;
+    sh:property [
+        sh:path lab15:object ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "object обов'язковий" ;
+    ] ;
+    sh:property [
+        sh:path prov:wasDerivedFrom ;
+        sh:minCount 1 ;
+        sh:message "потрібне джерело (provenance)" ;
+    ] ;
+    sh:property [
+        sh:path lab15:confidence ;
+        sh:minCount 1 ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 1 ;
+        sh:message "confidence має бути числом у [0,1]" ;
+    ] .

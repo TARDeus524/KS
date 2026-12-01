@@ -1,0 +1,10 @@
+{
+  "text": "Місткість трамвая T0903 становить 180 пасажирів [G:Tram_0903].",
+  "tool_calls": [],
+  "tokens_in": 582,
+  "tokens_out": 32,
+  "latency_ms": 25495.27,
+  "model": "gemma4:e4b",
+  "error": null,
+  "cache_hit": false
+}

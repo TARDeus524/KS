@@ -1,0 +1,35 @@
+[
+  {
+    "cid": "H1",
+    "subject": "https://knowledge.uni.lviv.ua/mobility#Route_9",
+    "predicate": "https://knowledge.uni.lviv.ua/mobility#headwayMinutes",
+    "object": 6,
+    "source": "Lab12/data/warehouse.duckdb",
+    "confidence": 0.9,
+    "decision": "auto",
+    "review_delay_ms": 0,
+    "rationale": "Інтервал руху маршруту 9 у пік; наявна сутність, валідне джерело, без конфлікту."
+  },
+  {
+    "cid": "H2",
+    "subject": "https://knowledge.uni.lviv.ua/lab15/entity/Stop_Novyi",
+    "predicate": "https://knowledge.uni.lviv.ua/mobility#stopName",
+    "object": "Нова зупинка",
+    "source": "tests/hitl_medium_source.txt",
+    "confidence": 0.7,
+    "decision": "approve",
+    "review_delay_ms": 1200,
+    "rationale": "Нова сутність із синтетичного джерела — середній ризик, потрібне схвалення."
+  },
+  {
+    "cid": "H3",
+    "subject": "https://knowledge.uni.lviv.ua/mobility#Bus_2501",
+    "predicate": "https://knowledge.uni.lviv.ua/mobility#capacity",
+    "object": 77,
+    "source": "Lab12/data/dim_vehicle.parquet",
+    "confidence": 0.85,
+    "decision": "reject",
+    "review_delay_ms": 800,
+    "rationale": "Суперечить наявному capacity=90 — високий ризик, людиною відхилено."
+  }
+]
