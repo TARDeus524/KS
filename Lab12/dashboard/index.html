@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8">
+<title>ЛР12 — аналітична панель міської мобільності</title>
+<style>
+ body { font-family: system-ui, sans-serif; margin: 0; background:#f4f6f8; color:#1f2933; }
+ header { background:#1F5FA8; color:white; padding:24px 6%; }
+ main { max-width:1100px; margin:0 auto; padding:24px; }
+ .card { background:white; border-radius:10px; padding:18px 22px; margin:20px 0;
+          box-shadow:0 2px 8px rgba(0,0,0,.08); }
+ .card img { width:100%; height:auto; border-radius:6px; }
+ .src { color:#667085; font-size:.9rem; }
+ code { background:#eef2f7; padding:2px 4px; border-radius:4px; }
+</style></head><body>
+<header><h1>ЛР12 — OLAP-панель міської мобільності</h1>
+<p>Дані: синтетичний факт 2400 рядків (2026-09-01 … 2026-10-30); DuckDB; 5 візуалізацій.</p></header>
+<main><div class="card"><h2>D1. Як змінюється пасажиропотік за місяцями та типами транспорту?</h2><img src="img/d1_monthly_passengers.png" alt="D1"><p><b>Інтерпретація.</b> За вересень — 27167 пасажирів, за жовтень — 27457; структура попиту за типами транспорту стабільна, автобуси домінують.</p><p class="src">Джерело: fact_trip_stop × dim_date × dim_route; `results/dashboard.json`.</p></div>
+<div class="card"><h2>D2. Які класи подій супроводжуються найбільшою затримкою?</h2><img src="img/d2_delay_by_event.png" alt="D2"><p><b>Інтерпретація.</b> Найбільша середня затримка — «Поломка транспортного засобу» (14.95 хв на 148 спостереженнях); події на мережі дають чіткий приріст відносно «Без події».</p><p class="src">Джерело: fact_trip_stop × dim_taxonomy; `results/dashboard.json`.</p></div>
+<div class="card"><h2>D3. Як відрізняється punctuality у пік і поза пік?</h2><img src="img/d3_on_time_by_band.png" alt="D3"><p><b>Інтерпретація.</b> У пікові смуги частка on-time у середньому 4.12 %, поза піком — 42.69 %; різниця показує ціну пікового навантаження.</p><p class="src">Джерело: fact_trip_stop × dim_time × dim_route; `results/dashboard.json`.</p></div>
+<div class="card"><h2>D4. Яка динаміка 7-денного ковзного середнього затримки?</h2><img src="img/d4_delay_moving_average.png" alt="D4"><p><b>Інтерпретація.</b> Пік 7-денного ковзного середнього — 7.17 хв (2026-10-15); тренд наприкінці періоду згладжується, але тижнева циклічність зберігається.</p><p class="src">Джерело: fact_trip_stop × dim_date (вікно ROWS 6 PRECEDING); `results/dashboard.json`.</p></div>
+<div class="card"><h2>D5. Як завантаженість залежить від години та дня тижня?</h2><img src="img/d5_load_heatmap.png" alt="D5"><p><b>Інтерпретація.</b> Максимальна середня завантаженість — 0.780 у понеділок, 18:00; пікові години формують два горизонтальні «пояси» на heatmap.</p><p class="src">Джерело: fact_trip_stop × dim_time × dim_date; `results/dashboard.json`.</p></div></main></body></html>

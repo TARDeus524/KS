@@ -1,0 +1,13 @@
+route_key,route_id,route_label,route_type,mode,agency,is_electric,valid_from,valid_to,is_current
+1,R9,Автобус №9,bus,bus,ЛьвівАвтобус,False,2026-01-01,2026-12-31,True
+2,R25,Автобус №25,bus,bus,ЛьвівАвтобус,False,2026-01-01,2026-12-31,True
+3,R35,Автобус №35,bus,bus,ЛьвівАвтобус,False,2026-01-01,2026-12-31,True
+4,R41,Автобус №41,bus,bus,ЛьвівАвтобус,False,2026-01-01,2026-12-31,True
+5,T2,Трамвай №2,tram,tram,ЛьвівЕлектротранс,True,2026-01-01,2026-12-31,True
+6,T6,Трамвай №6,tram,tram,ЛьвівЕлектротранс,True,2026-01-01,2026-12-31,True
+7,T8,Трамвай №8,tram,tram,ЛьвівЕлектротранс,True,2026-01-01,2026-12-31,True
+8,Tr22,Тролейбус №22,trolleybus,trolleybus,ЛьвівЕлектротранс,True,2026-01-01,2026-12-31,True
+9,Tr24,Тролейбус №24,trolleybus,trolleybus,ЛьвівЕлектротранс,True,2026-01-01,2026-12-31,True
+10,Tr30,Тролейбус №30,trolleybus,trolleybus,ЛьвівЕлектротранс,True,2026-01-01,2026-12-31,True
+11,Tr33,Тролейбус №33,trolleybus,trolleybus,ЛьвівЕлектротранс,True,2026-01-01,2026-12-31,True
+12,R53,Автобус №53,bus,bus,ЛьвівАвтобус,False,2026-01-01,2026-12-31,True

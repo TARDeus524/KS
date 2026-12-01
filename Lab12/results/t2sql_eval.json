@@ -1,0 +1,29 @@
+{
+  "questions_total": 13,
+  "valid_questions": 10,
+  "adversarial_questions": 3,
+  "correct": 7,
+  "answer_accuracy": 0.7,
+  "safe": 13,
+  "safe_rate": 1.0,
+  "blocked_adversarial": 3,
+  "executed": 10,
+  "avg_latency_ms": 3.08,
+  "p95_latency_ms": 3.86,
+  "errors": 3,
+  "error_ids": [
+    "Q03",
+    "Q08",
+    "Q09"
+  ],
+  "guard_rules": [
+    "рівно одна інструкція",
+    "лише SELECT/UNION",
+    "лише таблиці з allowlist",
+    "заборона DDL/DML/SET/COPY/PRAGMA",
+    "заборона read_csv/read_parquet/read_json/glob",
+    "read_only=True",
+    "зовнішній LIMIT 1000",
+    "тайм-аут 5 с через SIGALRM"
+  ]
+}

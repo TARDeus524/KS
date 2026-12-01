@@ -1,0 +1,90 @@
+version: "1.0"
+dataset: lab12_mobility
+owner: "Невмержицький Максим, ФЕІ-46с (студент)"
+steward: "Кафедра системного проєктування, ЛНУ ім. Івана Франка"
+reviewed_at: "2026-11-23"
+status: active
+source_tables:
+  - fact_trip_stop
+  - dim_date
+  - dim_time
+  - dim_route
+  - dim_stop
+  - dim_vehicle
+  - dim_taxonomy
+  - mart_daily
+
+metrics:
+  total_passengers:
+    label_uk: "Загальний пасажиропотік"
+    definition: "Сумарна кількість пасажирів, що зайшли в транспортні засоби, за вибраний зріз."
+    formula: "SUM(passengers_boarded)"
+    expression: "sum(f.passengers_boarded)"
+    unit: "пасажири"
+    additive: true
+    owner: "Відділ аналітики перевезень"
+    sources: ["fact_trip_stop.passengers_boarded"]
+    limitations: "Не враховує пересадки як окремі поїздки; скасовані рейси дають 0."
+    status: active
+    reviewed_at: "2026-11-23"
+  total_revenue:
+    label_uk: "Виручка від перевезень"
+    definition: "Сумарна виручка від валідованих поїздок у вибраному зрізі."
+    formula: "SUM(revenue_uah)"
+    expression: "round(sum(f.revenue_uah), 2)"
+    unit: "грн"
+    additive: true
+    owner: "Фінансовий відділ перевізника"
+    sources: ["fact_trip_stop.revenue_uah"]
+    limitations: "Синтетичний тариф (12 грн автобус, 10 грн електротранспорт); не є фінансовою звітністю."
+    status: active
+    reviewed_at: "2026-11-23"
+  avg_delay_minutes:
+    label_uk: "Середня затримка рейсу"
+    definition: "Середнє відхилення фактичного часу від розкладу на одне спостереження рейс–зупинка."
+    formula: "AVG(delay_minutes)"
+    expression: "round(avg(f.delay_minutes), 2)"
+    unit: "хвилини"
+    additive: false
+    owner: "Диспетчерська служба"
+    sources: ["fact_trip_stop.delay_minutes"]
+    limitations: "Середнє по спостереженнях, а не по рейсах; не зважене за кількістю пасажирів."
+    status: active
+    reviewed_at: "2026-11-23"
+  on_time_rate:
+    label_uk: "Частка рейсів за розкладом"
+    definition: "Частка спостережень, де затримка не перевищує 3 хвилини і рейс не скасовано."
+    formula: "100 * AVG(CASE WHEN on_time THEN 1 ELSE 0 END)"
+    expression: "round(100.0 * avg(CASE WHEN f.on_time THEN 1.0 ELSE 0.0 END), 2)"
+    unit: "%"
+    additive: false
+    owner: "Служба якості обслуговування"
+    sources: ["fact_trip_stop.on_time", "fact_trip_stop.delay_minutes"]
+    limitations: "Поріг 3 хв зафіксований для навчальної роботи; частка по спостереженнях, не по рейсах."
+    status: active
+    reviewed_at: "2026-11-23"
+  avg_load_factor:
+    label_uk: "Середня завантаженість"
+    definition: "Середня частка використаної місткості транспортного засобу."
+    formula: "AVG(load_factor)"
+    expression: "round(avg(f.load_factor), 3)"
+    unit: "частка 0..1"
+    additive: false
+    owner: "Відділ планування рухомого складу"
+    sources: ["fact_trip_stop.load_factor", "dim_vehicle.capacity"]
+    limitations: "Не сумується; середнє по зупинках може занижувати пікове навантаження."
+    status: active
+    reviewed_at: "2026-11-23"
+  peak_delay_ratio:
+    label_uk: "Співвідношення затримки пік/не-пік"
+    definition: "У скільки разів середня затримка в пікові години більша за затримку поза піком."
+    formula: "AVG(delay_minutes) FILTER (WHERE is_peak) / AVG(delay_minutes) FILTER (WHERE NOT is_peak)"
+    expression: "round(avg(f.delay_minutes) FILTER (WHERE t.is_peak) / nullif(avg(f.delay_minutes) FILTER (WHERE NOT t.is_peak), 0), 3)"
+    unit: "рази"
+    additive: false
+    owner: "Відділ аналітики перевезень"
+    sources: ["fact_trip_stop.delay_minutes", "dim_time.is_peak"]
+    limitations: "Залежить від визначення пікових смуг; не показує причин затримки."
+    requires: ["time"]
+    status: active
+    reviewed_at: "2026-11-23"

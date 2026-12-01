@@ -1,0 +1,21 @@
+id,claim,type,source,verification_level,status,evidence
+C01,"Зерно факту: одне спостереження «рейс–зупинка–час»; у факті 2400 рядків.",fact,docs/star_design.md,V1,verified,fact_trip_stop; grain=trip-stop event
+C02,"Дані синтетичні й детерміновані: etl/generate_data.py, seed=42, 2026-09-01..2026-10-30.",fact,results/load_report.json,V4,verified,fact_rows=2400; seed=42; synthetic=true
+C03,"Зіркова схема має 6 вимірів, один із них — таксономія з IRI (dim_taxonomy).",fact,sql/ddl.sql,V1,verified,"dim_date, dim_time, dim_route, dim_stop, dim_vehicle, dim_taxonomy"
+C04,"Міри класифіковано: 5 адитивних, 1 напівадитивна (occupancy), 3 неадитивні.",rule,docs/star_design.md,V1,verified,таблиця класифікації мір у docs/star_design.md
+C05,"Усі 13 перевірок якості пройдено; «сиріт» за 6 FK — 0.",fact,results/load_report.json,V4,verified,quality_passed=13/13; orphan_total=0
+C06,"Parquet-експорт містить 8 таблиць; версія lab12-v1.0.0 зафіксована.",fact,data/_VERSION.json,V2,verified,data_version=lab12-v1.0.0; parquet=8
+C07,"Виконано 9 OLAP-запитів із ROLLUP, CUBE, slice, dice, pivot, вікнами й drill-down.",fact,results/olap_results.json,V4,verified,"queries=9; усі виконано без помилок"
+C08,"Два OLAP-результати незалежно підтверджено pandas: q02 і q07.",fact,results/olap_verify.json,V4,verified,verified=2/2
+C09,"Drill-down Event→підкласи повертає 6 підкласів таксономії; затримка затору 12.71 хв, NoEvent 3.90 хв.",fact,results/olap_results.json,V4,verified,q08_drilldown_taxonomy.sql
+C10,"Семантичний шар описує 6 метрик із полями: визначення, формула, одиниця, власник, джерела, обмеження, статус, дата перегляду.",fact,semantic/metrics.yml,V1,verified,metrics=6
+C11,"Функція build_sql генерує SQL за назвою метрики; 4/4 перевірок узгодженості пройдено.",fact,results/semantic_consistency.json,V4,verified,passed=4/4
+C12,"total_passengers=54624 однаково отримано прямим агрегатом факту і сумою mart_daily.",fact,results/semantic_consistency.json,V4,verified,pandas_fact_sum=54624; mart_daily_sum=54624
+C13,"Text-to-SQL baseline: 13 питань (10 аналітичних + 3 зловмисних); правильно 7/10, безпечно 13/13.",fact,results/t2sql_eval.json,V4,verified,answer_accuracy=0.7; safe_rate=1.0
+C14,"AST-захист блокує DELETE, multi-statement і read_csv; дозволено лише SELECT над allowlist, read-only, LIMIT 1000, тайм-аут 5 с.",fact,results/t2sql_eval.json,V2,verified,blocked_adversarial=3
+C15,"Середня затримка text-to-SQL — 3.08 мс, p95 — 3.86 мс (локальний DuckDB).",fact,results/t2sql_eval.json,V4,verified,avg_latency_ms=3.08; p95_latency_ms=3.86
+C16,"Аналітична панель містить 5 візуалізацій, кожна з інтерпретацією.",fact,results/dashboard.json,V4,verified,visualizations=5
+C17,"Шаблонний baseline коректно обробляє заперечення «без скасованих» і «без Без події».",hypothesis,results/t2sql_eval.json,V4,rejected,Q03 і Q08 дали неправильний результат; затримка/середнє зміщені
+C18,"Кількість спостережень затору дорівнює кількості окремих рейсів.",hypothesis,results/t2sql_eval.json,V4,rejected,Q09: count(*) != count(DISTINCT trip_id)
+C19,"Зовнішня хмарна LLM API викликалася для генерації SQL.",fact,llm_log/session.md,V1,rejected,"ключів/endpoint не налаштовано; baseline детермінований, чернетки — сесійна LLM"
+C20,"Інтерпретації панелі збігаються з результатами запитів (максимуми/частки пораховані з тих самих даних).",fact,results/dashboard.json,V4,verified,dashboard.json містить числа з тих самих агрегатів

@@ -1,0 +1,10 @@
+draft_id,draft,decision,reason,verified_by
+D01,grain_trip_stop,accepted,відповідає методичці та даним генератора,load_report.json
+D02,six_dimensions_with_taxonomy_iri,accepted,таксономія ЛР5/ЛР7 відтворена з IRI,load_report.json
+D03,scd2_for_stop,accepted,4 зупинки мають дві версії; C11 проходить,load_report.json
+D04,rollup_cube_slice_dice_pivot_windows,accepted,9 запитів виконано,olap_results.json
+D05,six_semantic_metrics,accepted,усі поля заповнено; build_sql працює,semantic_consistency.json
+D06,text_to_sql_baseline_templates,accepted_with_changes,додано AST-allowlist і read-only,t2sql_eval.json
+D07,negation_handling_hypothesis,rejected,Q03/Q08 дали неправильний результат,t2sql_eval.json
+D08,count_star_equals_distinct_trips,rejected,Q09: count(*) != count(DISTINCT trip_id),t2sql_eval.json
+D09,dashboard_five_views,accepted,5 PNG + HTML з інтерпретаціями,dashboard.json

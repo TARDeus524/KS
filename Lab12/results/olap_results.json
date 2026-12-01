@@ -1,0 +1,1199 @@
+{
+  "q01_rollup_month_mode.sql": {
+    "title": "ROLLUP: місяць × тип транспорту",
+    "business_question": "BQ1. Як змінюється пасажиропотік, виручка й затримка за місяцями та типами транспорту?",
+    "sql": "-- BQ1: пасажиропотік, середня затримка й виручка за місяцями та типами транспорту.\n-- Конструкція: ROLLUP (ієрархія рік -> місяць -> тип транспорту).\nSELECT d.year,\n       d.month,\n       d.month_name,\n       r.route_type,\n       sum(f.passengers_boarded)              AS passengers,\n       round(avg(f.delay_minutes), 2)         AS avg_delay_min,\n       round(sum(f.revenue_uah), 2)           AS revenue_uah\nFROM fact_trip_stop f\nJOIN dim_date  d USING (date_key)\nJOIN dim_route r USING (route_key)\nGROUP BY ROLLUP (d.year, d.month, d.month_name, r.route_type)\nORDER BY d.year NULLS LAST, d.month NULLS LAST, r.route_type NULLS LAST;",
+    "columns": [
+      "year",
+      "month",
+      "month_name",
+      "route_type",
+      "passengers",
+      "avg_delay_min",
+      "revenue_uah"
+    ],
+    "rows": [
+      {
+        "year": 2026,
+        "month": 9,
+        "month_name": "вересень",
+        "route_type": "bus",
+        "passengers": 11588.0,
+        "avg_delay_min": 6.32,
+        "revenue_uah": 139056.0
+      },
+      {
+        "year": 2026,
+        "month": 9,
+        "month_name": "вересень",
+        "route_type": "tram",
+        "passengers": 6375.0,
+        "avg_delay_min": 6.83,
+        "revenue_uah": 63750.0
+      },
+      {
+        "year": 2026,
+        "month": 9,
+        "month_name": "вересень",
+        "route_type": "trolleybus",
+        "passengers": 9204.0,
+        "avg_delay_min": 6.28,
+        "revenue_uah": 92040.0
+      },
+      {
+        "year": 2026,
+        "month": 9,
+        "month_name": NaN,
+        "route_type": NaN,
+        "passengers": 27167.0,
+        "avg_delay_min": 6.43,
+        "revenue_uah": 294846.0
+      },
+      {
+        "year": 2026,
+        "month": 9,
+        "month_name": "вересень",
+        "route_type": NaN,
+        "passengers": 27167.0,
+        "avg_delay_min": 6.43,
+        "revenue_uah": 294846.0
+      },
+      {
+        "year": 2026,
+        "month": 10,
+        "month_name": "жовтень",
+        "route_type": "bus",
+        "passengers": 11594.0,
+        "avg_delay_min": 6.41,
+        "revenue_uah": 139128.0
+      },
+      {
+        "year": 2026,
+        "month": 10,
+        "month_name": "жовтень",
+        "route_type": "tram",
+        "passengers": 6679.0,
+        "avg_delay_min": 6.88,
+        "revenue_uah": 66790.0
+      },
+      {
+        "year": 2026,
+        "month": 10,
+        "month_name": "жовтень",
+        "route_type": "trolleybus",
+        "passengers": 9184.0,
+        "avg_delay_min": 6.55,
+        "revenue_uah": 91840.0
+      },
+      {
+        "year": 2026,
+        "month": 10,
+        "month_name": NaN,
+        "route_type": NaN,
+        "passengers": 27457.0,
+        "avg_delay_min": 6.57,
+        "revenue_uah": 297758.0
+      },
+      {
+        "year": 2026,
+        "month": 10,
+        "month_name": "жовтень",
+        "route_type": NaN,
+        "passengers": 27457.0,
+        "avg_delay_min": 6.57,
+        "revenue_uah": 297758.0
+      },
+      {
+        "year": 2026,
+        "month": null,
+        "month_name": NaN,
+        "route_type": NaN,
+        "passengers": 54624.0,
+        "avg_delay_min": 6.5,
+        "revenue_uah": 592604.0
+      },
+      {
+        "year": null,
+        "month": null,
+        "month_name": NaN,
+        "route_type": NaN,
+        "passengers": 54624.0,
+        "avg_delay_min": 6.5,
+        "revenue_uah": 592604.0
+      }
+    ],
+    "interpretation": "Деталізовані рядки дають 27167 пасажирів за вересень і 27457 за жовтень; найвища середня затримка — 6.88 хв у «жовтень / tram». Підсумкові рядки ROLLUP з `NULL` показують агрегати вищого рівня й не дублюють деталі."
+  },
+  "q02_cube_district_timeband.sql": {
+    "title": "CUBE: район × часова смуга",
+    "business_question": "BQ2. Де (район × часова смуга) найбільші середні затримки?",
+    "sql": "-- BQ2: середня затримка й пасажири за районами та часовими смугами.\n-- Конструкція: CUBE (район x часова смуга), разом з підсумками ALL.\nSELECT coalesce(s.district, 'ALL')        AS district,\n       coalesce(t.time_band, 'ALL')       AS time_band,\n       round(avg(f.delay_minutes), 2)     AS avg_delay_min,\n       sum(f.passengers_boarded)          AS passengers,\n       count(*)                           AS observations\nFROM fact_trip_stop f\nJOIN dim_stop s USING (stop_key)\nJOIN dim_time t USING (time_key)\nGROUP BY CUBE (s.district, t.time_band)\nORDER BY district, time_band;",
+    "columns": [
+      "district",
+      "time_band",
+      "avg_delay_min",
+      "passengers",
+      "observations"
+    ],
+    "rows": [
+      {
+        "district": "ALL",
+        "time_band": "ALL",
+        "avg_delay_min": 6.5,
+        "passengers": 54624.0,
+        "observations": 2400
+      },
+      {
+        "district": "ALL",
+        "time_band": "night",
+        "avg_delay_min": 3.91,
+        "passengers": 5222.0,
+        "observations": 600
+      },
+      {
+        "district": "ALL",
+        "time_band": "offpeak",
+        "avg_delay_min": 4.78,
+        "passengers": 11700.0,
+        "observations": 600
+      },
+      {
+        "district": "ALL",
+        "time_band": "peak_am",
+        "avg_delay_min": 8.18,
+        "passengers": 18189.0,
+        "observations": 600
+      },
+      {
+        "district": "ALL",
+        "time_band": "peak_pm",
+        "avg_delay_min": 9.12,
+        "passengers": 19513.0,
+        "observations": 600
+      },
+      {
+        "district": "Галицький",
+        "time_band": "ALL",
+        "avg_delay_min": 6.49,
+        "passengers": 11828.0,
+        "observations": 530
+      },
+      {
+        "district": "Галицький",
+        "time_band": "night",
+        "avg_delay_min": 3.82,
+        "passengers": 1142.0,
+        "observations": 129
+      },
+      {
+        "district": "Галицький",
+        "time_band": "offpeak",
+        "avg_delay_min": 4.73,
+        "passengers": 2490.0,
+        "observations": 133
+      },
+      {
+        "district": "Галицький",
+        "time_band": "peak_am",
+        "avg_delay_min": 7.84,
+        "passengers": 3852.0,
+        "observations": 130
+      },
+      {
+        "district": "Галицький",
+        "time_band": "peak_pm",
+        "avg_delay_min": 9.41,
+        "passengers": 4344.0,
+        "observations": 138
+      },
+      {
+        "district": "Залізничний",
+        "time_band": "ALL",
+        "avg_delay_min": 6.61,
+        "passengers": 6529.0,
+        "observations": 281
+      },
+      {
+        "district": "Залізничний",
+        "time_band": "night",
+        "avg_delay_min": 4.22,
+        "passengers": 580.0,
+        "observations": 70
+      },
+      {
+        "district": "Залізничний",
+        "time_band": "offpeak",
+        "avg_delay_min": 4.84,
+        "passengers": 1461.0,
+        "observations": 70
+      },
+      {
+        "district": "Залізничний",
+        "time_band": "peak_am",
+        "avg_delay_min": 8.33,
+        "passengers": 2085.0,
+        "observations": 70
+      },
+      {
+        "district": "Залізничний",
+        "time_band": "peak_pm",
+        "avg_delay_min": 9.04,
+        "passengers": 2403.0,
+        "observations": 71
+      },
+      {
+        "district": "Личаківський",
+        "time_band": "ALL",
+        "avg_delay_min": 6.51,
+        "passengers": 9934.0,
+        "observations": 426
+      },
+      {
+        "district": "Личаківський",
+        "time_band": "night",
+        "avg_delay_min": 4.03,
+        "passengers": 915.0,
+        "observations": 102
+      },
+      {
+        "district": "Личаківський",
+        "time_band": "offpeak",
+        "avg_delay_min": 4.85,
+        "passengers": 2163.0,
+        "observations": 112
+      },
+      {
+        "district": "Личаківський",
+        "time_band": "peak_am",
+        "avg_delay_min": 8.42,
+        "passengers": 3148.0,
+        "observations": 101
+      },
+      {
+        "district": "Личаківський",
+        "time_band": "peak_pm",
+        "avg_delay_min": 8.71,
+        "passengers": 3708.0,
+        "observations": 111
+      },
+      {
+        "district": "Сихівський",
+        "time_band": "ALL",
+        "avg_delay_min": 6.29,
+        "passengers": 5973.0,
+        "observations": 274
+      },
+      {
+        "district": "Сихівський",
+        "time_band": "night",
+        "avg_delay_min": 3.6,
+        "passengers": 642.0,
+        "observations": 80
+      },
+      {
+        "district": "Сихівський",
+        "time_band": "offpeak",
+        "avg_delay_min": 4.78,
+        "passengers": 1204.0,
+        "observations": 61
+      },
+      {
+        "district": "Сихівський",
+        "time_band": "peak_am",
+        "avg_delay_min": 8.13,
+        "passengers": 1930.0,
+        "observations": 66
+      },
+      {
+        "district": "Сихівський",
+        "time_band": "peak_pm",
+        "avg_delay_min": 9.05,
+        "passengers": 2197.0,
+        "observations": 67
+      },
+      {
+        "district": "Франківський",
+        "time_band": "ALL",
+        "avg_delay_min": 6.57,
+        "passengers": 11141.0,
+        "observations": 480
+      },
+      {
+        "district": "Франківський",
+        "time_band": "night",
+        "avg_delay_min": 3.95,
+        "passengers": 1103.0,
+        "observations": 119
+      },
+      {
+        "district": "Франківський",
+        "time_band": "offpeak",
+        "avg_delay_min": 5.14,
+        "passengers": 2300.0,
+        "observations": 119
+      },
+      {
+        "district": "Франківський",
+        "time_band": "peak_am",
+        "avg_delay_min": 8.12,
+        "passengers": 4029.0,
+        "observations": 130
+      },
+      {
+        "district": "Франківський",
+        "time_band": "peak_pm",
+        "avg_delay_min": 9.08,
+        "passengers": 3709.0,
+        "observations": 112
+      },
+      {
+        "district": "Шевченківський",
+        "time_band": "ALL",
+        "avg_delay_min": 6.48,
+        "passengers": 9219.0,
+        "observations": 409
+      },
+      {
+        "district": "Шевченківський",
+        "time_band": "night",
+        "avg_delay_min": 3.91,
+        "passengers": 840.0,
+        "observations": 100
+      },
+      {
+        "district": "Шевченківський",
+        "time_band": "offpeak",
+        "avg_delay_min": 4.32,
+        "passengers": 2082.0,
+        "observations": 105
+      },
+      {
+        "district": "Шевченківський",
+        "time_band": "peak_am",
+        "avg_delay_min": 8.37,
+        "passengers": 3145.0,
+        "observations": 103
+      },
+      {
+        "district": "Шевченківський",
+        "time_band": "peak_pm",
+        "avg_delay_min": 9.33,
+        "passengers": 3152.0,
+        "observations": 101
+      }
+    ],
+    "interpretation": "Найгірша клітинка — Галицький / peak_pm: 9.41 хв. CUBE додає підсумки по районах, смугах і загальний рядок ALL/ALL (54624 пасажирів, 6.50 хв)."
+  },
+  "q03_slice_peak_workdays.sql": {
+    "title": "Slice: пікові робочі дні вересня",
+    "business_question": "BQ3. Які маршрути в пікові години робочих днів вересня мають найбільшу затримку?",
+    "sql": "-- BQ3: slice — пікові години робочих днів вересня; топ-5 маршрутів за затримкою.\n-- Конструкція: slice двома предикатами (період + is_peak) і NOT is_weekend.\nSELECT r.route_label,\n       r.route_type,\n       count(*)                           AS observations,\n       round(avg(f.delay_minutes), 2)     AS avg_delay_min,\n       sum(f.passengers_boarded)          AS passengers\nFROM fact_trip_stop f\nJOIN dim_date d USING (date_key)\nJOIN dim_time t USING (time_key)\nJOIN dim_route r USING (route_key)\nWHERE d.date BETWEEN DATE '2026-09-01' AND DATE '2026-09-30'\n  AND NOT d.is_weekend\n  AND t.is_peak\nGROUP BY r.route_label, r.route_type\nORDER BY avg_delay_min DESC\nLIMIT 5;",
+    "columns": [
+      "route_label",
+      "route_type",
+      "observations",
+      "avg_delay_min",
+      "passengers"
+    ],
+    "rows": [
+      {
+        "route_label": "Тролейбус №30",
+        "route_type": "trolleybus",
+        "observations": 36,
+        "avg_delay_min": 10.91,
+        "passengers": 1158.0
+      },
+      {
+        "route_label": "Трамвай №8",
+        "route_type": "tram",
+        "observations": 50,
+        "avg_delay_min": 9.25,
+        "passengers": 1590.0
+      },
+      {
+        "route_label": "Автобус №41",
+        "route_type": "bus",
+        "observations": 32,
+        "avg_delay_min": 9.12,
+        "passengers": 1045.0
+      },
+      {
+        "route_label": "Автобус №53",
+        "route_type": "bus",
+        "observations": 46,
+        "avg_delay_min": 8.81,
+        "passengers": 1407.0
+      },
+      {
+        "route_label": "Автобус №25",
+        "route_type": "bus",
+        "observations": 29,
+        "avg_delay_min": 8.49,
+        "passengers": 885.0
+      }
+    ],
+    "interpretation": "Після slice (вересень, робочі дні, is_peak) лідер за затримкою — «Тролейбус №30» (10.91 хв на 36 спостереженнях). Slice звужує куб до релевантного зрізу, не змінюючи зерно."
+  },
+  "q04_dice_transport_district_event.sql": {
+    "title": "Dice: транспорт × райони × класи подій",
+    "business_question": "BQ4. Як затримка залежить від району, типу транспорту й класу події (затор/ремонт)?",
+    "sql": "-- BQ4: dice — автобуси й трамваї, пікові смуги, три райони, події затор/ремонт.\n-- Конструкція: dice (три незалежні множини значень у WHERE).\nSELECT s.district,\n       r.route_type,\n       x.label_uk                         AS event_class,\n       count(*)                           AS observations,\n       round(avg(f.delay_minutes), 2)     AS avg_delay_min,\n       sum(f.passengers_boarded)          AS passengers\nFROM fact_trip_stop f\nJOIN dim_stop s USING (stop_key)\nJOIN dim_route r USING (route_key)\nJOIN dim_time t USING (time_key)\nJOIN dim_taxonomy x USING (taxonomy_key)\nWHERE r.route_type IN ('bus', 'tram')\n  AND t.time_band IN ('peak_am', 'peak_pm')\n  AND s.district IN ('Галицький', 'Сихівський', 'Залізничний')\n  AND x.taxonomy_id IN ('Congestion', 'Roadwork')\nGROUP BY s.district, r.route_type, x.label_uk\nORDER BY avg_delay_min DESC;",
+    "columns": [
+      "district",
+      "route_type",
+      "event_class",
+      "observations",
+      "avg_delay_min",
+      "passengers"
+    ],
+    "rows": [
+      {
+        "district": "Залізничний",
+        "route_type": "tram",
+        "event_class": "Затор",
+        "observations": 5,
+        "avg_delay_min": 16.44,
+        "passengers": 108.0
+      },
+      {
+        "district": "Галицький",
+        "route_type": "bus",
+        "event_class": "Затор",
+        "observations": 18,
+        "avg_delay_min": 15.75,
+        "passengers": 509.0
+      },
+      {
+        "district": "Сихівський",
+        "route_type": "bus",
+        "event_class": "Затор",
+        "observations": 8,
+        "avg_delay_min": 15.19,
+        "passengers": 236.0
+      },
+      {
+        "district": "Галицький",
+        "route_type": "tram",
+        "event_class": "Затор",
+        "observations": 13,
+        "avg_delay_min": 14.43,
+        "passengers": 434.0
+      },
+      {
+        "district": "Сихівський",
+        "route_type": "tram",
+        "event_class": "Затор",
+        "observations": 2,
+        "avg_delay_min": 14.35,
+        "passengers": 54.0
+      },
+      {
+        "district": "Залізничний",
+        "route_type": "bus",
+        "event_class": "Затор",
+        "observations": 7,
+        "avg_delay_min": 13.6,
+        "passengers": 220.0
+      },
+      {
+        "district": "Сихівський",
+        "route_type": "bus",
+        "event_class": "Ремонт дороги",
+        "observations": 5,
+        "avg_delay_min": 12.02,
+        "passengers": 124.0
+      },
+      {
+        "district": "Галицький",
+        "route_type": "tram",
+        "event_class": "Ремонт дороги",
+        "observations": 3,
+        "avg_delay_min": 11.63,
+        "passengers": 100.0
+      },
+      {
+        "district": "Залізничний",
+        "route_type": "bus",
+        "event_class": "Ремонт дороги",
+        "observations": 5,
+        "avg_delay_min": 10.84,
+        "passengers": 121.0
+      },
+      {
+        "district": "Галицький",
+        "route_type": "bus",
+        "event_class": "Ремонт дороги",
+        "observations": 7,
+        "avg_delay_min": 10.37,
+        "passengers": 215.0
+      },
+      {
+        "district": "Залізничний",
+        "route_type": "tram",
+        "event_class": "Ремонт дороги",
+        "observations": 6,
+        "avg_delay_min": 9.42,
+        "passengers": 148.0
+      },
+      {
+        "district": "Сихівський",
+        "route_type": "tram",
+        "event_class": "Ремонт дороги",
+        "observations": 2,
+        "avg_delay_min": 9.15,
+        "passengers": 47.0
+      }
+    ],
+    "interpretation": "Dice по трьох осях (тип транспорту, район, клас події) показує максимум у Залізничний / tram / «Затор» — 16.44 хв. Затори дають вищу затримку, ніж ремонти, у всіх показаних районах."
+  },
+  "q05_pivot_month_mode.sql": {
+    "title": "Pivot: місяці × типи транспорту",
+    "business_question": "BQ1. Скільки пасажирів перевіз кожен тип транспорту за місяць?",
+    "sql": "-- BQ1 (pivot): пасажири за місяцями, стовпці — типи транспорту.\n-- Конструкція: умовні агрегати (PIVOT у явному вигляді).\nSELECT d.month,\n       d.month_name,\n       sum(f.passengers_boarded) FILTER (WHERE r.route_type = 'bus')        AS bus,\n       sum(f.passengers_boarded) FILTER (WHERE r.route_type = 'tram')       AS tram,\n       sum(f.passengers_boarded) FILTER (WHERE r.route_type = 'trolleybus') AS trolleybus,\n       sum(f.passengers_boarded)                                            AS total\nFROM fact_trip_stop f\nJOIN dim_date  d USING (date_key)\nJOIN dim_route r USING (route_key)\nGROUP BY d.month, d.month_name\nORDER BY d.month;",
+    "columns": [
+      "month",
+      "month_name",
+      "bus",
+      "tram",
+      "trolleybus",
+      "total"
+    ],
+    "rows": [
+      {
+        "month": 9,
+        "month_name": "вересень",
+        "bus": 11588.0,
+        "tram": 6375.0,
+        "trolleybus": 9204.0,
+        "total": 27167.0
+      },
+      {
+        "month": 10,
+        "month_name": "жовтень",
+        "bus": 11594.0,
+        "tram": 6679.0,
+        "trolleybus": 9184.0,
+        "total": 27457.0
+      }
+    ],
+    "interpretation": "Pivot перетворює типи транспорту на стовпці: у жовтні автобуси — 42.2 %, трамваї — 24.3 %, тролейбуси — 33.4 % пасажирів."
+  },
+  "q06_window_daily_moving.sql": {
+    "title": "Вікна: накопичення та 7-денне ковзне середнє",
+    "business_question": "BQ6. Яка динаміка денного пасажиропотоку та 7-денного ковзного середнього затримки?",
+    "sql": "-- BQ6: денний пасажиропотік, накопичувальний підсумок і 7-денне ковзне середнє затримки.\n-- Конструкції: вікно ROWS UNBOUNDED PRECEDING (накопичення) і ROWS 6 PRECEDING (moving average).\nWITH daily AS (\n    SELECT d.date,\n           sum(f.passengers_boarded)       AS passengers,\n           round(avg(f.delay_minutes), 2)  AS avg_delay_min\n    FROM fact_trip_stop f\n    JOIN dim_date d USING (date_key)\n    GROUP BY d.date\n)\nSELECT date,\n       passengers,\n       sum(passengers) OVER (ORDER BY date\n                             ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS cumulative_passengers,\n       round(avg(avg_delay_min) OVER (ORDER BY date\n                                      ROWS BETWEEN 6 PRECEDING AND CURRENT ROW), 2) AS ma7_delay_min\nFROM daily\nORDER BY date;",
+    "columns": [
+      "date",
+      "passengers",
+      "cumulative_passengers",
+      "ma7_delay_min"
+    ],
+    "rows": [
+      {
+        "date": "2026-09-01",
+        "passengers": 969.0,
+        "cumulative_passengers": 969.0,
+        "ma7_delay_min": 6.73
+      },
+      {
+        "date": "2026-09-02",
+        "passengers": 928.0,
+        "cumulative_passengers": 1897.0,
+        "ma7_delay_min": 6.05
+      },
+      {
+        "date": "2026-09-03",
+        "passengers": 957.0,
+        "cumulative_passengers": 2854.0,
+        "ma7_delay_min": 6.03
+      },
+      {
+        "date": "2026-09-04",
+        "passengers": 996.0,
+        "cumulative_passengers": 3850.0,
+        "ma7_delay_min": 5.95
+      },
+      {
+        "date": "2026-09-05",
+        "passengers": 783.0,
+        "cumulative_passengers": 4633.0,
+        "ma7_delay_min": 6.01
+      },
+      {
+        "date": "2026-09-06",
+        "passengers": 768.0,
+        "cumulative_passengers": 5401.0,
+        "ma7_delay_min": 6.12
+      },
+      {
+        "date": "2026-09-07",
+        "passengers": 1058.0,
+        "cumulative_passengers": 6459.0,
+        "ma7_delay_min": 6.08
+      },
+      {
+        "date": "2026-09-08",
+        "passengers": 930.0,
+        "cumulative_passengers": 7389.0,
+        "ma7_delay_min": 6.03
+      },
+      {
+        "date": "2026-09-09",
+        "passengers": 870.0,
+        "cumulative_passengers": 8259.0,
+        "ma7_delay_min": 6.26
+      },
+      {
+        "date": "2026-09-10",
+        "passengers": 900.0,
+        "cumulative_passengers": 9159.0,
+        "ma7_delay_min": 6.4
+      },
+      {
+        "date": "2026-09-11",
+        "passengers": 975.0,
+        "cumulative_passengers": 10134.0,
+        "ma7_delay_min": 6.42
+      },
+      {
+        "date": "2026-09-12",
+        "passengers": 798.0,
+        "cumulative_passengers": 10932.0,
+        "ma7_delay_min": 6.33
+      },
+      {
+        "date": "2026-09-13",
+        "passengers": 653.0,
+        "cumulative_passengers": 11585.0,
+        "ma7_delay_min": 6.36
+      },
+      {
+        "date": "2026-09-14",
+        "passengers": 965.0,
+        "cumulative_passengers": 12550.0,
+        "ma7_delay_min": 6.37
+      },
+      {
+        "date": "2026-09-15",
+        "passengers": 993.0,
+        "cumulative_passengers": 13543.0,
+        "ma7_delay_min": 6.61
+      },
+      {
+        "date": "2026-09-16",
+        "passengers": 869.0,
+        "cumulative_passengers": 14412.0,
+        "ma7_delay_min": 6.51
+      },
+      {
+        "date": "2026-09-17",
+        "passengers": 935.0,
+        "cumulative_passengers": 15347.0,
+        "ma7_delay_min": 6.5
+      },
+      {
+        "date": "2026-09-18",
+        "passengers": 1007.0,
+        "cumulative_passengers": 16354.0,
+        "ma7_delay_min": 6.55
+      },
+      {
+        "date": "2026-09-19",
+        "passengers": 748.0,
+        "cumulative_passengers": 17102.0,
+        "ma7_delay_min": 6.72
+      },
+      {
+        "date": "2026-09-20",
+        "passengers": 807.0,
+        "cumulative_passengers": 17909.0,
+        "ma7_delay_min": 6.77
+      },
+      {
+        "date": "2026-09-21",
+        "passengers": 909.0,
+        "cumulative_passengers": 18818.0,
+        "ma7_delay_min": 6.9
+      },
+      {
+        "date": "2026-09-22",
+        "passengers": 865.0,
+        "cumulative_passengers": 19683.0,
+        "ma7_delay_min": 6.49
+      },
+      {
+        "date": "2026-09-23",
+        "passengers": 1002.0,
+        "cumulative_passengers": 20685.0,
+        "ma7_delay_min": 6.51
+      },
+      {
+        "date": "2026-09-24",
+        "passengers": 949.0,
+        "cumulative_passengers": 21634.0,
+        "ma7_delay_min": 6.38
+      },
+      {
+        "date": "2026-09-25",
+        "passengers": 918.0,
+        "cumulative_passengers": 22552.0,
+        "ma7_delay_min": 6.38
+      },
+      {
+        "date": "2026-09-26",
+        "passengers": 754.0,
+        "cumulative_passengers": 23306.0,
+        "ma7_delay_min": 6.42
+      },
+      {
+        "date": "2026-09-27",
+        "passengers": 853.0,
+        "cumulative_passengers": 24159.0,
+        "ma7_delay_min": 6.41
+      },
+      {
+        "date": "2026-09-28",
+        "passengers": 965.0,
+        "cumulative_passengers": 25124.0,
+        "ma7_delay_min": 6.33
+      },
+      {
+        "date": "2026-09-29",
+        "passengers": 1052.0,
+        "cumulative_passengers": 26176.0,
+        "ma7_delay_min": 6.43
+      },
+      {
+        "date": "2026-09-30",
+        "passengers": 991.0,
+        "cumulative_passengers": 27167.0,
+        "ma7_delay_min": 6.53
+      },
+      {
+        "date": "2026-10-01",
+        "passengers": 965.0,
+        "cumulative_passengers": 28132.0,
+        "ma7_delay_min": 6.46
+      },
+      {
+        "date": "2026-10-02",
+        "passengers": 945.0,
+        "cumulative_passengers": 29077.0,
+        "ma7_delay_min": 6.43
+      },
+      {
+        "date": "2026-10-03",
+        "passengers": 767.0,
+        "cumulative_passengers": 29844.0,
+        "ma7_delay_min": 6.47
+      },
+      {
+        "date": "2026-10-04",
+        "passengers": 790.0,
+        "cumulative_passengers": 30634.0,
+        "ma7_delay_min": 6.6
+      },
+      {
+        "date": "2026-10-05",
+        "passengers": 938.0,
+        "cumulative_passengers": 31572.0,
+        "ma7_delay_min": 6.72
+      },
+      {
+        "date": "2026-10-06",
+        "passengers": 921.0,
+        "cumulative_passengers": 32493.0,
+        "ma7_delay_min": 6.75
+      },
+      {
+        "date": "2026-10-07",
+        "passengers": 972.0,
+        "cumulative_passengers": 33465.0,
+        "ma7_delay_min": 6.52
+      },
+      {
+        "date": "2026-10-08",
+        "passengers": 902.0,
+        "cumulative_passengers": 34367.0,
+        "ma7_delay_min": 6.43
+      },
+      {
+        "date": "2026-10-09",
+        "passengers": 926.0,
+        "cumulative_passengers": 35293.0,
+        "ma7_delay_min": 6.61
+      },
+      {
+        "date": "2026-10-10",
+        "passengers": 850.0,
+        "cumulative_passengers": 36143.0,
+        "ma7_delay_min": 6.51
+      },
+      {
+        "date": "2026-10-11",
+        "passengers": 902.0,
+        "cumulative_passengers": 37045.0,
+        "ma7_delay_min": 6.52
+      },
+      {
+        "date": "2026-10-12",
+        "passengers": 748.0,
+        "cumulative_passengers": 37793.0,
+        "ma7_delay_min": 6.65
+      },
+      {
+        "date": "2026-10-13",
+        "passengers": 985.0,
+        "cumulative_passengers": 38778.0,
+        "ma7_delay_min": 6.78
+      },
+      {
+        "date": "2026-10-14",
+        "passengers": 976.0,
+        "cumulative_passengers": 39754.0,
+        "ma7_delay_min": 6.96
+      },
+      {
+        "date": "2026-10-15",
+        "passengers": 911.0,
+        "cumulative_passengers": 40665.0,
+        "ma7_delay_min": 7.17
+      },
+      {
+        "date": "2026-10-16",
+        "passengers": 922.0,
+        "cumulative_passengers": 41587.0,
+        "ma7_delay_min": 6.89
+      },
+      {
+        "date": "2026-10-17",
+        "passengers": 795.0,
+        "cumulative_passengers": 42382.0,
+        "ma7_delay_min": 6.89
+      },
+      {
+        "date": "2026-10-18",
+        "passengers": 835.0,
+        "cumulative_passengers": 43217.0,
+        "ma7_delay_min": 6.76
+      },
+      {
+        "date": "2026-10-19",
+        "passengers": 893.0,
+        "cumulative_passengers": 44110.0,
+        "ma7_delay_min": 6.63
+      },
+      {
+        "date": "2026-10-20",
+        "passengers": 1025.0,
+        "cumulative_passengers": 45135.0,
+        "ma7_delay_min": 6.66
+      },
+      {
+        "date": "2026-10-21",
+        "passengers": 992.0,
+        "cumulative_passengers": 46127.0,
+        "ma7_delay_min": 6.6
+      },
+      {
+        "date": "2026-10-22",
+        "passengers": 981.0,
+        "cumulative_passengers": 47108.0,
+        "ma7_delay_min": 6.49
+      },
+      {
+        "date": "2026-10-23",
+        "passengers": 1004.0,
+        "cumulative_passengers": 48112.0,
+        "ma7_delay_min": 6.79
+      },
+      {
+        "date": "2026-10-24",
+        "passengers": 859.0,
+        "cumulative_passengers": 48971.0,
+        "ma7_delay_min": 6.78
+      },
+      {
+        "date": "2026-10-25",
+        "passengers": 764.0,
+        "cumulative_passengers": 49735.0,
+        "ma7_delay_min": 6.61
+      },
+      {
+        "date": "2026-10-26",
+        "passengers": 1042.0,
+        "cumulative_passengers": 50777.0,
+        "ma7_delay_min": 6.58
+      },
+      {
+        "date": "2026-10-27",
+        "passengers": 934.0,
+        "cumulative_passengers": 51711.0,
+        "ma7_delay_min": 6.43
+      },
+      {
+        "date": "2026-10-28",
+        "passengers": 872.0,
+        "cumulative_passengers": 52583.0,
+        "ma7_delay_min": 6.37
+      },
+      {
+        "date": "2026-10-29",
+        "passengers": 1108.0,
+        "cumulative_passengers": 53691.0,
+        "ma7_delay_min": 6.34
+      },
+      {
+        "date": "2026-10-30",
+        "passengers": 933.0,
+        "cumulative_passengers": 54624.0,
+        "ma7_delay_min": 6.25
+      }
+    ],
+    "interpretation": "Накопичувальний підсумок за 60 днів — 54624 пасажирів. Пік 7-денного ковзного середнього затримки — 7.17 хв (2026-10-15 00:00:00); вікно згладжує добові коливання, але не усуває тижневий цикл."
+  },
+  "q07_rank_routes_month.sql": {
+    "title": "Вікна: RANK маршрутів у місяці",
+    "business_question": "BQ5. Які топ-5 маршрутів за пасажирами в кожному місяці?",
+    "sql": "-- BQ5: топ-5 маршрутів за пасажирами в кожному місяці (ранг + частка).\n-- Конструкція: RANK() OVER (PARTITION BY рік, місяць ORDER BY пасажири DESC).\nWITH monthly AS (\n    SELECT d.year,\n           d.month,\n           d.month_name,\n           r.route_label,\n           sum(f.passengers_boarded) AS passengers,\n           sum(f.revenue_uah)        AS revenue_uah\n    FROM fact_trip_stop f\n    JOIN dim_date  d USING (date_key)\n    JOIN dim_route r USING (route_key)\n    GROUP BY d.year, d.month, d.month_name, r.route_label\n), ranked AS (\n    SELECT *,\n           RANK() OVER (PARTITION BY year, month ORDER BY passengers DESC) AS rnk,\n           round(100.0 * passengers / sum(passengers) OVER (PARTITION BY year, month), 2) AS share_pct\n    FROM monthly\n)\nSELECT year, month, month_name, rnk, route_label, passengers, revenue_uah, share_pct\nFROM ranked\nWHERE rnk <= 5\nORDER BY year, month, rnk;",
+    "columns": [
+      "year",
+      "month",
+      "month_name",
+      "rnk",
+      "route_label",
+      "passengers",
+      "revenue_uah",
+      "share_pct"
+    ],
+    "rows": [
+      {
+        "year": 2026,
+        "month": 9,
+        "month_name": "вересень",
+        "rnk": 1,
+        "route_label": "Трамвай №8",
+        "passengers": 2611.0,
+        "revenue_uah": 26110.0,
+        "share_pct": 9.61
+      },
+      {
+        "year": 2026,
+        "month": 9,
+        "month_name": "вересень",
+        "rnk": 2,
+        "route_label": "Тролейбус №33",
+        "passengers": 2593.0,
+        "revenue_uah": 25930.0,
+        "share_pct": 9.54
+      },
+      {
+        "year": 2026,
+        "month": 9,
+        "month_name": "вересень",
+        "rnk": 3,
+        "route_label": "Автобус №9",
+        "passengers": 2556.0,
+        "revenue_uah": 30672.0,
+        "share_pct": 9.41
+      },
+      {
+        "year": 2026,
+        "month": 9,
+        "month_name": "вересень",
+        "rnk": 4,
+        "route_label": "Автобус №53",
+        "passengers": 2454.0,
+        "revenue_uah": 29448.0,
+        "share_pct": 9.03
+      },
+      {
+        "year": 2026,
+        "month": 9,
+        "month_name": "вересень",
+        "rnk": 5,
+        "route_label": "Тролейбус №22",
+        "passengers": 2417.0,
+        "revenue_uah": 24170.0,
+        "share_pct": 8.9
+      },
+      {
+        "year": 2026,
+        "month": 10,
+        "month_name": "жовтень",
+        "rnk": 1,
+        "route_label": "Тролейбус №24",
+        "passengers": 2739.0,
+        "revenue_uah": 27390.0,
+        "share_pct": 9.98
+      },
+      {
+        "year": 2026,
+        "month": 10,
+        "month_name": "жовтень",
+        "rnk": 2,
+        "route_label": "Автобус №35",
+        "passengers": 2527.0,
+        "revenue_uah": 30324.0,
+        "share_pct": 9.2
+      },
+      {
+        "year": 2026,
+        "month": 10,
+        "month_name": "жовтень",
+        "rnk": 3,
+        "route_label": "Тролейбус №33",
+        "passengers": 2398.0,
+        "revenue_uah": 23980.0,
+        "share_pct": 8.73
+      },
+      {
+        "year": 2026,
+        "month": 10,
+        "month_name": "жовтень",
+        "rnk": 4,
+        "route_label": "Автобус №41",
+        "passengers": 2361.0,
+        "revenue_uah": 28332.0,
+        "share_pct": 8.6
+      },
+      {
+        "year": 2026,
+        "month": 10,
+        "month_name": "жовтень",
+        "rnk": 5,
+        "route_label": "Трамвай №2",
+        "passengers": 2307.0,
+        "revenue_uah": 23070.0,
+        "share_pct": 8.4
+      }
+    ],
+    "interpretation": "RANK у межах місяця: у вересні лідер — «Трамвай №8» (2611 пасажирів, 9.61 %), у жовтні — «Тролейбус №24» (2739). Ранг і частка рахуються вікнами без повторного сканування таблиці."
+  },
+  "q08_drilldown_taxonomy.sql": {
+    "title": "Drill-down таксономії: Event → підкласи",
+    "business_question": "BQ4. Які класи подій на мережі дають найбільшу затримку?",
+    "sql": "-- BQ4: drill-down таксономії «клас Event -> підкласи» з кількістю й затримкою.\n-- Конструкція: self-join виміру таксономії за parent_id (IRI-ієрархія ЛР5/ЛР7).\nWITH leaf AS (\n    SELECT x.taxonomy_id,\n           x.label_uk,\n           x.iri,\n           x.parent_id,\n           count(*)                        AS observations,\n           round(avg(f.delay_minutes), 2)  AS avg_delay_min,\n           sum(f.passengers_boarded)       AS passengers\n    FROM fact_trip_stop f\n    JOIN dim_taxonomy x USING (taxonomy_key)\n    GROUP BY x.taxonomy_id, x.label_uk, x.iri, x.parent_id\n)\nSELECT p.taxonomy_id   AS class_id,\n       p.label_uk      AS class_label,\n       p.iri           AS class_iri,\n       l.taxonomy_id   AS subclass_id,\n       l.label_uk      AS subclass_label,\n       l.observations,\n       l.avg_delay_min,\n       l.passengers\nFROM leaf l\nJOIN dim_taxonomy p ON l.parent_id = p.taxonomy_id\nWHERE p.taxonomy_id = 'Event'\nORDER BY l.observations DESC;",
+    "columns": [
+      "class_id",
+      "class_label",
+      "class_iri",
+      "subclass_id",
+      "subclass_label",
+      "observations",
+      "avg_delay_min",
+      "passengers"
+    ],
+    "rows": [
+      {
+        "class_id": "Event",
+        "class_label": "Подія",
+        "class_iri": "https://knowledge.uni.lviv.ua/mobility#Event",
+        "subclass_id": "NoEvent",
+        "subclass_label": "Без події",
+        "observations": 1437,
+        "avg_delay_min": 3.9,
+        "passengers": 32567.0
+      },
+      {
+        "class_id": "Event",
+        "class_label": "Подія",
+        "class_iri": "https://knowledge.uni.lviv.ua/mobility#Event",
+        "subclass_id": "Congestion",
+        "subclass_label": "Затор",
+        "observations": 322,
+        "avg_delay_min": 12.71,
+        "passengers": 7183.0
+      },
+      {
+        "class_id": "Event",
+        "class_label": "Подія",
+        "class_iri": "https://knowledge.uni.lviv.ua/mobility#Event",
+        "subclass_id": "Roadwork",
+        "subclass_label": "Ремонт дороги",
+        "observations": 211,
+        "avg_delay_min": 8.44,
+        "passengers": 4649.0
+      },
+      {
+        "class_id": "Event",
+        "class_label": "Подія",
+        "class_iri": "https://knowledge.uni.lviv.ua/mobility#Event",
+        "subclass_id": "PassengerSurge",
+        "subclass_label": "Сплеск пасажиропотоку",
+        "observations": 149,
+        "avg_delay_min": 6.07,
+        "passengers": 4269.0
+      },
+      {
+        "class_id": "Event",
+        "class_label": "Подія",
+        "class_iri": "https://knowledge.uni.lviv.ua/mobility#Event",
+        "subclass_id": "VehicleFailure",
+        "subclass_label": "Поломка транспортного засобу",
+        "observations": 148,
+        "avg_delay_min": 14.95,
+        "passengers": 2784.0
+      },
+      {
+        "class_id": "Event",
+        "class_label": "Подія",
+        "class_iri": "https://knowledge.uni.lviv.ua/mobility#Event",
+        "subclass_id": "WeatherEvent",
+        "subclass_label": "Погіршення погоди",
+        "observations": 133,
+        "avg_delay_min": 7.57,
+        "passengers": 3172.0
+      }
+    ],
+    "interpretation": "Drill-down `Event → підкласи` за IRI: найбільша середня затримка в підкласу «Поломка транспортного засобу» (14.95 хв, 148 спостережень). «Без події» — контрольний рівень (3.90 хв), тому синтетичне розширення не спотворює висновок про вплив подій."
+  },
+  "q09_window_share_timeband.sql": {
+    "title": "Вікна: частка пасажирів за часовими смугами",
+    "business_question": "BQ3. Як розподіляються пасажири й punctuality за часовими смугами?",
+    "sql": "-- BQ3: частка пасажирів і середня затримка за часовими смугами.\n-- Конструкція: вікно SUM(SUM(...)) OVER () для частки від загального підсумку.\nSELECT t.time_band,\n       count(*)                                                         AS observations,\n       sum(f.passengers_boarded)                                        AS passengers,\n       round(100.0 * sum(f.passengers_boarded)\n             / sum(sum(f.passengers_boarded)) OVER (), 2)               AS share_pct,\n       round(avg(f.delay_minutes), 2)                                   AS avg_delay_min,\n       round(100.0 * avg(CASE WHEN f.on_time THEN 1.0 ELSE 0.0 END), 2) AS on_time_pct\nFROM fact_trip_stop f\nJOIN dim_time t USING (time_key)\nGROUP BY t.time_band\nORDER BY share_pct DESC;",
+    "columns": [
+      "time_band",
+      "observations",
+      "passengers",
+      "share_pct",
+      "avg_delay_min",
+      "on_time_pct"
+    ],
+    "rows": [
+      {
+        "time_band": "peak_pm",
+        "observations": 600,
+        "passengers": 19513.0,
+        "share_pct": 35.72,
+        "avg_delay_min": 9.12,
+        "on_time_pct": 2.5
+      },
+      {
+        "time_band": "peak_am",
+        "observations": 600,
+        "passengers": 18189.0,
+        "share_pct": 33.3,
+        "avg_delay_min": 8.18,
+        "on_time_pct": 5.67
+      },
+      {
+        "time_band": "offpeak",
+        "observations": 600,
+        "passengers": 11700.0,
+        "share_pct": 21.42,
+        "avg_delay_min": 4.78,
+        "on_time_pct": 42.5
+      },
+      {
+        "time_band": "night",
+        "observations": 600,
+        "passengers": 5222.0,
+        "share_pct": 9.56,
+        "avg_delay_min": 3.91,
+        "on_time_pct": 55.33
+      }
+    ],
+    "interpretation": "Дві пікові смуги разом дають 69.02 % пасажирів, але on-time там лише 4.08 % проти 42.50 % поза піком. Частка обчислена вікном `SUM(SUM(...)) OVER ()` без окремого запиту."
+  }
+}

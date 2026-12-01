@@ -1,0 +1,177 @@
+{
+  "data_version": "lab12-v1.0.0",
+  "generated_at": "2026-11-23",
+  "duckdb_version": "2.0.1",
+  "seed": 42,
+  "source": "etl/generate_data.py (синтетичні дані, детермінований seed=42)",
+  "db_file": "warehouse.duckdb",
+  "row_counts": {
+    "dim_date": 60,
+    "dim_time": 288,
+    "dim_route": 12,
+    "dim_stop": 28,
+    "dim_vehicle": 36,
+    "dim_taxonomy": 59,
+    "fact_trip_stop": 2400,
+    "mart_daily": 180
+  },
+  "parquet": {
+    "dim_date": {
+      "file": "dim_date.parquet",
+      "bytes": 2661,
+      "sha256": "7f9049af466bc7b5b07c54af4efeaeb77171600ccc80d278f214142e110499f0"
+    },
+    "dim_time": {
+      "file": "dim_time.parquet",
+      "bytes": 1864,
+      "sha256": "affd8d3b088c6cb3c42bfa20b2cadc0de10e26bd3a534aa48a4988e2feb4ea1e"
+    },
+    "dim_route": {
+      "file": "dim_route.parquet",
+      "bytes": 2095,
+      "sha256": "4e69e4affb9640b16b76977b05447b037a3ba923179dc7b2b784ed28e1f46039"
+    },
+    "dim_stop": {
+      "file": "dim_stop.parquet",
+      "bytes": 2985,
+      "sha256": "de652e642a18ab8fb8dd54a1f52e00aa639e10bfe4ec0956b98f0d20e4bd68bf"
+    },
+    "dim_vehicle": {
+      "file": "dim_vehicle.parquet",
+      "bytes": 1488,
+      "sha256": "882022b2492d5d642f14eabec57a1a6549d8503dd9adc5c07130500c451d8256"
+    },
+    "dim_taxonomy": {
+      "file": "dim_taxonomy.parquet",
+      "bytes": 8276,
+      "sha256": "352b3ecabfe3198499e0df86c52c78960393660614e434d11560162beba9639d"
+    },
+    "fact_trip_stop": {
+      "file": "fact_trip_stop.parquet",
+      "bytes": 46425,
+      "sha256": "2e261c28051b8a7ff4b127b00199b1ede86e6b38d4769a3901b2d5fd3bb9bdee"
+    },
+    "mart_daily": {
+      "file": "mart_daily.parquet",
+      "bytes": 5229,
+      "sha256": "bda3289cb0d4d9432549bd15fce20c8d07aa25bafad64246cdfca2b015f0beea"
+    }
+  },
+  "quality_checks": [
+    {
+      "id": "C01_not_null_keys_and_measures",
+      "check": "NOT NULL у ключах і мірах",
+      "query": "SELECT count(*) FROM fact_trip_stop\n        WHERE fact_key IS NULL OR date_key IS NULL OR time_key IS NULL\n           OR route_key IS NULL OR stop_key IS NULL OR vehicle_key IS NULL\n           OR taxonomy_key IS NULL OR passengers_boarded IS NULL\n           OR delay_minutes IS NULL OR revenue_uah IS NULL\n           OR load_factor IS NULL OR on_time IS NULL",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "C02_unique_fact_key",
+      "check": "Унікальність сурогатного ключа факту",
+      "query": "SELECT count(*) - count(DISTINCT fact_key) FROM fact_trip_stop",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "C03_fact_rows_ge_1000",
+      "check": "Щонайменше 1000 рядків факту",
+      "query": "SELECT count(*) FROM fact_trip_stop",
+      "expected": ">=1000",
+      "actual": 2400,
+      "passed": true
+    },
+    {
+      "id": "C04_passengers_non_negative",
+      "check": "Невід’ємна кількість пасажирів",
+      "query": "SELECT count(*) FROM fact_trip_stop\n        WHERE passengers_boarded < 0 OR passengers_alighted < 0",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "C05_revenue_non_negative",
+      "check": "Невід’ємна виручка",
+      "query": "SELECT count(*) FROM fact_trip_stop WHERE revenue_uah < 0",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "C06_delay_range_0_120",
+      "check": "Затримка в діапазоні 0..120 хв",
+      "query": "SELECT count(*) FROM fact_trip_stop\n        WHERE delay_minutes < 0 OR delay_minutes > 120",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "C07_load_factor_0_1",
+      "check": "Завантаженість у діапазоні 0..1",
+      "query": "SELECT count(*) FROM fact_trip_stop\n        WHERE load_factor < 0 OR load_factor > 1",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "C08_occupancy_le_capacity",
+      "check": "Заповненість не перевищує місткість ТЗ",
+      "query": "SELECT count(*) FROM fact_trip_stop f\n        JOIN dim_vehicle v USING(vehicle_key)\n        WHERE f.occupancy > v.capacity",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "C09_on_time_flag_consistent",
+      "check": "Прапорець on_time узгоджений із затримкою ≤ 3 хв",
+      "query": "SELECT count(*) FROM fact_trip_stop\n        WHERE on_time <> ((NOT is_cancelled) AND delay_minutes <= 3.0)",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "C10_no_orphan_keys",
+      "check": "Немає «сиріт» за 6 зовнішніми ключами",
+      "query": "SELECT\n          (SELECT count(*) FROM fact_trip_stop f LEFT JOIN dim_date d USING(date_key) WHERE d.date_key IS NULL)\n        + (SELECT count(*) FROM fact_trip_stop f LEFT JOIN dim_time t USING(time_key) WHERE t.time_key IS NULL)\n        + (SELECT count(*) FROM fact_trip_stop f LEFT JOIN dim_route r USING(route_key) WHERE r.route_key IS NULL)\n        + (SELECT count(*) FROM fact_trip_stop f LEFT JOIN dim_stop s USING(stop_key) WHERE s.stop_key IS NULL)\n        + (SELECT count(*) FROM fact_trip_stop f LEFT JOIN dim_vehicle v USING(vehicle_key) WHERE v.vehicle_key IS NULL)\n        + (SELECT count(*) FROM fact_trip_stop f LEFT JOIN dim_taxonomy x USING(taxonomy_key) WHERE x.taxonomy_key IS NULL)",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "C11_stop_scd_date_valid",
+      "check": "Дата факту входить у SCD-інтервал версії зупинки",
+      "query": "SELECT count(*) FROM fact_trip_stop f\n        JOIN dim_date d USING(date_key)\n        JOIN dim_stop s USING(stop_key)\n        WHERE NOT (d.date BETWEEN s.valid_from AND s.valid_to)",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "C12_route_vehicle_mode_match",
+      "check": "Тип маршруту збігається з типом ТЗ",
+      "query": "SELECT count(*) FROM fact_trip_stop f\n        JOIN dim_route r USING(route_key)\n        JOIN dim_vehicle v USING(vehicle_key)\n        WHERE r.mode <> v.mode",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "C13_cancelled_zero_measures",
+      "check": "Скасований рейс не має пасажирів і виручки",
+      "query": "SELECT count(*) FROM fact_trip_stop\n        WHERE is_cancelled AND (passengers_boarded <> 0 OR revenue_uah <> 0)",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    }
+  ],
+  "quality_passed": 13,
+  "quality_total": 13,
+  "orphans": {
+    "date": 0,
+    "time": 0,
+    "route": 0,
+    "stop": 0,
+    "vehicle": 0,
+    "taxonomy": 0
+  },
+  "orphan_total": 0
+}

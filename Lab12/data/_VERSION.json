@@ -1,0 +1,21 @@
+{
+  "data_version": "lab12-v1.0.0",
+  "generated_at": "2026-11-23",
+  "generator": "etl/generate_data.py",
+  "seed": 42,
+  "date_range": [
+    "2026-09-01",
+    "2026-10-30"
+  ],
+  "fact_rows": 2400,
+  "dim_rows": {
+    "dates": 60,
+    "times": 288,
+    "routes": 12,
+    "stops": 28,
+    "vehicles": 36
+  },
+  "taxonomy_rows": 59,
+  "synthetic": true,
+  "notes": "Синтетичні дані для навчальної роботи; генератор детермінований (seed=42)."
+}

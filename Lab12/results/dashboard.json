@@ -1,0 +1,40 @@
+{
+  "visualizations": 5,
+  "items": [
+    {
+      "id": "D1",
+      "question": "Як змінюється пасажиропотік за місяцями та типами транспорту?",
+      "file": "img/d1_monthly_passengers.png",
+      "interpretation": "За вересень — 27167 пасажирів, за жовтень — 27457; структура попиту за типами транспорту стабільна, автобуси домінують.",
+      "source": "fact_trip_stop × dim_date × dim_route"
+    },
+    {
+      "id": "D2",
+      "question": "Які класи подій супроводжуються найбільшою затримкою?",
+      "file": "img/d2_delay_by_event.png",
+      "interpretation": "Найбільша середня затримка — «Поломка транспортного засобу» (14.95 хв на 148 спостереженнях); події на мережі дають чіткий приріст відносно «Без події».",
+      "source": "fact_trip_stop × dim_taxonomy"
+    },
+    {
+      "id": "D3",
+      "question": "Як відрізняється punctuality у пік і поза пік?",
+      "file": "img/d3_on_time_by_band.png",
+      "interpretation": "У пікові смуги частка on-time у середньому 4.12 %, поза піком — 42.69 %; різниця показує ціну пікового навантаження.",
+      "source": "fact_trip_stop × dim_time × dim_route"
+    },
+    {
+      "id": "D4",
+      "question": "Яка динаміка 7-денного ковзного середнього затримки?",
+      "file": "img/d4_delay_moving_average.png",
+      "interpretation": "Пік 7-денного ковзного середнього — 7.17 хв (2026-10-15); тренд наприкінці періоду згладжується, але тижнева циклічність зберігається.",
+      "source": "fact_trip_stop × dim_date (вікно ROWS 6 PRECEDING)"
+    },
+    {
+      "id": "D5",
+      "question": "Як завантаженість залежить від години та дня тижня?",
+      "file": "img/d5_load_heatmap.png",
+      "interpretation": "Максимальна середня завантаженість — 0.780 у понеділок, 18:00; пікові години формують два горизонтальні «пояси» на heatmap.",
+      "source": "fact_trip_stop × dim_time × dim_date"
+    }
+  ]
+}

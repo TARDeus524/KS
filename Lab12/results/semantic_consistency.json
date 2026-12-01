@@ -1,0 +1,81 @@
+{
+  "metrics_version": "1.0",
+  "reviewed_at": "2026-11-23",
+  "checks": [
+    {
+      "metric": "total_passengers",
+      "sql": "SELECT sum(f.passengers_boarded) AS value\nFROM fact_trip_stop f",
+      "semantic_value": 54624,
+      "independent_values": {
+        "pandas_fact_sum": 54624,
+        "mart_daily_sum": 54624
+      },
+      "passed": true,
+      "note": "два незалежні шляхи: прямий факт і денний март"
+    },
+    {
+      "metric": "avg_delay_minutes",
+      "sql": "SELECT round(avg(f.delay_minutes), 2) AS value\nFROM fact_trip_stop f",
+      "semantic_value": 6.5,
+      "independent_values": {
+        "pandas_mean": 6.5
+      },
+      "passed": true,
+      "note": "SQL-метрика проти pandas mean"
+    },
+    {
+      "metric": "on_time_rate",
+      "sql": "SELECT round(100.0 * avg(CASE WHEN f.on_time THEN 1.0 ELSE 0.0 END), 2) AS value\nFROM fact_trip_stop f",
+      "semantic_value": 26.5,
+      "independent_values": {
+        "pandas_mean_pct": 26.5
+      },
+      "passed": true,
+      "note": "SQL-метрика проти pandas mean(on_time)*100"
+    },
+    {
+      "metric": "peak_delay_ratio",
+      "sql": "SELECT round(avg(f.delay_minutes) FILTER (WHERE t.is_peak) / nullif(avg(f.delay_minutes) FILTER (WHERE NOT t.is_peak), 0), 3) AS value\nFROM fact_trip_stop f\nJOIN dim_time t ON f.time_key = t.time_key",
+      "semantic_value": 1.99,
+      "independent_values": {
+        "pandas_peak_over_off": 1.99
+      },
+      "passed": true,
+      "note": "метрика з обов’язковим join dim_time"
+    }
+  ],
+  "passed": 4,
+  "total": 4,
+  "grouped_example": [
+    {
+      "month": 9,
+      "route_type": "bus",
+      "value": 11588
+    },
+    {
+      "month": 9,
+      "route_type": "tram",
+      "value": 6375
+    },
+    {
+      "month": 9,
+      "route_type": "trolleybus",
+      "value": 9204
+    },
+    {
+      "month": 10,
+      "route_type": "bus",
+      "value": 11594
+    },
+    {
+      "month": 10,
+      "route_type": "tram",
+      "value": 6679
+    },
+    {
+      "month": 10,
+      "route_type": "trolleybus",
+      "value": 9184
+    }
+  ]
+}
