@@ -1,0 +1,11 @@
+{
+  "n": 30,
+  "agreement": 19,
+  "agreement_rate": 0.6333,
+  "kappa": 0.2667,
+  "attempts": 1,
+  "annotator_a": "rule-assisted human-reviewed gold labels",
+  "annotator_b": "independent LLM gemma4:e4b (annotation_v1)",
+  "raw": "{\"labels\":[{\"id\":\"A01\",\"label\":0},{\"id\":\"A02\",\"label\":1},{\"id\":\"A03\",\"label\":0},{\"id\":\"A04\",\"label\":1},{\"id\":\"A05\",\"label\":1},{\"id\":\"A06\",\"label\":1},{\"id\":\"A07\",\"label\":1},{\"id\":\"A08\",\"label\":1},{\"id\":\"A09\",\"label\":1},{\"id\":\"A10\",\"label\":0},{\"id\":\"A11\",\"label\":1},{\"id\":\"A12\",\"label\":1},{\"id\":\"A13\",\"label\":1},{\"id\":\"A14\",\"label\":1},{\"id\":\"A15\",\"label\":0},{\"id\":\"A16\",\"label\":0},{\"id\":\"A17\",\"label\":1},{\"id\":\"A18\",\"label\":0},{\"id\":\"A19\",\"label\":0},{\"id\":\"A20\",\"label\":1},{\"id\":\"A21\",\"label\":1},{\"id\":\"A22\",\"label\":1},{\"id\":\"A23\",\"label\":0},{\"id\":\"A24\",\"label\":1},{\"id\":\"A25\",\"label\":0},{\"id\":\"A26\",\"label\":0},{\"id\":\"A27\",\"label\":0},{\"id\":\"A28\",\"label\":1},{\"id\":\"A29\",\"label\":1},{\"id\":\"A30\",\"label\":0}]}",
+  "note": "Обидва розмітники LLM-assisted; людина має перевірити перед здачею."
+}

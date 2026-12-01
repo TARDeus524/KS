@@ -1,0 +1,438 @@
+{
+  "gold_test_statements": 63,
+  "test_docs": [
+    "lab5-task",
+    "wiki_154dba6ee8",
+    "wiki_229cda165b",
+    "wiki_55fe3d4a6b",
+    "wiki_6296f09533",
+    "wiki_6735afd6b7",
+    "wiki_a0f70ebc64",
+    "wiki_e302e9945f"
+  ],
+  "methods": {
+    "A_rules_spacy": {
+      "overall": {
+        "precision": 0.598,
+        "recall": 1.0,
+        "f1": 0.7485,
+        "tp": 61,
+        "pred": 102,
+        "gold": 61
+      },
+      "by_relation": {
+        "AFFECTS_NETWORK": {
+          "precision": 0.6,
+          "recall": 1.0,
+          "f1": 0.75,
+          "tp": 3,
+          "pred": 5,
+          "gold": 3
+        },
+        "CAUSES_DELAY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 2,
+          "pred": 2,
+          "gold": 2
+        },
+        "DELAY_OF_TRIP": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "pred": 1,
+          "gold": 1
+        },
+        "DESCRIBES": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 4,
+          "pred": 4,
+          "gold": 4
+        },
+        "HAS_PART": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6667,
+          "tp": 4,
+          "pred": 8,
+          "gold": 4
+        },
+        "LOCATED_ON": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 14,
+          "gold": 0
+        },
+        "OPERATED_BY": {
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8,
+          "tp": 2,
+          "pred": 3,
+          "gold": 2
+        },
+        "PART_OF": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 2,
+          "pred": 2,
+          "gold": 2
+        },
+        "PASSENGER_USES_VEHICLE": {
+          "precision": 0.9091,
+          "recall": 1.0,
+          "f1": 0.9524,
+          "tp": 10,
+          "pred": 11,
+          "gold": 10
+        },
+        "PASSENGER_WAITS_AT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 4,
+          "pred": 4,
+          "gold": 4
+        },
+        "SERVES_STOP": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 14,
+          "pred": 14,
+          "gold": 14
+        },
+        "STOP_PART_OF_NETWORK": {
+          "precision": 0.25,
+          "recall": 1.0,
+          "f1": 0.4,
+          "tp": 1,
+          "pred": 4,
+          "gold": 1
+        },
+        "STOP_SERVED_BY_VEHICLE": {
+          "precision": 0.4286,
+          "recall": 1.0,
+          "f1": 0.6,
+          "tp": 6,
+          "pred": 14,
+          "gold": 6
+        },
+        "USES_VEHICLE": {
+          "precision": 0.5333,
+          "recall": 1.0,
+          "f1": 0.6957,
+          "tp": 8,
+          "pred": 15,
+          "gold": 8
+        },
+        "VALID_ON": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 1,
+          "gold": 0
+        }
+      },
+      "by_entity_type": {
+        "DATASET": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 4,
+          "pred": 4,
+          "gold": 4
+        },
+        "DELAY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "pred": 1,
+          "gold": 1
+        },
+        "EVENT": {
+          "precision": 0.7143,
+          "recall": 1.0,
+          "f1": 0.8333,
+          "tp": 5,
+          "pred": 7,
+          "gold": 5
+        },
+        "NETWORK": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6667,
+          "tp": 4,
+          "pred": 8,
+          "gold": 4
+        },
+        "PASSENGER": {
+          "precision": 0.9333,
+          "recall": 1.0,
+          "f1": 0.9655,
+          "tp": 14,
+          "pred": 15,
+          "gold": 14
+        },
+        "ROUTE": {
+          "precision": 0.7742,
+          "recall": 1.0,
+          "f1": 0.8727,
+          "tp": 24,
+          "pred": 31,
+          "gold": 24
+        },
+        "STOP": {
+          "precision": 0.2188,
+          "recall": 1.0,
+          "f1": 0.359,
+          "tp": 7,
+          "pred": 32,
+          "gold": 7
+        },
+        "TICKET": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 1,
+          "gold": 0
+        },
+        "VEHICLE": {
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8,
+          "tp": 2,
+          "pred": 3,
+          "gold": 2
+        }
+      },
+      "uncited": 0,
+      "uncited_rate": 0.0,
+      "predictions": 175,
+      "cost_usd_per_doc": 0.0,
+      "test_docs": 8
+    },
+    "B_llm_schema": {
+      "overall": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "pred": 5,
+        "gold": 61
+      },
+      "by_relation": {
+        "AFFECTS_NETWORK": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 0,
+          "gold": 3
+        },
+        "CAUSES_DELAY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 0,
+          "gold": 2
+        },
+        "DELAY_OF_TRIP": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 0,
+          "gold": 1
+        },
+        "DESCRIBES": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 0,
+          "gold": 4
+        },
+        "HAS_PART": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 0,
+          "gold": 4
+        },
+        "HAS_SCHEDULE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 1,
+          "gold": 0
+        },
+        "LOCATED_ON": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 1,
+          "gold": 0
+        },
+        "OPERATED_BY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 0,
+          "gold": 2
+        },
+        "PART_OF": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 0,
+          "gold": 2
+        },
+        "PASSENGER_USES_VEHICLE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 0,
+          "gold": 10
+        },
+        "PASSENGER_WAITS_AT": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 0,
+          "gold": 4
+        },
+        "SERVES_STOP": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 2,
+          "gold": 14
+        },
+        "STOP_PART_OF_NETWORK": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 0,
+          "gold": 1
+        },
+        "STOP_SERVED_BY_VEHICLE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 1,
+          "gold": 6
+        },
+        "USES_VEHICLE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 0,
+          "gold": 8
+        }
+      },
+      "by_entity_type": {
+        "DATASET": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 0,
+          "gold": 4
+        },
+        "DELAY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 0,
+          "gold": 1
+        },
+        "EVENT": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 0,
+          "gold": 5
+        },
+        "NETWORK": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 0,
+          "gold": 4
+        },
+        "PASSENGER": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 0,
+          "gold": 14
+        },
+        "ROUTE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 3,
+          "gold": 24
+        },
+        "STOP": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 2,
+          "gold": 7
+        },
+        "VEHICLE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 0,
+          "gold": 2
+        }
+      },
+      "uncited": 0,
+      "uncited_rate": 0.0,
+      "predictions": 5,
+      "cost_usd_per_doc": 0.0,
+      "test_docs": 5,
+      "tokens_in": 6531,
+      "tokens_out": 2448,
+      "latency_s_total": 760.6,
+      "latency_s_per_doc": 152.1
+    }
+  },
+  "error_categories": {
+    "extra_false_positive": 6,
+    "omission": 5,
+    "unsupported_hallucination": 4
+  }
+}

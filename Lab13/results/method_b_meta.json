@@ -1,0 +1,124 @@
+{
+  "model": "gemma4:e4b",
+  "temperature": 0,
+  "seed": 42,
+  "prompt_version": "llm_extraction_v1",
+  "docs": [
+    {
+      "doc_id": "wiki_6296f09533",
+      "split": "test",
+      "title": "Львівський тролейбус",
+      "chunks": [
+        {
+          "chunk": 0,
+          "start": 7800,
+          "chars": 900,
+          "tokens_in": 996,
+          "tokens_out": 318,
+          "latency_ms": 59933.2,
+          "attempts": 1,
+          "errors": [
+            "triple 0: типи ROUTE/None не сумісні з SERVES_STOP",
+            "triple 1: типи ROUTE/None не сумісні з SERVES_STOP"
+          ],
+          "accepted": 1,
+          "raw_triples": 3
+        }
+      ],
+      "accepted": 1,
+      "latency_s": 59.9
+    },
+    {
+      "doc_id": "wiki_6735afd6b7",
+      "split": "test",
+      "title": "Громадський транспорт",
+      "chunks": [
+        {
+          "chunk": 0,
+          "start": 17160,
+          "chars": 900,
+          "tokens_in": 1656,
+          "tokens_out": 716,
+          "latency_ms": 155777.7,
+          "attempts": 3,
+          "errors": [
+            "triple 0: типи None/None не сумісні з VALID_ON; triple 1: типи None/None не сумісні з VALID_ON; triple 2: типи None/None не сумісні з VALID_ON"
+          ],
+          "accepted": 0,
+          "raw_triples": 0
+        }
+      ],
+      "accepted": 0,
+      "latency_s": 155.8
+    },
+    {
+      "doc_id": "wiki_55fe3d4a6b",
+      "split": "test",
+      "title": "Тролейбус",
+      "chunks": [
+        {
+          "chunk": 0,
+          "start": 11700,
+          "chars": 900,
+          "tokens_in": 1265,
+          "tokens_out": 376,
+          "latency_ms": 248770.59999999998,
+          "attempts": 2,
+          "errors": [
+            "triple 2: типи None/None не сумісні з HAS_FARE"
+          ],
+          "accepted": 2,
+          "raw_triples": 3
+        }
+      ],
+      "accepted": 2,
+      "latency_s": 248.8
+    },
+    {
+      "doc_id": "wiki_a0f70ebc64",
+      "split": "test",
+      "title": "Електробус",
+      "chunks": [
+        {
+          "chunk": 0,
+          "start": 0,
+          "chars": 900,
+          "tokens_in": 1636,
+          "tokens_out": 705,
+          "latency_ms": 222092.3,
+          "attempts": 3,
+          "errors": [
+            "triple 0: типи None/None не сумісні з DESCRIBES; triple 1: типи None/None не сумісні з MEASURED_ON; triple 2: типи None/SCHEDULE не сумісні з HAS_SCHEDULE"
+          ],
+          "accepted": 0,
+          "raw_triples": 0
+        }
+      ],
+      "accepted": 0,
+      "latency_s": 222.1
+    },
+    {
+      "doc_id": "wiki_e302e9945f",
+      "split": "test",
+      "title": "Львів (аеропорт)",
+      "chunks": [
+        {
+          "chunk": 0,
+          "start": 7800,
+          "chars": 900,
+          "tokens_in": 978,
+          "tokens_out": 333,
+          "latency_ms": 74040.5,
+          "attempts": 1,
+          "errors": [
+            "triple 2: типи None/STOP не сумісні з SERVES_STOP"
+          ],
+          "accepted": 2,
+          "raw_triples": 3
+        }
+      ],
+      "accepted": 2,
+      "latency_s": 74.0
+    }
+  ]
+}

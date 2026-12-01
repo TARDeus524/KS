@@ -1,0 +1,21 @@
+id,claim,type,source,verification_level,status,evidence
+C01,Корпус ЛР13: 27 очищених документів; золото — 150 тверджень у 20 документах.,fact,data/docs.jsonl; data/gold.jsonl,V4,verified,docs=27; gold=150/20
+C02,Поділ dev/test: 87/63; test не використовувався для тюнінгу.,fact,data/gold_stats.json,V4,verified,"{'dev': 87, 'test': 63}"
+C03,"Узгодженість двох розмітників на 30 твердженнях: 19/30, κ=0.2667.",fact,results/kappa.json,V4,verified,agreement=19/30; kappa=0.2667
+C04,Схема витягу: 16 типів сутностей і 27 типів відношень із закритим словником.,fact,src/schema.py; data/extraction_schema.json,V1,verified,ENTITY_TYPES=16; RELATIONS=27
+C05,"Пілотна розмітка 5 фрагментів дала ≥2 уточнення інструкції (Автовокзал/Вокзал, контактна мережа).",fact,docs/extraction_schema.md,V1,verified,P1–P5; refinements=2
+C06,Метод А: поріг 3 обрано на dev; dev F1=0.7636.,rule,results/method_a_tuning.json,V4,verified,threshold=3; dev_f1=0.7636
+C07,"Метод А на test: P=0.598, R=1.0, F1=0.7485.",fact,results/eval.json,V4,verified,"{'precision': 0.598, 'recall': 1.0, 'f1': 0.7485, 'tp': 61, 'pred': 102, 'gold': 61}"
+C08,"Метод Б має JSON-схему, закритий словник, evidence, валідацію й до 3 спроб із коригувальним промптом.",fact,src/extract_llm.py,V1,verified,MAX_ATTEMPTS=3; validate_triples
+C09,"Метод Б на test: P=0.0, R=0.0, F1=0.0.",fact,results/eval.json,V4,verified,"{'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'tp': 0, 'pred': 5, 'gold': 61}"
+C10,"Частка прогнозів без підтвердженої цитати: A=0.0, B=0.0.",fact,results/eval.json,V4,verified,evidence перевірено на входження в текст
+C11,"RDF-граф: 329 тверджень, 90 сутностей, 21 документів; 196 підтверджено золотом.",fact,results/graph_proof.json,V4,verified,data/graph_load.ttl
+C12,SPARQL-запит-доказ повертає 9 рядків із evidence та офсетами.,fact,results/graph_proof.json,V4,verified,query_result
+C13,"Знайдено 33 асоціативних правил; у звіт відібрано 6, прийнято 4.",fact,results/patterns.json,V4,verified,support/confidence/lift + bootstrap/permutation
+C14,"Вартість API — $0/документ; Метод Б на test: 760.6 с, 6531+2448 токенів.",fact,results/eval.json; results/method_b_meta.json,V4,verified,локальна gemma4:e4b
+C15,"Проаналізовано ≥10 помилок (FP/FN) із категоріями: omission, over-generic, wrong relation, unsupported.",fact,results/errors.json,V4,verified,errors.json
+C16,"Кожне твердження графа має provenance: source/doc, offset, model, confidence, evidence, method.",rule,data/graph_load.ttl,V2,verified,rdf:Statement + prov:wasDerivedFrom + lab13:*
+C17,Зовнішня хмарна LLM API викликалася для Методу Б.,fact,llm_log/session.md,V1,rejected,"ключів немає; локальна gemma4:e4b, дані не передавалися"
+C18,Золотий набір повністю незалежний від Методу А (без rule-assisted bias).,hypothesis,docs/gold_card.md,V4,rejected,золото rule-assisted; Метод А має перевагу recall
+C19,Метод Б перевершує Метод А за F1 на test.,hypothesis,results/eval.json,V4,rejected,A F1=0.7485; B F1=0.0
+C20,"На цьому корпусі Метод А перевершує Метод Б за F1 (0.7485 проти 0.0); рекомендація — правила/spaCy, LLM — після few-shot/верифікації.",hypothesis,results/eval.json,V4,verified,A F1=0.7485; B F1=0.0

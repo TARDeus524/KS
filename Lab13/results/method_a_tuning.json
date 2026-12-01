@@ -1,0 +1,86 @@
+{
+  "chosen_threshold": 3,
+  "dev_tuning": [
+    {
+      "threshold": 0,
+      "precision": 0.617,
+      "recall": 1.0,
+      "f1": 0.7632,
+      "tp": 87,
+      "pred": 141,
+      "gold": 87
+    },
+    {
+      "threshold": 1,
+      "precision": 0.617,
+      "recall": 1.0,
+      "f1": 0.7632,
+      "tp": 87,
+      "pred": 141,
+      "gold": 87
+    },
+    {
+      "threshold": 2,
+      "precision": 0.617,
+      "recall": 1.0,
+      "f1": 0.7632,
+      "tp": 87,
+      "pred": 141,
+      "gold": 87
+    },
+    {
+      "threshold": 3,
+      "precision": 0.6316,
+      "recall": 0.9655,
+      "f1": 0.7636,
+      "tp": 84,
+      "pred": 133,
+      "gold": 87
+    },
+    {
+      "threshold": 4,
+      "precision": 0.6102,
+      "recall": 0.8276,
+      "f1": 0.7024,
+      "tp": 72,
+      "pred": 118,
+      "gold": 87
+    },
+    {
+      "threshold": 5,
+      "precision": 0.6105,
+      "recall": 0.6667,
+      "f1": 0.6374,
+      "tp": 58,
+      "pred": 95,
+      "gold": 87
+    },
+    {
+      "threshold": 6,
+      "precision": 1.0,
+      "recall": 0.3333,
+      "f1": 0.5,
+      "tp": 29,
+      "pred": 29,
+      "gold": 87
+    },
+    {
+      "threshold": 7,
+      "precision": 1.0,
+      "recall": 0.1379,
+      "f1": 0.2424,
+      "tp": 12,
+      "pred": 12,
+      "gold": 87
+    },
+    {
+      "threshold": 8,
+      "precision": 1.0,
+      "recall": 0.092,
+      "f1": 0.1684,
+      "tp": 8,
+      "pred": 8,
+      "gold": 87
+    }
+  ]
+}

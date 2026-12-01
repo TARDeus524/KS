@@ -1,0 +1,243 @@
+{
+  "statements": 329,
+  "statements_in_rdf": 329,
+  "entities": 90,
+  "documents": 21,
+  "validated_by_gold": 196,
+  "query": "PREFIX ex: <https://knowledge.uni.lviv.ua/lab13/entity/>\n    PREFIX lab13: <https://knowledge.uni.lviv.ua/lab13/>\n    PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\n    PREFIX prov: <http://www.w3.org/ns/prov#>\n    SELECT ?route ?routeLabel ?stop ?stopLabel ?evidence ?offset ?confidence\n    WHERE {\n      ?stmt rdf:subject ?route ; rdf:predicate lab13:SERVES_STOP ; rdf:object ?stop ;\n            lab13:evidence ?evidence ; lab13:offset ?offset ; lab13:confidence ?confidence .\n      ?route lab13:normalizedLabel ?routeLabel .\n      ?stop lab13:normalizedLabel ?stopLabel .\n      FILTER(CONTAINS(LCASE(STR(?stopLabel)), \"вокзал\"))\n    } ORDER BY ?routeLabel LIMIT 20",
+  "query_result": [
+    {
+      "route": "route-1",
+      "route_label": "Маршрут №1",
+      "stop": "stop-vokzal",
+      "stop_label": "Вокзал",
+      "evidence": "27 листопада 1952 року відкритий регулярний тролейбусний рух за маршрутом № 1 (Залізничний вокзал — Площа Міцкевича).",
+      "offset": 1851,
+      "confidence": 0.91
+    },
+    {
+      "route": "route-1",
+      "route_label": "Маршрут №1",
+      "stop": "stop-vokzal",
+      "stop_label": "Вокзал",
+      "evidence": "Влітку 1967 року цю трасу почали використовувати для маршруту № 1 (до початку року курсував до головного вокзалу).",
+      "offset": 2811,
+      "confidence": 0.91
+    },
+    {
+      "route": "route-1",
+      "route_label": "Маршрут №1",
+      "stop": "stop-vokzal",
+      "stop_label": "Вокзал",
+      "evidence": "Поблизу вокзалу, на площі Двірцевій, знаходиться кінцева зупинка трамвайних маршрутів № 1, 4, 6, 9 та автобусних маршрутів № 10, 16, 29, 31, 32, 49а.",
+      "offset": 5218,
+      "confidence": 0.91
+    },
+    {
+      "route": "route-10",
+      "route_label": "Маршрут №10",
+      "stop": "stop-vokzal",
+      "stop_label": "Вокзал",
+      "evidence": "Поблизу вокзалу, на площі Двірцевій, знаходиться кінцева зупинка трамвайних маршрутів № 1, 4, 6, 9 та автобусних маршрутів № 10, 16, 29, 31, 32, 49а.",
+      "offset": 5218,
+      "confidence": 0.91
+    },
+    {
+      "route": "route-2",
+      "route_label": "Маршрут №2",
+      "stop": "stop-vokzal",
+      "stop_label": "Вокзал",
+      "evidence": "Рух тролейбусів маршруту № 2 у напрямку залізничного вокзалу перенесено з проспекту Свободи на вулицю Театральну, у зворотному напрямку машини як і раніше рухалися по проспекту Свободи.",
+      "offset": 3738,
+      "confidence": 0.91
+    },
+    {
+      "route": "route-2",
+      "route_label": "Маршрут №2",
+      "stop": "stop-vokzal",
+      "stop_label": "Вокзал",
+      "evidence": "Маршрут № 2 з 1 серпня 1972 року перестав бути наскрізним і обмежувався ділянкою вулиці 17 Вересня — вулиця Окружна без заїзду на вокзал (з 14 жовтня 1972 року цей маршрут перенумеровано на № 13).",
+      "offset": 4259,
+      "confidence": 0.91
+    },
+    {
+      "route": "route-9",
+      "route_label": "Маршрут №9",
+      "stop": "stop-vokzal",
+      "stop_label": "Вокзал",
+      "evidence": "1 ; Маршрут №9 у Львові проходить через зупинки «Вокзал» і «Пл.",
+      "offset": 6780,
+      "confidence": 0.91
+    },
+    {
+      "route": "route-9",
+      "route_label": "Маршрут №9",
+      "stop": "stop-vokzal",
+      "stop_label": "Вокзал",
+      "evidence": "1 ; Маршрут №9 у Львові проходить через зупинки «Вокзал» і «Пл.",
+      "offset": 5039,
+      "confidence": 0.91
+    },
+    {
+      "route": "route-tram-4",
+      "route_label": "Трамвайний маршрут №4",
+      "stop": "stop-vokzal",
+      "stop_label": "Вокзал",
+      "evidence": "З 2019 року лінією курсує також трамвайний маршрут № 4, який сполучає Сихів із залізничним вокзалом.",
+      "offset": 18422,
+      "confidence": 0.91
+    }
+  ],
+  "entity_examples": [
+    {
+      "iri": "https://knowledge.uni.lviv.ua/lab13/entity/vehicle-trolleybus",
+      "label": "Trolleybus",
+      "type": "VEHICLE"
+    },
+    {
+      "iri": "https://knowledge.uni.lviv.ua/lab13/entity/agency-lvivelektrotrans",
+      "label": "Львівелектротранс",
+      "type": "AGENCY"
+    },
+    {
+      "iri": "https://knowledge.uni.lviv.ua/lab13/entity/passenger-generic",
+      "label": "Пасажир",
+      "type": "PASSENGER"
+    },
+    {
+      "iri": "https://knowledge.uni.lviv.ua/lab13/entity/route-1",
+      "label": "Маршрут №1",
+      "type": "ROUTE"
+    },
+    {
+      "iri": "https://knowledge.uni.lviv.ua/lab13/entity/stop-vokzal",
+      "label": "Вокзал",
+      "type": "STOP"
+    },
+    {
+      "iri": "https://knowledge.uni.lviv.ua/lab13/entity/route-trolley-2",
+      "label": "Тролейбусний маршрут №2",
+      "type": "ROUTE"
+    },
+    {
+      "iri": "https://knowledge.uni.lviv.ua/lab13/entity/stop-bohdanivka",
+      "label": "Богданівка",
+      "type": "STOP"
+    },
+    {
+      "iri": "https://knowledge.uni.lviv.ua/lab13/entity/stop-holosko",
+      "label": "Голоско",
+      "type": "STOP"
+    },
+    {
+      "iri": "https://knowledge.uni.lviv.ua/lab13/entity/street-mitskevycha",
+      "label": "Площа Міцкевича",
+      "type": "STREET"
+    },
+    {
+      "iri": "https://knowledge.uni.lviv.ua/lab13/entity/street-rustaveli",
+      "label": "Вулиця Руставелі",
+      "type": "STREET"
+    },
+    {
+      "iri": "https://knowledge.uni.lviv.ua/lab13/entity/street-hasheka",
+      "label": "Вулиця Гашека",
+      "type": "STREET"
+    },
+    {
+      "iri": "https://knowledge.uni.lviv.ua/lab13/entity/street-adama-mitskevycha",
+      "label": "Площа Адама Міцкевича",
+      "type": "STREET"
+    },
+    {
+      "iri": "https://knowledge.uni.lviv.ua/lab13/entity/stop-generic",
+      "label": "Зупинка",
+      "type": "STOP"
+    },
+    {
+      "iri": "https://knowledge.uni.lviv.ua/lab13/entity/route-4",
+      "label": "Маршрут №4",
+      "type": "ROUTE"
+    },
+    {
+      "iri": "https://knowledge.uni.lviv.ua/lab13/entity/vehicle-bus",
+      "label": "Bus",
+      "type": "VEHICLE"
+    },
+    {
+      "iri": "https://knowledge.uni.lviv.ua/lab13/entity/street-lvova",
+      "label": "Вулиця Львова",
+      "type": "STREET"
+    },
+    {
+      "iri": "https://knowledge.uni.lviv.ua/lab13/entity/route-trolley-4",
+      "label": "Тролейбусний маршрут №4",
+      "type": "ROUTE"
+    },
+    {
+      "iri": "https://knowledge.uni.lviv.ua/lab13/entity/route-2",
+      "label": "Маршрут №2",
+      "type": "ROUTE"
+    },
+    {
+      "iri": "https://knowledge.uni.lviv.ua/lab13/entity/street-petrushevycha",
+      "label": "Площа Петрушевича",
+      "type": "STREET"
+    },
+    {
+      "iri": "https://knowledge.uni.lviv.ua/lab13/entity/infrastructure-infrastruktura",
+      "label": "Інфраструктура",
+      "type": "INFRASTRUCTURE"
+    },
+    {
+      "iri": "https://knowledge.uni.lviv.ua/lab13/entity/street-okruzhna",
+      "label": "Вулиця Окружна",
+      "type": "STREET"
+    },
+    {
+      "iri": "https://knowledge.uni.lviv.ua/lab13/entity/stop-klepariv",
+      "label": "Клепарів",
+      "type": "STOP"
+    },
+    {
+      "iri": "https://knowledge.uni.lviv.ua/lab13/entity/street-chernivetskiy",
+      "label": "Вулиця Чернівецькій",
+      "type": "STREET"
+    },
+    {
+      "iri": "https://knowledge.uni.lviv.ua/lab13/entity/network-transport",
+      "label": "Транспортна мережа",
+      "type": "NETWORK"
+    },
+    {
+      "iri": "https://knowledge.uni.lviv.ua/lab13/entity/route-24",
+      "label": "Маршрут №24",
+      "type": "ROUTE"
+    },
+    {
+      "iri": "https://knowledge.uni.lviv.ua/lab13/entity/stop-sykhiv",
+      "label": "Сихів",
+      "type": "STOP"
+    },
+    {
+      "iri": "https://knowledge.uni.lviv.ua/lab13/entity/street-zelenoyi",
+      "label": "Вулиця Зеленої",
+      "type": "STREET"
+    },
+    {
+      "iri": "https://knowledge.uni.lviv.ua/lab13/entity/route-trolley-24",
+      "label": "Тролейбусний маршрут №24",
+      "type": "ROUTE"
+    },
+    {
+      "iri": "https://knowledge.uni.lviv.ua/lab13/entity/route-trolley-9",
+      "label": "Тролейбусний маршрут №9",
+      "type": "ROUTE"
+    },
+    {
+      "iri": "https://knowledge.uni.lviv.ua/lab13/entity/stop-aeroport",
+      "label": "Аеропорт",
+      "type": "STOP"
+    }
+  ]
+}

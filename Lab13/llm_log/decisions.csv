@@ -1,0 +1,10 @@
+draft_id,draft,decision,reason,verified_by
+D01,schema_16_entities_27_relations,accepted,покриває ЛР7-таксономію та корпус ЛР10,src/schema.py
+D02,rule_assisted_gold,accepted_with_caveat,швидко й відтворювано; є rule-bias,docs/gold_card.md
+D03,pilot_5_fragments,accepted,виявлено Автовокзал/Вокзал і річковий трамвай,docs/extraction_schema.md
+D04,method_a_threshold_dev,accepted,поріг 3 обрано за dev F1,results/method_a_tuning.json
+D05,llm_method_b_schema,accepted,evidence+closed vocabulary+3 attempts,prompts/llm_extraction_v1.md
+D06,llm_annotation_kappa,accepted,30 тверджень; κ обчислено,results/kappa.json
+D07,graph_rdf_reification,accepted,RDF Statement з provenance,data/graph_load.ttl
+D08,patterns_min_support,accepted_with_caveat,малий корпус 20 документів; перевірка bootstrap/permutation,docs/patterns.md
+D09,external_llm_api,rejected,ключів немає; локальна gemma4:e4b,llm_log/session.md

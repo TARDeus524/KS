@@ -1,0 +1,333 @@
+{
+  "docs": 20,
+  "transactions": {
+    "lab5-data": [
+      "ENT:AGENCY",
+      "ENT:DATASET",
+      "ENT:DELAY",
+      "ENT:EVENT",
+      "ENT:INFRASTRUCTURE",
+      "ENT:NETWORK",
+      "ENT:ROUTE",
+      "ENT:SCHEDULE",
+      "ENT:STOP",
+      "ENT:TRIP",
+      "ENT:VEHICLE",
+      "REL:AFFECTS_NETWORK",
+      "REL:CAUSES_DELAY",
+      "REL:DELAY_OF_TRIP",
+      "REL:DESCRIBES",
+      "REL:HAS_PART",
+      "REL:INFRASTRUCTURE_PART_OF",
+      "REL:OPERATED_BY",
+      "REL:REGULATES",
+      "REL:SERVES_STOP",
+      "REL:STOP_PART_OF_NETWORK",
+      "REL:TRIP_OPERATED_BY"
+    ],
+    "lab5-task": [
+      "ENT:DATASET",
+      "ENT:DELAY",
+      "ENT:EVENT",
+      "ENT:INFRASTRUCTURE",
+      "ENT:NETWORK",
+      "ENT:ROUTE",
+      "ENT:STOP",
+      "ENT:TRIP",
+      "REL:AFFECTS_NETWORK",
+      "REL:CAUSES_DELAY",
+      "REL:DESCRIBES",
+      "REL:HAS_PART",
+      "REL:SERVES_STOP"
+    ],
+    "wiki_152b7d9ace": [
+      "ENT:PASSENGER",
+      "ENT:STOP",
+      "REL:PASSENGER_WAITS_AT"
+    ],
+    "wiki_154dba6ee8": [
+      "ENT:AGENCY",
+      "ENT:PASSENGER",
+      "ENT:ROUTE",
+      "ENT:VEHICLE",
+      "MODE:Автобус",
+      "REL:OPERATED_BY",
+      "REL:PASSENGER_USES_VEHICLE",
+      "REL:USES_VEHICLE"
+    ],
+    "wiki_229cda165b": [
+      "ENT:STOP",
+      "ENT:VEHICLE",
+      "REL:STOP_SERVED_BY_VEHICLE"
+    ],
+    "wiki_230e7d2a6f": [
+      "ENT:INFRASTRUCTURE",
+      "ENT:NETWORK",
+      "ENT:PASSENGER",
+      "ENT:VEHICLE",
+      "REL:HAS_PART",
+      "REL:PASSENGER_USES_VEHICLE"
+    ],
+    "wiki_4ab8ede337": [
+      "ENT:PASSENGER",
+      "ENT:STOP",
+      "REL:PASSENGER_WAITS_AT"
+    ],
+    "wiki_55fe3d4a6b": [
+      "ENT:PASSENGER",
+      "ENT:ROUTE",
+      "ENT:STOP",
+      "ENT:VEHICLE",
+      "MODE:Тролейбус",
+      "REL:PASSENGER_USES_VEHICLE",
+      "REL:STOP_SERVED_BY_VEHICLE",
+      "REL:USES_VEHICLE"
+    ],
+    "wiki_6296f09533": [
+      "ENT:INFRASTRUCTURE",
+      "ENT:ROUTE",
+      "ENT:STOP",
+      "ENT:VEHICLE",
+      "MODE:Трамвай",
+      "MODE:Тролейбус",
+      "REL:PART_OF",
+      "REL:SERVES_STOP",
+      "REL:USES_VEHICLE"
+    ],
+    "wiki_6735afd6b7": [
+      "ENT:DELAY",
+      "ENT:EVENT",
+      "ENT:INFRASTRUCTURE",
+      "ENT:NETWORK",
+      "ENT:PASSENGER",
+      "ENT:STOP",
+      "ENT:TRIP",
+      "ENT:VEHICLE",
+      "REL:CAUSES_DELAY",
+      "REL:DELAY_OF_TRIP",
+      "REL:HAS_PART",
+      "REL:PASSENGER_USES_VEHICLE",
+      "REL:PASSENGER_WAITS_AT",
+      "REL:STOP_SERVED_BY_VEHICLE"
+    ],
+    "wiki_68325cd593": [
+      "ENT:PASSENGER",
+      "ENT:ROUTE",
+      "ENT:STOP",
+      "ENT:STREET",
+      "ENT:VEHICLE",
+      "MODE:Автобус",
+      "MODE:Трамвай",
+      "REL:LOCATED_ON",
+      "REL:PASSENGER_WAITS_AT",
+      "REL:SERVES_STOP",
+      "REL:STOP_SERVED_BY_VEHICLE",
+      "REL:USES_VEHICLE"
+    ],
+    "wiki_76c2580d98": [
+      "ENT:STOP",
+      "ENT:VEHICLE",
+      "REL:STOP_SERVED_BY_VEHICLE"
+    ],
+    "wiki_79aa409d14": [
+      "ENT:PASSENGER",
+      "ENT:STOP",
+      "ENT:VEHICLE",
+      "REL:PASSENGER_USES_VEHICLE",
+      "REL:PASSENGER_WAITS_AT",
+      "REL:STOP_SERVED_BY_VEHICLE"
+    ],
+    "wiki_972df889aa": [
+      "ENT:INFRASTRUCTURE",
+      "ENT:NETWORK",
+      "ENT:PASSENGER",
+      "ENT:VEHICLE",
+      "REL:HAS_PART",
+      "REL:PASSENGER_USES_VEHICLE"
+    ],
+    "wiki_a0f70ebc64": [
+      "ENT:AGENCY",
+      "ENT:PASSENGER",
+      "ENT:ROUTE",
+      "ENT:VEHICLE",
+      "MODE:Тролейбус",
+      "REL:OPERATED_BY",
+      "REL:PASSENGER_USES_VEHICLE",
+      "REL:USES_VEHICLE"
+    ],
+    "wiki_bac18fd6a5": [
+      "ENT:PASSENGER",
+      "ENT:VEHICLE",
+      "REL:PASSENGER_USES_VEHICLE"
+    ],
+    "wiki_c491bbbc1b": [
+      "ENT:PASSENGER",
+      "ENT:STOP",
+      "REL:PASSENGER_WAITS_AT"
+    ],
+    "wiki_dabe268083": [
+      "ENT:AGENCY",
+      "ENT:EVENT",
+      "ENT:INFRASTRUCTURE",
+      "ENT:PASSENGER",
+      "ENT:ROUTE",
+      "ENT:STOP",
+      "ENT:STREET",
+      "ENT:VEHICLE",
+      "MODE:Трамвай",
+      "REL:AFFECTS_TRIP",
+      "REL:LOCATED_ON",
+      "REL:OPERATES",
+      "REL:PART_OF",
+      "REL:SERVES_STOP",
+      "REL:USES_ROUTE",
+      "REL:USES_VEHICLE"
+    ],
+    "wiki_e302e9945f": [
+      "ENT:NETWORK",
+      "ENT:PASSENGER",
+      "ENT:STOP",
+      "ENT:VEHICLE",
+      "REL:HAS_PART",
+      "REL:PASSENGER_USES_VEHICLE",
+      "REL:PASSENGER_WAITS_AT",
+      "REL:STOP_PART_OF_NETWORK",
+      "REL:STOP_SERVED_BY_VEHICLE"
+    ],
+    "wiki_f193fd29cb": [
+      "ENT:AGENCY",
+      "ENT:NETWORK",
+      "ENT:PASSENGER",
+      "ENT:STOP",
+      "ENT:TICKET",
+      "ENT:VEHICLE",
+      "REL:HAS_PART",
+      "REL:OPERATED_BY",
+      "REL:PASSENGER_USES_VEHICLE",
+      "REL:PASSENGER_WAITS_AT",
+      "REL:STOP_PART_OF_NETWORK",
+      "REL:STOP_SERVED_BY_VEHICLE",
+      "REL:VALID_ON"
+    ]
+  },
+  "min_support": 0.2,
+  "min_confidence": 0.6,
+  "min_lift": 1.2,
+  "rules": [
+    {
+      "antecedent": [
+        "REL:OPERATED_BY"
+      ],
+      "consequent": [
+        "ENT:AGENCY"
+      ],
+      "support": 0.2,
+      "confidence": 1.0,
+      "lift": 4.0,
+      "lift_ci95": [
+        2.222,
+        10.0
+      ],
+      "permutation_p": 0.013,
+      "stable": true,
+      "decision": "reject",
+      "mechanism": "Тautологія: саме відношення OPERATED_BY вже має об'єктом AGENCY, тому правило не додає нового знання."
+    },
+    {
+      "antecedent": [
+        "ENT:AGENCY"
+      ],
+      "consequent": [
+        "REL:OPERATED_BY"
+      ],
+      "support": 0.2,
+      "confidence": 0.8,
+      "lift": 4.0,
+      "lift_ci95": [
+        2.222,
+        10.0
+      ],
+      "permutation_p": 0.009,
+      "stable": true,
+      "decision": "accept",
+      "mechanism": "Документи, де названо перевізника, часто описують і його відношення до маршрутів/ТЗ (OPERATED_BY)."
+    },
+    {
+      "antecedent": [
+        "ENT:NETWORK"
+      ],
+      "consequent": [
+        "REL:HAS_PART"
+      ],
+      "support": 0.35,
+      "confidence": 1.0,
+      "lift": 2.8571,
+      "lift_ci95": [
+        1.667,
+        6.667
+      ],
+      "permutation_p": 0.006,
+      "stable": true,
+      "decision": "accept",
+      "mechanism": "Визначення транспортної мережі в текстах розкривається через частини — маршрути, зупинки, ділянки (HAS_PART)."
+    },
+    {
+      "antecedent": [
+        "REL:HAS_PART"
+      ],
+      "consequent": [
+        "ENT:NETWORK"
+      ],
+      "support": 0.35,
+      "confidence": 1.0,
+      "lift": 2.8571,
+      "lift_ci95": [
+        1.818,
+        6.667
+      ],
+      "permutation_p": 0.0055,
+      "stable": true,
+      "decision": "accept",
+      "mechanism": "Будь-яке відношення «частина—ціле» в корпусі зазвичай виникає в документі, який визначає саму мережу."
+    },
+    {
+      "antecedent": [
+        "ENT:EVENT"
+      ],
+      "consequent": [
+        "ENT:INFRASTRUCTURE"
+      ],
+      "support": 0.2,
+      "confidence": 1.0,
+      "lift": 2.8571,
+      "lift_ci95": [
+        1.818,
+        6.667
+      ],
+      "permutation_p": 0.039,
+      "stable": true,
+      "decision": "accept",
+      "mechanism": "Описи подій у корпусі (затор, ремонт) часто супроводжуються згадкою ділянки/лінії, яку вони зачіпають."
+    },
+    {
+      "antecedent": [
+        "REL:USES_VEHICLE"
+      ],
+      "consequent": [
+        "ENT:ROUTE"
+      ],
+      "support": 0.3,
+      "confidence": 1.0,
+      "lift": 2.5,
+      "lift_ci95": [
+        1.667,
+        5.0
+      ],
+      "permutation_p": 0.02,
+      "stable": true,
+      "decision": "reject",
+      "mechanism": "Правило відображає спільну тему документа; потребує доменної інтерпретації."
+    }
+  ],
+  "all_rules_count": 33
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lab13 extraction output",
+  "type": "object",
+  "required": ["doc_id", "triples"],
+  "properties": {
+    "doc_id": {"type": "string"},
+    "triples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["subject", "subject_type", "relation", "object", "object_type", "evidence", "confidence"],
+        "properties": {
+          "subject": {"type": "string", "minLength": 1},
+          "subject_type": {"enum": ["ROUTE", "STOP", "VEHICLE", "AGENCY", "EVENT", "DELAY", "DATASET", "STREET", "NETWORK", "TRIP", "SCHEDULE", "PASSENGER", "PASSENGER_FLOW", "INFRASTRUCTURE", "FARE", "TICKET"]},
+          "relation": {"enum": ["SERVES_STOP", "OPERATES", "CAUSES_DELAY", "AFFECTS_TRIP", "DESCRIBES", "USES_VEHICLE", "LOCATED_ON", "TRIP_OF_ROUTE", "REGULATES", "USES_ROUTE", "PART_OF", "USES_INFRASTRUCTURE", "OPERATED_BY", "HAS_SCHEDULE", "TRIP_USES_VEHICLE", "TRIP_OPERATED_BY", "HAS_FARE", "VALID_ON", "MEASURED_ON", "PASSENGER_USES_VEHICLE", "HAS_PART", "AFFECTS_NETWORK", "DELAY_OF_TRIP", "STOP_SERVED_BY_VEHICLE", "PASSENGER_WAITS_AT", "INFRASTRUCTURE_PART_OF", "STOP_PART_OF_NETWORK"]},
+          "object": {"type": "string", "minLength": 1},
+          "object_type": {"enum": ["ROUTE", "STOP", "VEHICLE", "AGENCY", "EVENT", "DELAY", "DATASET", "STREET", "NETWORK", "TRIP", "SCHEDULE", "PASSENGER", "PASSENGER_FLOW", "INFRASTRUCTURE", "FARE", "TICKET"]},
+          "evidence": {"type": "string", "minLength": 5},
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "subject_start": {"type": "integer", "minimum": 0},
+          "object_start": {"type": "integer", "minimum": 0}
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}

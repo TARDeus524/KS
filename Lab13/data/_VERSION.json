@@ -1,0 +1,11 @@
+{
+  "dataset_version": "lab13-v1.0.0",
+  "generated_at": "2026-11-23",
+  "documents": 27,
+  "gold_statements": 150,
+  "gold_documents": 20,
+  "dev_test_split": {"dev": 87, "test": 63},
+  "schema_version": "1.0.0",
+  "sources": ["Lab10/data/corpus.jsonl", "Lab7/models/class_table.csv"],
+  "notes": "Документи очищені від Markdown/таблиць і обрізані до 20000 символів; золото rule-assisted + LLM-аудит."
+}
