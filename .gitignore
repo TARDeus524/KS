@@ -11,3 +11,8 @@ Lab*/.~lock.*
 __pycache__/
 *.py[cod]
 fuseki.pid
+/Lab9/.venv/
+/neo4j-desktop-2.3.1-x86_64.AppImage
+/Lab12/.venv/
+/Lab13/.venv/
+/Lab14/.venv/

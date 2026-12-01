@@ -1,0 +1,42 @@
+name: Lab14 quality gate
+
+on:
+  push:
+    paths:
+      - 'Lab14/**'
+      - '.github/workflows/quality.yml'
+  pull_request:
+    paths:
+      - 'Lab14/**'
+      - '.github/workflows/quality.yml'
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Lab14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Quality gate (SHACL + SPARQL + JSON Schema + pytest + metrics)
+        run: |
+          python quality/tests/ci_gate.py \
+            --store quality/enriched/store_after.ttl \
+            --inventory data/inventory_after.json \
+            --label ci
+      - name: Upload quality report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab14-quality-report
+          path: |
+            Lab14/quality/ci/quality_report.json
+            Lab14/quality/ci/quality_report.md
+            Lab14/quality/ci/trend.csv
