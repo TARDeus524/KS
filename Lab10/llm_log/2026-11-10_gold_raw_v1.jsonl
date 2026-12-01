@@ -1,0 +1,48 @@
+{"qid": "KW01", "query": "штанговий струмоприймач", "type": "keyword", "anchors": ["використовується в основному штанговий струмоприймач"]}
+{"qid": "KW02", "query": "тягові підстанції", "type": "keyword", "anchors": ["Тягові підстанції здійснюють перетворення змінного струму"]}
+{"qid": "KW03", "query": "тягові передачі тролейбуса", "type": "keyword", "anchors": ["Найбільш поширеними є такі види тягових передач"]}
+{"qid": "KW04", "query": "штанговловлювач", "type": "keyword", "anchors": ["Штанговловлювачі потрібні для автоматичного опускання штанг"]}
+{"qid": "KW05", "query": "регулярність руху ПТЕ", "type": "keyword", "anchors": ["регулярним вважається такий рух, який виконується відповідно до розкладу"]}
+{"qid": "KW06", "query": "оплата проїзду в тролейбусі", "type": "keyword", "anchors": ["Оплату за проїзд може брати водій або кондуктор"]}
+{"qid": "KW07", "query": "перший автобус у світі", "type": "keyword", "anchors": ["Перший у світі автобус виготовив у 1801 році"]}
+{"qid": "KW08", "query": "автобуси на газовому паливі", "type": "keyword", "anchors": ["характеризуються низькими рівнями викидів забруднювачів"]}
+{"qid": "KW09", "query": "канатна дорога історія", "type": "keyword", "anchors": ["Перша у світі канатна дорога була відкрита 1928 року"]}
+{"qid": "KW10", "query": "Крістенберг Буліден", "type": "keyword", "anchors": ["«Крістенберг Буліден»"]}
+{"qid": "KW11", "query": "free-floating каршеринг", "type": "keyword", "anchors": ["Free-floating — короткострокова оренда автомобіля"]}
+{"qid": "KW12", "query": "peer-to-peer каршеринг", "type": "keyword", "anchors": ["Peer-to-peer каршеринг — модель автопрокату"]}
+{"qid": "KW13", "query": "автовокзал і автостанція", "type": "keyword", "anchors": ["Межа місткості автостанції становить 50 осіб"]}
+{"qid": "KW14", "query": "трамвайний світлофор", "type": "keyword", "anchors": ["Трамвайні світлофори призначені для регулювання руху трамваїв"]}
+{"qid": "KW15", "query": "світлофор зворотний відлік", "type": "keyword", "anchors": ["табло зворотного відліку часу"]}
+{"qid": "KW16", "query": "GTFS arrival_time", "type": "keyword", "anchors": ["enter the time as a value greater than 24:00:00"]}
+{"qid": "KW17", "query": "GTFS headway_secs", "type": "keyword", "anchors": ["The headway value must be entered in seconds"]}
+{"qid": "KW18", "query": "GTFS route_type ferry", "type": "keyword", "anchors": ["Used for short- and long-distance boat service"]}
+{"qid": "PP01", "query": "У яких містах України курсують батарейні тролейбуси?", "type": "paraphrase", "anchors": ["Першим містом з такими батарейними тролейбусами стало місто Дніпро"]}
+{"qid": "PP02", "query": "Чому компресор тролейбуса не можна прив'язувати до тягового двигуна?", "type": "paraphrase", "anchors": ["Привід компресора від тягового електродвигуна неможливий"]}
+{"qid": "PP03", "query": "Скільки тролейбусних мереж було в Україні станом на 2013 рік?", "type": "paraphrase", "anchors": ["станом на 2013 рік діє 42 тролейбусні системи"]}
+{"qid": "PP04", "query": "Чим контактна мережа тролейбуса відрізняється від трамвайної?", "type": "paraphrase", "anchors": ["Контактна мережа тролейбуса дводротова"]}
+{"qid": "PP05", "query": "Максимально допустимий струм витоку на кузов тролейбуса?", "type": "paraphrase", "anchors": ["якщо струми витоку на кузов перевищують 3 мА"]}
+{"qid": "PP06", "query": "Для регулювання руху чого використовується світлофор із чотирма біло-місячними сигналами в Україні?", "type": "paraphrase", "anchors": ["Т-подібного світлофора з «чотирма круглими сигналами біло-місячного кольору»"]}
+{"qid": "PP07", "query": "Хто і де вперше в Україні запустив каршеринг?", "type": "paraphrase", "anchors": ["запустили перший в Україні сервіс каршерингу Mobile Car"]}
+{"qid": "PP08", "query": "Яка головна перевага тролейбусів з низькою підлогою?", "type": "paraphrase", "anchors": ["Основна перевага низькопідлогових тролейбусів"]}
+{"qid": "PP09", "query": "Що розуміють під тактовим графіком руху?", "type": "paraphrase", "anchors": ["Тактовим називають графік"]}
+{"qid": "PP10", "query": "Коли в останній раз оновлювали GTFS-документацію?", "type": "paraphrase", "anchors": ["Revised August 4, 2016"]}
+{"qid": "PP11", "query": "Units of shape_dist_traveled must agree between which GTFS files?", "type": "paraphrase", "anchors": ["must match the units that are used for this field"]}
+{"qid": "PP12", "query": "Де діє найстаріша чинна тролейбусна система світу?", "type": "paraphrase", "anchors": ["Тролейбусна система Шанхая (Китай) — найстаріша з нині чинних"]}
+{"qid": "PP13", "query": "Скільки пасажирів обслуговував львівський аеропорт у 1980 році?", "type": "paraphrase", "anchors": ["з аеропорту було відправлено 900 тисяч пасажирів"]}
+{"qid": "PP14", "query": "Якою була середня швидкість кінного трамвая у Львові?", "type": "paraphrase", "anchors": ["Середня швидкість руху становила 6,4 км/год"]}
+{"qid": "MS01", "query": "Як у семантичній мережі ЛР5 погодні умови через події призводять до затримок?", "type": "multi_step", "anchors": ["Погодні умови → підвищують ризик → Подія на мережі"]}
+{"qid": "MS02", "query": "Скільки і яких типів відношень побудовано в семантичній мережі?", "type": "multi_step", "anchors": ["Усього сформульовано 38 відношень: 7 ієрархічних"]}
+{"qid": "MS03", "query": "Хто саме в транспортній системі керує рухом у реальному часі?", "type": "multi_step", "anchors": ["Працівник, що керує рухом у реальному часі"]}
+{"qid": "MS04", "query": "Що таке пасажиропотік і чим він зумовлює завантаженість рейсів?", "type": "multi_step", "anchors": ["Кількість пасажирів за одиницю часу на зупинці/ділянці"]}
+{"qid": "MS05", "query": "Які коди GTFS route_type відповідають трамваю, метро і порому?", "type": "multi_step", "anchors": ["Tram, Streetcar, Light rail", "Subway, Metro", "Used for short- and long-distance boat service"]}
+{"qid": "MS06", "query": "Які файли обов'язкові в GTFS-фіді і що вони визначають?", "type": "multi_step", "anchors": ["One or more transit agencies that provide the data in this feed", "Times that a vehicle arrives at and departs from individual stops for each trip"]}
+{"qid": "MS07", "query": "Як fare_rules прив'язує тариф до зон проїзду?", "type": "multi_step", "anchors": ["field associates the fare ID with a zone ID"]}
+{"qid": "MS08", "query": "До чого прив'язаний диспетчер через події на мережі в таблиці відношень ЛР5?", "type": "multi_step", "anchors": ["Диспетчер — реагує на → Подія на мережі"]}
+{"qid": "MS09", "query": "Що знайдено у застосунках каршерингу за аналізом Лабораторії Касперського?", "type": "multi_step", "anchors": ["знайдені вразливості дозволяють хакерам зламувати облікові записи"]}
+{"qid": "UN01", "query": "Яка станція метро у Львові найближча до Сихова?", "type": "unanswerable", "anchors": []}
+{"qid": "UN02", "query": "Скільки пасажирів перевозив Львівський трамвай за останній рік?", "type": "unanswerable", "anchors": []}
+{"qid": "UN03", "query": "Скільки коштує проїзд у львівському трамваї зараз?", "type": "unanswerable", "anchors": []}
+{"qid": "UN04", "query": "Хто виграв тендер на постачання нових тролейбусів для Львова?", "type": "unanswerable", "anchors": []}
+{"qid": "UN05", "query": "Як налаштувати параметр efSearch у FAISS?", "type": "unanswerable", "anchors": []}
+{"qid": "UN06", "query": "Скільки зупинок містить офіційний GTFS-фід Львова?", "type": "unanswerable", "anchors": []}
+{"qid": "UN07", "query": "Скільки тролейбусів працює зараз у Кропивницькому?", "type": "unanswerable", "anchors": []}

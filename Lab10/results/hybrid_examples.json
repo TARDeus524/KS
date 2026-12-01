@@ -1,0 +1,346 @@
+{
+  "n_queries": 20,
+  "seed": 42,
+  "rrf_k": 60,
+  "candidates_pre_rerank": 30,
+  "reranker": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "hits_at_5": {
+    "bm25": 19,
+    "dense": 17,
+    "hybrid": 20,
+    "hybrid_rerank": 18
+  },
+  "hit_rates": {
+    "bm25": 0.95,
+    "dense": 0.85,
+    "hybrid": 1.0,
+    "hybrid_rerank": 0.9
+  },
+  "avg_rrf_ms": 23.45,
+  "avg_rerank_ms": 3271.91,
+  "per_query": [
+    {
+      "qid": "PP14",
+      "query": "Якою була середня швидкість кінного трамвая у Львові?",
+      "bm25_hit": true,
+      "bm25_rank": 1,
+      "dense_hit": false,
+      "dense_rank": null,
+      "hybrid_hit": true,
+      "hybrid_rank": 3,
+      "rerank_hit": true,
+      "rerank_rank": 2
+    },
+    {
+      "qid": "KW08",
+      "query": "автобуси на газовому паливі",
+      "bm25_hit": true,
+      "bm25_rank": 1,
+      "dense_hit": true,
+      "dense_rank": 1,
+      "hybrid_hit": true,
+      "hybrid_rank": 1,
+      "rerank_hit": true,
+      "rerank_rank": 1
+    },
+    {
+      "qid": "KW02",
+      "query": "тягові підстанції",
+      "bm25_hit": true,
+      "bm25_rank": 2,
+      "dense_hit": true,
+      "dense_rank": 1,
+      "hybrid_hit": true,
+      "hybrid_rank": 1,
+      "rerank_hit": true,
+      "rerank_rank": 1
+    },
+    {
+      "qid": "KW18",
+      "query": "GTFS route_type ferry",
+      "bm25_hit": true,
+      "bm25_rank": 4,
+      "dense_hit": false,
+      "dense_rank": null,
+      "hybrid_hit": true,
+      "hybrid_rank": 5,
+      "rerank_hit": false,
+      "rerank_rank": null
+    },
+    {
+      "qid": "KW16",
+      "query": "GTFS arrival_time",
+      "bm25_hit": true,
+      "bm25_rank": 1,
+      "dense_hit": true,
+      "dense_rank": 2,
+      "hybrid_hit": true,
+      "hybrid_rank": 1,
+      "rerank_hit": true,
+      "rerank_rank": 5
+    },
+    {
+      "qid": "KW15",
+      "query": "світлофор зворотний відлік",
+      "bm25_hit": false,
+      "bm25_rank": null,
+      "dense_hit": true,
+      "dense_rank": 1,
+      "hybrid_hit": true,
+      "hybrid_rank": 5,
+      "rerank_hit": true,
+      "rerank_rank": 2
+    },
+    {
+      "qid": "KW09",
+      "query": "канатна дорога історія",
+      "bm25_hit": true,
+      "bm25_rank": 2,
+      "dense_hit": true,
+      "dense_rank": 1,
+      "hybrid_hit": true,
+      "hybrid_rank": 1,
+      "rerank_hit": true,
+      "rerank_rank": 2
+    },
+    {
+      "qid": "KW07",
+      "query": "перший автобус у світі",
+      "bm25_hit": true,
+      "bm25_rank": 1,
+      "dense_hit": true,
+      "dense_rank": 1,
+      "hybrid_hit": true,
+      "hybrid_rank": 1,
+      "rerank_hit": true,
+      "rerank_rank": 1
+    },
+    {
+      "qid": "KW06",
+      "query": "оплата проїзду в тролейбусі",
+      "bm25_hit": true,
+      "bm25_rank": 1,
+      "dense_hit": true,
+      "dense_rank": 1,
+      "hybrid_hit": true,
+      "hybrid_rank": 1,
+      "rerank_hit": true,
+      "rerank_rank": 5
+    },
+    {
+      "qid": "PP01",
+      "query": "У яких містах України курсують батарейні тролейбуси?",
+      "bm25_hit": true,
+      "bm25_rank": 3,
+      "dense_hit": true,
+      "dense_rank": 1,
+      "hybrid_hit": true,
+      "hybrid_rank": 1,
+      "rerank_hit": true,
+      "rerank_rank": 1
+    },
+    {
+      "qid": "PP12",
+      "query": "Де діє найстаріша чинна тролейбусна система світу?",
+      "bm25_hit": true,
+      "bm25_rank": 2,
+      "dense_hit": true,
+      "dense_rank": 2,
+      "hybrid_hit": true,
+      "hybrid_rank": 2,
+      "rerank_hit": true,
+      "rerank_rank": 2
+    },
+    {
+      "qid": "KW01",
+      "query": "штанговий струмоприймач",
+      "bm25_hit": true,
+      "bm25_rank": 3,
+      "dense_hit": true,
+      "dense_rank": 2,
+      "hybrid_hit": true,
+      "hybrid_rank": 2,
+      "rerank_hit": true,
+      "rerank_rank": 5
+    },
+    {
+      "qid": "KW03",
+      "query": "тягові передачі тролейбуса",
+      "bm25_hit": true,
+      "bm25_rank": 5,
+      "dense_hit": true,
+      "dense_rank": 1,
+      "hybrid_hit": true,
+      "hybrid_rank": 2,
+      "rerank_hit": true,
+      "rerank_rank": 1
+    },
+    {
+      "qid": "PP07",
+      "query": "Хто і де вперше в Україні запустив каршеринг?",
+      "bm25_hit": true,
+      "bm25_rank": 1,
+      "dense_hit": true,
+      "dense_rank": 2,
+      "hybrid_hit": true,
+      "hybrid_rank": 1,
+      "rerank_hit": true,
+      "rerank_rank": 1
+    },
+    {
+      "qid": "PP13",
+      "query": "Скільки пасажирів обслуговував львівський аеропорт у 1980 році?",
+      "bm25_hit": true,
+      "bm25_rank": 1,
+      "dense_hit": true,
+      "dense_rank": 2,
+      "hybrid_hit": true,
+      "hybrid_rank": 1,
+      "rerank_hit": true,
+      "rerank_rank": 1
+    },
+    {
+      "qid": "KW17",
+      "query": "GTFS headway_secs",
+      "bm25_hit": true,
+      "bm25_rank": 1,
+      "dense_hit": true,
+      "dense_rank": 3,
+      "hybrid_hit": true,
+      "hybrid_rank": 2,
+      "rerank_hit": true,
+      "rerank_rank": 3
+    },
+    {
+      "qid": "MS02",
+      "query": "Скільки і яких типів відношень побудовано в семантичній мережі?",
+      "bm25_hit": true,
+      "bm25_rank": 5,
+      "dense_hit": false,
+      "dense_rank": null,
+      "hybrid_hit": true,
+      "hybrid_rank": 4,
+      "rerank_hit": false,
+      "rerank_rank": null
+    },
+    {
+      "qid": "PP03",
+      "query": "Скільки тролейбусних мереж було в Україні станом на 2013 рік?",
+      "bm25_hit": true,
+      "bm25_rank": 2,
+      "dense_hit": true,
+      "dense_rank": 2,
+      "hybrid_hit": true,
+      "hybrid_rank": 1,
+      "rerank_hit": true,
+      "rerank_rank": 1
+    },
+    {
+      "qid": "PP11",
+      "query": "Units of shape_dist_traveled must agree between which GTFS files?",
+      "bm25_hit": true,
+      "bm25_rank": 1,
+      "dense_hit": true,
+      "dense_rank": 2,
+      "hybrid_hit": true,
+      "hybrid_rank": 1,
+      "rerank_hit": true,
+      "rerank_rank": 1
+    },
+    {
+      "qid": "PP05",
+      "query": "Максимально допустимий струм витоку на кузов тролейбуса?",
+      "bm25_hit": true,
+      "bm25_rank": 1,
+      "dense_hit": true,
+      "dense_rank": 1,
+      "hybrid_hit": true,
+      "hybrid_rank": 1,
+      "rerank_hit": true,
+      "rerank_rank": 1
+    }
+  ],
+  "wins": [
+    {
+      "qid": "PP14",
+      "query": "Якою була середня швидкість кінного трамвая у Львові?",
+      "bm25_hit": true,
+      "dense_hit": false,
+      "hybrid_hit": true,
+      "rerank_hit": true,
+      "rerank_rank": 2
+    },
+    {
+      "qid": "KW18",
+      "query": "GTFS route_type ferry",
+      "bm25_hit": true,
+      "dense_hit": false,
+      "hybrid_hit": true,
+      "rerank_hit": false,
+      "rerank_rank": null
+    },
+    {
+      "qid": "KW15",
+      "query": "світлофор зворотний відлік",
+      "bm25_hit": false,
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "rerank_hit": true,
+      "rerank_rank": 2
+    }
+  ],
+  "loss": {
+    "qid": "KW18",
+    "query": "GTFS route_type ferry",
+    "bm25_hit": true,
+    "bm25_rank": 4,
+    "dense_hit": false,
+    "dense_rank": null,
+    "hybrid_hit": true,
+    "hybrid_rank": 5,
+    "rerank_hit": false,
+    "rerank_rank": null
+  },
+  "prefilter_examples": [
+    {
+      "qid": "KW16",
+      "label": "GTFS arrival_time: шукаємо тільки в стандарті (type=standard)",
+      "filter": {
+        "type": [
+          "standard"
+        ]
+      },
+      "no_filter_doc_types": [
+        "standard"
+      ],
+      "with_filter_doc_types": [
+        "standard"
+      ],
+      "with_filter_sensitivity": [
+        "public"
+      ],
+      "with_filter_hit@5": true,
+      "first_with_filter_rank": 1
+    },
+    {
+      "qid": "MS02",
+      "label": "38 відношень: без internal не знайдеться, з фільтром — знайдеться",
+      "filter": {
+        "sensitivity": [
+          "internal"
+        ]
+      },
+      "no_filter_doc_types": [
+        "project_doc"
+      ],
+      "with_filter_doc_types": [
+        "project_doc"
+      ],
+      "with_filter_sensitivity": [
+        "internal"
+      ],
+      "with_filter_hit@5": true,
+      "first_with_filter_rank": 4
+    }
+  ]
+}

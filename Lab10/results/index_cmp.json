@@ -1,0 +1,171 @@
+{
+  "chunking": "headers",
+  "n_chunks": 613,
+  "efConstruction": 200,
+  "m_values": [
+    16,
+    32
+  ],
+  "ef_values": [
+    32,
+    64,
+    128
+  ],
+  "n_queries": 48,
+  "n_answerable": 41,
+  "configs": [
+    {
+      "model": "e5-small",
+      "model_name": "intfloat/multilingual-e5-small",
+      "M": 16,
+      "build": {
+        "dim": 384,
+        "n": 613,
+        "build_seconds": 55.2
+      },
+      "recall_at_5_ef64": 0.7317,
+      "latency": {
+        "32": {
+          "efSearch": 32,
+          "p50_ms": 0.03,
+          "p95_ms": 0.04
+        },
+        "64": {
+          "efSearch": 64,
+          "p50_ms": 0.06,
+          "p95_ms": 0.07
+        },
+        "128": {
+          "efSearch": 128,
+          "p50_ms": 0.09,
+          "p95_ms": 0.1
+        }
+      }
+    },
+    {
+      "model": "e5-small",
+      "model_name": "intfloat/multilingual-e5-small",
+      "M": 32,
+      "build": {
+        "dim": 384,
+        "n": 613,
+        "build_seconds": 56.6
+      },
+      "recall_at_5_ef64": 0.7073,
+      "latency": {
+        "32": {
+          "efSearch": 32,
+          "p50_ms": 0.03,
+          "p95_ms": 0.04
+        },
+        "64": {
+          "efSearch": 64,
+          "p50_ms": 0.06,
+          "p95_ms": 0.07
+        },
+        "128": {
+          "efSearch": 128,
+          "p50_ms": 0.09,
+          "p95_ms": 0.11
+        }
+      }
+    },
+    {
+      "model": "minilm",
+      "model_name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "M": 16,
+      "build": {
+        "dim": 384,
+        "n": 613,
+        "build_seconds": 19.4
+      },
+      "recall_at_5_ef64": 0.4878,
+      "latency": {
+        "32": {
+          "efSearch": 32,
+          "p50_ms": 0.04,
+          "p95_ms": 0.05
+        },
+        "64": {
+          "efSearch": 64,
+          "p50_ms": 0.06,
+          "p95_ms": 0.07
+        },
+        "128": {
+          "efSearch": 128,
+          "p50_ms": 0.06,
+          "p95_ms": 0.1
+        }
+      }
+    },
+    {
+      "model": "minilm",
+      "model_name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "M": 32,
+      "build": {
+        "dim": 384,
+        "n": 613,
+        "build_seconds": 19.2
+      },
+      "recall_at_5_ef64": 0.4878,
+      "latency": {
+        "32": {
+          "efSearch": 32,
+          "p50_ms": 0.02,
+          "p95_ms": 0.04
+        },
+        "64": {
+          "efSearch": 64,
+          "p50_ms": 0.06,
+          "p95_ms": 0.06
+        },
+        "128": {
+          "efSearch": 128,
+          "p50_ms": 0.09,
+          "p95_ms": 0.1
+        }
+      }
+    }
+  ],
+  "upsert_delete": {
+    "n_total_before": 613,
+    "deleted_docs": [
+      "wiki_55fe3d4a6b",
+      "wiki_dabe268083",
+      "gtfs_stop_times",
+      "lab5-data",
+      "wiki_c2d0de7960"
+    ],
+    "removed_chunks": 165,
+    "rebuild": {
+      "n": 448,
+      "rebuild_seconds": 42.7
+    },
+    "leak_after_delete_out_of_5": 0,
+    "upsert_added_chunks": 165,
+    "anchors_recovered_after_upsert_out_of_5": 5,
+    "n_after": 613,
+    "upsert_hits": [
+      {
+        "qid": "KW01",
+        "hit@10": true
+      },
+      {
+        "qid": "PP14",
+        "hit@10": true
+      },
+      {
+        "qid": "KW16",
+        "hit@10": true
+      },
+      {
+        "qid": "MS02",
+        "hit@10": true
+      },
+      {
+        "qid": "MS09",
+        "hit@10": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-10",
+  "source_raw": "llm_log/2026-11-10_gold_raw_v1.jsonl",
+  "total": 48,
+  "by_type": {
+    "keyword": 18,
+    "paraphrase": 14,
+    "multi_step": 9,
+    "unanswerable": 7
+  },
+  "min_required": {
+    "keyword": 15,
+    "paraphrase": 10,
+    "multi_step": 7,
+    "unanswerable": 5
+  },
+  "queries_with_relevant_fragments": 41,
+  "unanswerable_without_fragments": 7,
+  "avg_reference_fragments": 1.22,
+  "docs_covered_count": 20,
+  "kappa_subset": [
+    "KW01",
+    "KW04",
+    "KW09",
+    "KW18",
+    "MS02",
+    "MS05",
+    "MS09",
+    "PP03",
+    "PP04",
+    "PP12"
+  ],
+  "kappa_subset_size": 10,
+  "relevance_model": "фрагмент релевантний, якщо містить дослівний якір після нормалізації пробілів"
+}

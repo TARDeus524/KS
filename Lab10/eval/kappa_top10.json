@@ -1,0 +1,172 @@
+[
+  {
+    "qid": "KW01",
+    "query": "штанговий струмоприймач",
+    "type": "keyword",
+    "top10_ids": [
+      "h_wiki_55fe3d4a6b_011_001",
+      "h_wiki_55fe3d4a6b_006_001",
+      "h_wiki_972df889aa_019_001",
+      "h_wiki_55fe3d4a6b_003_001",
+      "h_wiki_55fe3d4a6b_026_002",
+      "h_wiki_972df889aa_002_002",
+      "h_wiki_55fe3d4a6b_002_001",
+      "h_wiki_55fe3d4a6b_026_003",
+      "h_wiki_972df889aa_019_002",
+      "h_wiki_f193fd29cb_001_001"
+    ]
+  },
+  {
+    "qid": "KW04",
+    "query": "штанговловлювач",
+    "type": "keyword",
+    "top10_ids": [
+      "h_wiki_f193fd29cb_001_001",
+      "h_wiki_55fe3d4a6b_026_002",
+      "h_wiki_f193fd29cb_002_001",
+      "h_wiki_972df889aa_019_001",
+      "h_wiki_f193fd29cb_002_002",
+      "h_wiki_55fe3d4a6b_006_001",
+      "h_wiki_f193fd29cb_003_001",
+      "h_wiki_55fe3d4a6b_029_001",
+      "h_wiki_f193fd29cb_004_001",
+      "h_wiki_55fe3d4a6b_028_001"
+    ]
+  },
+  {
+    "qid": "KW09",
+    "query": "канатна дорога історія",
+    "type": "keyword",
+    "top10_ids": [
+      "h_wiki_25c989de60_002_001",
+      "h_wiki_25c989de60_004_001",
+      "h_wiki_25c989de60_003_002",
+      "h_wiki_25c989de60_003_001",
+      "h_wiki_25c989de60_001_001",
+      "h_wiki_dabe268083_010_004",
+      "h_wiki_972df889aa_002_001",
+      "h_wiki_aab7768cab_010_001",
+      "h_wiki_972df889aa_023_003",
+      "h_wiki_6735afd6b7_013_001"
+    ]
+  },
+  {
+    "qid": "KW18",
+    "query": "GTFS route_type ferry",
+    "type": "keyword",
+    "top10_ids": [
+      "h_gtfs_introduction_001_001",
+      "h_gtfs_routes_001_005",
+      "h_gtfs_routes_001_002",
+      "h_gtfs_fare_rules_001_002",
+      "h_gtfs_introduction_002_002",
+      "h_gtfs_fare_rules_001_003",
+      "h_gtfs_introduction_003_002",
+      "h_gtfs_stops_001_003",
+      "h_gtfs_routes_001_003",
+      "h_gtfs_fare_rules_001_001"
+    ]
+  },
+  {
+    "qid": "MS02",
+    "query": "Скільки і яких типів відношень побудовано в семантичній мережі?",
+    "type": "multi_step",
+    "top10_ids": [
+      "h_lab5-task_011_001",
+      "h_lab5-data_011_001",
+      "h_lab5-data_006_001",
+      "h_lab5-data_003_001",
+      "h_wiki_76c2580d98_018_001",
+      "h_lab5-task_003_001",
+      "h_wiki_55fe3d4a6b_017_002",
+      "h_lab5-data_007_003",
+      "h_lab5-data_010_001",
+      "h_lab5-task_007_002"
+    ]
+  },
+  {
+    "qid": "MS05",
+    "query": "Які коди GTFS route_type відповідають трамваю, метро і порому?",
+    "type": "multi_step",
+    "top10_ids": [
+      "h_sr03_005_001",
+      "h_sr03_012_001",
+      "h_wiki_d59af2379f_001_001",
+      "h_gtfs_routes_001_002",
+      "h_sr03_006_001",
+      "h_gtfs_introduction_002_002",
+      "h_lab5-data_009_001",
+      "h_gtfs_stops_001_003",
+      "h_lab5-task_009_001",
+      "h_wiki_972df889aa_025_002"
+    ]
+  },
+  {
+    "qid": "MS09",
+    "query": "Що знайдено у застосунках каршерингу за аналізом Лабораторії Касперського?",
+    "type": "multi_step",
+    "top10_ids": [
+      "h_wiki_c2d0de7960_008_001",
+      "h_wiki_c2d0de7960_009_001",
+      "h_wiki_c2d0de7960_001_001",
+      "h_sr03_008_002",
+      "h_wiki_c2d0de7960_002_001",
+      "h_wiki_c2d0de7960_003_001",
+      "h_sr03_010_001",
+      "h_wiki_c2d0de7960_005_001",
+      "h_wiki_c2d0de7960_007_001",
+      "h_wiki_e302e9945f_006_001"
+    ]
+  },
+  {
+    "qid": "PP03",
+    "query": "Скільки тролейбусних мереж було в Україні станом на 2013 рік?",
+    "type": "paraphrase",
+    "top10_ids": [
+      "h_wiki_55fe3d4a6b_039_001",
+      "h_wiki_55fe3d4a6b_035_001",
+      "h_wiki_55fe3d4a6b_038_002",
+      "h_wiki_55fe3d4a6b_001_001",
+      "h_wiki_55fe3d4a6b_040_001",
+      "h_wiki_6296f09533_001_001",
+      "h_wiki_55fe3d4a6b_036_001",
+      "h_wiki_55fe3d4a6b_041_001",
+      "h_wiki_f4d423c0d1_001_002",
+      "h_wiki_55fe3d4a6b_003_005"
+    ]
+  },
+  {
+    "qid": "PP04",
+    "query": "Чим контактна мережа тролейбуса відрізняється від трамвайної?",
+    "type": "paraphrase",
+    "top10_ids": [
+      "h_wiki_55fe3d4a6b_034_001",
+      "h_wiki_55fe3d4a6b_005_001",
+      "h_wiki_55fe3d4a6b_011_001",
+      "h_wiki_55fe3d4a6b_032_001",
+      "h_wiki_55fe3d4a6b_004_001",
+      "h_wiki_230e7d2a6f_011_001",
+      "h_wiki_230e7d2a6f_007_001",
+      "h_wiki_972df889aa_019_001",
+      "h_wiki_55fe3d4a6b_034_002",
+      "h_wiki_230e7d2a6f_011_002"
+    ]
+  },
+  {
+    "qid": "PP12",
+    "query": "Де діє найстаріша чинна тролейбусна система світу?",
+    "type": "paraphrase",
+    "top10_ids": [
+      "h_wiki_55fe3d4a6b_039_001",
+      "h_wiki_55fe3d4a6b_037_001",
+      "h_wiki_55fe3d4a6b_040_001",
+      "h_wiki_55fe3d4a6b_036_001",
+      "h_wiki_55fe3d4a6b_003_004",
+      "h_wiki_55fe3d4a6b_001_001",
+      "h_wiki_55fe3d4a6b_038_001",
+      "h_wiki_55fe3d4a6b_003_007",
+      "h_wiki_55fe3d4a6b_012_001",
+      "h_wiki_55fe3d4a6b_003_001"
+    ]
+  }
+]

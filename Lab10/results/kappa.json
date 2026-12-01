@@ -1,0 +1,213 @@
+{
+  "date": "2026-11-10",
+  "unit": "(запит, фрагмент) з топ-10 конфігурації hybrid (RRF k=60), chunking=headers, embedding=intfloat/multilingual-e5-small",
+  "n_queries": 10,
+  "n_units": 100,
+  "annotators": "два незалежні прогіни LLM-судді за фіксованою інструкцією llm_log/2026-11-10_kappa_prompt.md; людини-розмітника немає",
+  "confusion": {
+    "n11": 21,
+    "n10": 0,
+    "n01": 1,
+    "n00": 78
+  },
+  "p_o": 0.99,
+  "p_e": 0.6624,
+  "kappa": 0.9704,
+  "agreement": 0.99,
+  "n_disagreements": 1,
+  "disagreements": [
+    {
+      "qid": "PP04",
+      "rank": 10,
+      "chunk_id": "h_wiki_230e7d2a6f_011_002",
+      "annotator_a": 0,
+      "annotator_b": 1,
+      "rationale_a": "деталі системи Бордо з третьою рейкою, вузький окремий кейс",
+      "rationale_b": "третя рейка в Бордо - самодостатній факт про живлення трамвая, протилежне повітряній мережі"
+    }
+  ],
+  "per_query": [
+    {
+      "qid": "KW04",
+      "query": "штанговловлювач",
+      "n_units": 10,
+      "n_rel_a": 1,
+      "n_rel_b": 1,
+      "agree": 10,
+      "kappa": 1.0,
+      "kappa_note": null
+    },
+    {
+      "qid": "KW01",
+      "query": "штанговий струмоприймач",
+      "n_units": 10,
+      "n_rel_a": 6,
+      "n_rel_b": 6,
+      "agree": 10,
+      "kappa": 1.0,
+      "kappa_note": null
+    },
+    {
+      "qid": "KW09",
+      "query": "канатна дорога історія",
+      "n_units": 10,
+      "n_rel_a": 1,
+      "n_rel_b": 1,
+      "agree": 10,
+      "kappa": 1.0,
+      "kappa_note": null
+    },
+    {
+      "qid": "KW18",
+      "query": "GTFS route_type ferry",
+      "n_units": 10,
+      "n_rel_a": 1,
+      "n_rel_b": 1,
+      "agree": 10,
+      "kappa": 1.0,
+      "kappa_note": null
+    },
+    {
+      "qid": "PP04",
+      "query": "Чим контактна мережа тролейбуса відрізняється від трамвайної?",
+      "n_units": 10,
+      "n_rel_a": 4,
+      "n_rel_b": 5,
+      "agree": 9,
+      "kappa": 0.8,
+      "kappa_note": null
+    },
+    {
+      "qid": "PP03",
+      "query": "Скільки тролейбусних мереж було в Україні станом на 2013 рік?",
+      "n_units": 10,
+      "n_rel_a": 1,
+      "n_rel_b": 1,
+      "agree": 10,
+      "kappa": 1.0,
+      "kappa_note": null
+    },
+    {
+      "qid": "PP12",
+      "query": "Де діє найстаріша чинна тролейбусна система світу?",
+      "n_units": 10,
+      "n_rel_a": 1,
+      "n_rel_b": 1,
+      "agree": 10,
+      "kappa": 1.0,
+      "kappa_note": null
+    },
+    {
+      "qid": "MS02",
+      "query": "Скільки і яких типів відношень побудовано в семантичній мережі?",
+      "n_units": 10,
+      "n_rel_a": 5,
+      "n_rel_b": 5,
+      "agree": 10,
+      "kappa": 1.0,
+      "kappa_note": null
+    },
+    {
+      "qid": "MS09",
+      "query": "Що знайдено у застосунках каршерингу за аналізом Лабораторії Касперського?",
+      "n_units": 10,
+      "n_rel_a": 1,
+      "n_rel_b": 1,
+      "agree": 10,
+      "kappa": 1.0,
+      "kappa_note": null
+    },
+    {
+      "qid": "MS05",
+      "query": "Які коди GTFS route_type відповідають трамваю, метро і порому?",
+      "n_units": 10,
+      "n_rel_a": 0,
+      "n_rel_b": 0,
+      "agree": 10,
+      "kappa": null,
+      "kappa_note": "немає варіативності міток у одному з прогінів"
+    }
+  ],
+  "gold_consistency": [
+    {
+      "qid": "KW01",
+      "gold_fragment": "h_wiki_55fe3d4a6b_006_001",
+      "in_top10": true,
+      "rank_hybrid": 2,
+      "annotator_a_label": 1,
+      "annotator_b_label": 1
+    },
+    {
+      "qid": "KW04",
+      "gold_fragment": "h_wiki_55fe3d4a6b_026_002",
+      "in_top10": true,
+      "rank_hybrid": 2,
+      "annotator_a_label": 1,
+      "annotator_b_label": 1
+    },
+    {
+      "qid": "KW09",
+      "gold_fragment": "h_wiki_25c989de60_002_001",
+      "in_top10": true,
+      "rank_hybrid": 1,
+      "annotator_a_label": 1,
+      "annotator_b_label": 1
+    },
+    {
+      "qid": "KW18",
+      "gold_fragment": "h_gtfs_routes_001_003",
+      "in_top10": true,
+      "rank_hybrid": 9,
+      "annotator_a_label": 1,
+      "annotator_b_label": 1
+    },
+    {
+      "qid": "MS02",
+      "gold_fragment": "h_lab5-data_007_003",
+      "in_top10": true,
+      "rank_hybrid": 8,
+      "annotator_a_label": 1,
+      "annotator_b_label": 1
+    },
+    {
+      "qid": "MS05",
+      "gold_fragment": "h_gtfs_routes_001_003",
+      "in_top10": false,
+      "rank_hybrid": null,
+      "annotator_a_label": null,
+      "annotator_b_label": null
+    },
+    {
+      "qid": "MS09",
+      "gold_fragment": "h_wiki_c2d0de7960_008_001",
+      "in_top10": true,
+      "rank_hybrid": 1,
+      "annotator_a_label": 1,
+      "annotator_b_label": 1
+    },
+    {
+      "qid": "PP03",
+      "gold_fragment": "h_wiki_55fe3d4a6b_039_001",
+      "in_top10": true,
+      "rank_hybrid": 1,
+      "annotator_a_label": 1,
+      "annotator_b_label": 1
+    },
+    {
+      "qid": "PP04",
+      "gold_fragment": "h_wiki_55fe3d4a6b_006_001",
+      "in_top10": false,
+      "rank_hybrid": null,
+      "annotator_a_label": null,
+      "annotator_b_label": null
+    },
+    {
+      "qid": "PP12",
+      "gold_fragment": "h_wiki_55fe3d4a6b_037_001",
+      "in_top10": true,
+      "rank_hybrid": 2,
+      "annotator_a_label": 1,
+      "annotator_b_label": 1
+    }
+  ]
+}

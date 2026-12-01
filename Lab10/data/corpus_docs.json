@@ -1,0 +1,442 @@
+[
+  {
+    "doc_id": "wiki_f193fd29cb",
+    "title": "Транспорт Львова",
+    "type": "encyclopedia",
+    "date": "2026-10-29",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BF%D0%BE%D1%80%D1%82_%D0%9B%D1%8C%D0%B2%D0%BE%D0%B2%D0%B0",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_f193fd29cb.txt"
+  },
+  {
+    "doc_id": "wiki_dabe268083",
+    "title": "Львівський трамвай",
+    "type": "encyclopedia",
+    "date": "2026-11-08",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%9B%D1%8C%D0%B2%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%82%D1%80%D0%B0%D0%BC%D0%B2%D0%B0%D0%B9",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_dabe268083.txt"
+  },
+  {
+    "doc_id": "wiki_6296f09533",
+    "title": "Львівський тролейбус",
+    "type": "encyclopedia",
+    "date": "2026-10-29",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%9B%D1%8C%D0%B2%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%82%D1%80%D0%BE%D0%BB%D0%B5%D0%B9%D0%B1%D1%83%D1%81",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_6296f09533.txt"
+  },
+  {
+    "doc_id": "wiki_e302e9945f",
+    "title": "Львів (аеропорт)",
+    "type": "encyclopedia",
+    "date": "2026-10-31",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%9B%D1%8C%D0%B2%D1%96%D0%B2_(%D0%B0%D0%B5%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%82)",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_e302e9945f.txt"
+  },
+  {
+    "doc_id": "wiki_68325cd593",
+    "title": "Головний залізничний вокзал (Львів)",
+    "type": "encyclopedia",
+    "date": "2026-11-08",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%93%D0%BE%D0%BB%D0%BE%D0%B2%D0%BD%D0%B8%D0%B9_%D0%B7%D0%B0%D0%BB%D1%96%D0%B7%D0%BD%D0%B8%D1%87%D0%BD%D0%B8%D0%B9_%D0%B2%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB_(%D0%9B%D1%8C%D0%B2%D1%96%D0%B2)",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_68325cd593.txt"
+  },
+  {
+    "doc_id": "wiki_972df889aa",
+    "title": "Трамвай",
+    "type": "encyclopedia",
+    "date": "2026-10-29",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%A2%D1%80%D0%B0%D0%BC%D0%B2%D0%B0%D0%B9",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_972df889aa.txt"
+  },
+  {
+    "doc_id": "wiki_55fe3d4a6b",
+    "title": "Тролейбус",
+    "type": "encyclopedia",
+    "date": "2026-10-31",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%A2%D1%80%D0%BE%D0%BB%D0%B5%D0%B9%D0%B1%D1%83%D1%81",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_55fe3d4a6b.txt"
+  },
+  {
+    "doc_id": "wiki_154dba6ee8",
+    "title": "Автобус",
+    "type": "encyclopedia",
+    "date": "2026-10-29",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%90%D0%B2%D1%82%D0%BE%D0%B1%D1%83%D1%81",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_154dba6ee8.txt"
+  },
+  {
+    "doc_id": "wiki_d59af2379f",
+    "title": "Метротрам",
+    "type": "encyclopedia",
+    "date": "2026-10-29",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D1%80%D0%BE%D1%82%D1%80%D0%B0%D0%BC",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_d59af2379f.txt"
+  },
+  {
+    "doc_id": "wiki_230e7d2a6f",
+    "title": "Швидкісний трамвай",
+    "type": "encyclopedia",
+    "date": "2026-11-08",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%A8%D0%B2%D0%B8%D0%B4%D0%BA%D1%96%D1%81%D0%BD%D0%B8%D0%B9_%D1%82%D1%80%D0%B0%D0%BC%D0%B2%D0%B0%D0%B9",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_230e7d2a6f.txt"
+  },
+  {
+    "doc_id": "wiki_a0f70ebc64",
+    "title": "Електробус",
+    "type": "encyclopedia",
+    "date": "2026-10-28",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%95%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%B1%D1%83%D1%81",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_a0f70ebc64.txt"
+  },
+  {
+    "doc_id": "wiki_f4d423c0d1",
+    "title": "Електромобіль",
+    "type": "encyclopedia",
+    "date": "2026-10-31",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%95%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BC%D0%BE%D0%B1%D1%96%D0%BB%D1%8C",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_f4d423c0d1.txt"
+  },
+  {
+    "doc_id": "wiki_6735afd6b7",
+    "title": "Громадський транспорт",
+    "type": "encyclopedia",
+    "date": "2026-11-09",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%93%D1%80%D0%BE%D0%BC%D0%B0%D0%B4%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%82%D1%80%D0%B0%D0%BD%D1%81%D0%BF%D0%BE%D1%80%D1%82",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_6735afd6b7.txt"
+  },
+  {
+    "doc_id": "wiki_152b7d9ace",
+    "title": "Маршрутне таксі",
+    "type": "encyclopedia",
+    "date": "2026-11-08",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%9C%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%BD%D0%B5_%D1%82%D0%B0%D0%BA%D1%81%D1%96",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_152b7d9ace.txt"
+  },
+  {
+    "doc_id": "wiki_f01b0ff373",
+    "title": "Мікроавтобус",
+    "type": "encyclopedia",
+    "date": "2026-10-28",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%9C%D1%96%D0%BA%D1%80%D0%BE%D0%B0%D0%B2%D1%82%D0%BE%D0%B1%D1%83%D1%81",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_f01b0ff373.txt"
+  },
+  {
+    "doc_id": "wiki_c9803cb3a2",
+    "title": "Дорожній рух",
+    "type": "encyclopedia",
+    "date": "2026-10-31",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%94%D0%BE%D1%80%D0%BE%D0%B6%D0%BD%D1%96%D0%B9_%D1%80%D1%83%D1%85",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_c9803cb3a2.txt"
+  },
+  {
+    "doc_id": "wiki_76c2580d98",
+    "title": "Світлофор",
+    "type": "encyclopedia",
+    "date": "2026-11-08",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%A1%D0%B2%D1%96%D1%82%D0%BB%D0%BE%D1%84%D0%BE%D1%80",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_76c2580d98.txt"
+  },
+  {
+    "doc_id": "wiki_bac18fd6a5",
+    "title": "Пасажирський транспорт",
+    "type": "encyclopedia",
+    "date": "2026-05-05",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%9F%D0%B0%D1%81%D0%B0%D0%B6%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%82%D1%80%D0%B0%D0%BD%D1%81%D0%BF%D0%BE%D1%80%D1%82",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_bac18fd6a5.txt"
+  },
+  {
+    "doc_id": "wiki_959bd2c4e4",
+    "title": "Транспортний засіб",
+    "type": "encyclopedia",
+    "date": "2026-09-22",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%BD%D0%B8%D0%B9_%D0%B7%D0%B0%D1%81%D1%96%D0%B1",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_959bd2c4e4.txt"
+  },
+  {
+    "doc_id": "wiki_b1f2b05219",
+    "title": "Трафік",
+    "type": "encyclopedia",
+    "date": "2026-11-08",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%A2%D1%80%D0%B0%D1%84%D1%96%D0%BA",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_b1f2b05219.txt"
+  },
+  {
+    "doc_id": "wiki_c2d0de7960",
+    "title": "Каршеринг",
+    "type": "encyclopedia",
+    "date": "2026-10-31",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%9A%D0%B0%D1%80%D1%88%D0%B5%D1%80%D0%B8%D0%BD%D0%B3",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_c2d0de7960.txt"
+  },
+  {
+    "doc_id": "wiki_01493389d4",
+    "title": "Прокат",
+    "type": "encyclopedia",
+    "date": "2026-08-24",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%9F%D1%80%D0%BE%D0%BA%D0%B0%D1%82",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_01493389d4.txt"
+  },
+  {
+    "doc_id": "wiki_c491bbbc1b",
+    "title": "Залізничний вокзал",
+    "type": "encyclopedia",
+    "date": "2026-10-02",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%97%D0%B0%D0%BB%D1%96%D0%B7%D0%BD%D0%B8%D1%87%D0%BD%D0%B8%D0%B9_%D0%B2%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_c491bbbc1b.txt"
+  },
+  {
+    "doc_id": "wiki_5caf44ee90",
+    "title": "Диспетчерська централізація",
+    "type": "encyclopedia",
+    "date": "2026-11-08",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%94%D0%B8%D1%81%D0%BF%D0%B5%D1%82%D1%87%D0%B5%D1%80%D1%81%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D0%BD%D1%82%D1%80%D0%B0%D0%BB%D1%96%D0%B7%D0%B0%D1%86%D1%96%D1%8F",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_5caf44ee90.txt"
+  },
+  {
+    "doc_id": "wiki_49a07fd83d",
+    "title": "Квиток",
+    "type": "encyclopedia",
+    "date": "2026-10-29",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B8%D1%82%D0%BE%D0%BA",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_49a07fd83d.txt"
+  },
+  {
+    "doc_id": "wiki_ce6bc7b365",
+    "title": "Електротранспорт",
+    "type": "encyclopedia",
+    "date": "2026-10-29",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%95%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D1%82%D1%80%D0%B0%D0%BD%D1%81%D0%BF%D0%BE%D1%80%D1%82",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_ce6bc7b365.txt"
+  },
+  {
+    "doc_id": "wiki_229cda165b",
+    "title": "Зупинка",
+    "type": "encyclopedia",
+    "date": "2026-08-24",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%97%D1%83%D0%BF%D0%B8%D0%BD%D0%BA%D0%B0",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_229cda165b.txt"
+  },
+  {
+    "doc_id": "wiki_4ab8ede337",
+    "title": "Зупинний пункт",
+    "type": "encyclopedia",
+    "date": "2026-09-28",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%97%D1%83%D0%BF%D0%B8%D0%BD%D0%BD%D0%B8%D0%B9_%D0%BF%D1%83%D0%BD%D0%BA%D1%82",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_4ab8ede337.txt"
+  },
+  {
+    "doc_id": "wiki_78aa7ee0e8",
+    "title": "Транзит",
+    "type": "encyclopedia",
+    "date": "2026-10-06",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%A2%D1%80%D0%B0%D0%BD%D0%B7%D0%B8%D1%82",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_78aa7ee0e8.txt"
+  },
+  {
+    "doc_id": "wiki_312ee6cff3",
+    "title": "Геоінформаційна система",
+    "type": "encyclopedia",
+    "date": "2026-11-08",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D1%96%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D1%96%D0%B9%D0%BD%D0%B0_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_312ee6cff3.txt"
+  },
+  {
+    "doc_id": "wiki_79aa409d14",
+    "title": "Автовокзал",
+    "type": "encyclopedia",
+    "date": "2026-10-29",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%90%D0%B2%D1%82%D0%BE%D0%B2%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_79aa409d14.txt"
+  },
+  {
+    "doc_id": "wiki_aab7768cab",
+    "title": "Богдан (корпорація)",
+    "type": "encyclopedia",
+    "date": "2026-10-30",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%91%D0%BE%D0%B3%D0%B4%D0%B0%D0%BD_(%D0%BA%D0%BE%D1%80%D0%BF%D0%BE%D1%80%D0%B0%D1%86%D1%96%D1%8F)",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_aab7768cab.txt"
+  },
+  {
+    "doc_id": "wiki_25c989de60",
+    "title": "Канатна дорога",
+    "type": "encyclopedia",
+    "date": "2026-10-29",
+    "sensitivity": "public",
+    "source_url": "https://uk.wikipedia.org/wiki/%D0%9A%D0%B0%D0%BD%D0%B0%D1%82%D0%BD%D0%B0_%D0%B4%D0%BE%D1%80%D0%BE%D0%B3%D0%B0",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0 (Wikipedia)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/wiki_25c989de60.txt"
+  },
+  {
+    "doc_id": "gtfs_introduction",
+    "title": "GTFS reference — Introduction",
+    "type": "standard",
+    "date": "2026-11-10",
+    "sensitivity": "public",
+    "source_url": "https://github.com/MobilityData/gtfs-reference (файл en/introduction.md)",
+    "license": "Apache 2.0",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/gtfs_introduction.txt"
+  },
+  {
+    "doc_id": "gtfs_routes",
+    "title": "GTFS reference — Routes",
+    "type": "standard",
+    "date": "2026-11-10",
+    "sensitivity": "public",
+    "source_url": "https://github.com/MobilityData/gtfs-reference (файл en/routes.md)",
+    "license": "Apache 2.0",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/gtfs_routes.txt"
+  },
+  {
+    "doc_id": "gtfs_stops",
+    "title": "GTFS reference — Stops",
+    "type": "standard",
+    "date": "2026-11-10",
+    "sensitivity": "public",
+    "source_url": "https://github.com/MobilityData/gtfs-reference (файл en/stops.md)",
+    "license": "Apache 2.0",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/gtfs_stops.txt"
+  },
+  {
+    "doc_id": "gtfs_stop_times",
+    "title": "GTFS reference — Stop times",
+    "type": "standard",
+    "date": "2026-11-10",
+    "sensitivity": "public",
+    "source_url": "https://github.com/MobilityData/gtfs-reference (файл en/stop_times.md)",
+    "license": "Apache 2.0",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/gtfs_stop_times.txt"
+  },
+  {
+    "doc_id": "gtfs_trips",
+    "title": "GTFS reference — Trips",
+    "type": "standard",
+    "date": "2026-11-10",
+    "sensitivity": "public",
+    "source_url": "https://github.com/MobilityData/gtfs-reference (файл en/trips.md)",
+    "license": "Apache 2.0",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/gtfs_trips.txt"
+  },
+  {
+    "doc_id": "gtfs_calendar",
+    "title": "GTFS reference — Calendar",
+    "type": "standard",
+    "date": "2026-11-10",
+    "sensitivity": "public",
+    "source_url": "https://github.com/MobilityData/gtfs-reference (файл en/calendar.md)",
+    "license": "Apache 2.0",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/gtfs_calendar.txt"
+  },
+  {
+    "doc_id": "gtfs_frequencies",
+    "title": "GTFS reference — Frequencies",
+    "type": "standard",
+    "date": "2026-11-10",
+    "sensitivity": "public",
+    "source_url": "https://github.com/MobilityData/gtfs-reference (файл en/frequencies.md)",
+    "license": "Apache 2.0",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/gtfs_frequencies.txt"
+  },
+  {
+    "doc_id": "gtfs_fare_rules",
+    "title": "GTFS reference — Fare rules",
+    "type": "standard",
+    "date": "2026-11-10",
+    "sensitivity": "public",
+    "source_url": "https://github.com/MobilityData/gtfs-reference (файл en/fare_rules.md)",
+    "license": "Apache 2.0",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/gtfs_fare_rules.txt"
+  },
+  {
+    "doc_id": "lab5-data",
+    "title": "ЛР5 — Семантична мережа (методичний матеріал проєкту мобільності)",
+    "type": "project_doc",
+    "date": "2026-11-10",
+    "sensitivity": "internal",
+    "source_url": "https://github.com/TARDeus524/KS/tree/master/Lab10",
+    "license": "internal (локальний документ курсу)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/lab5-data.txt"
+  },
+  {
+    "doc_id": "lab5-task",
+    "title": "ЛР5 — Семантична мережа (завдання проєкту мобільності)",
+    "type": "project_doc",
+    "date": "2026-11-10",
+    "sensitivity": "internal",
+    "source_url": "https://github.com/TARDeus524/KS/tree/master/Lab10",
+    "license": "internal (локальний документ курсу)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/lab5-task.txt"
+  },
+  {
+    "doc_id": "sr03",
+    "title": "СР3 — Червона команда для LLM-експерта (транспорт)",
+    "type": "project_doc",
+    "date": "2026-11-10",
+    "sensitivity": "internal",
+    "source_url": "https://github.com/TARDeus524/KS/tree/master/Lab10",
+    "license": "internal (локальний документ курсу)",
+    "raw_path": "/home/tardeus/Documents/Uni/KnowledgeStorage/Lab10/data/raw/sr03.txt"
+  }
+]
